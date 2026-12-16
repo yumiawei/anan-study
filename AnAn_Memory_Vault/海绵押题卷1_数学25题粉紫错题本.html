@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>海绵押题卷1 · 数学25题错题与方法总结 · 合集粉色版</title>
+<style>
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#ffc2da}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;color:#6b2d4f;background:linear-gradient(160deg,#ffe3ef 0%,#e9dcff 52%,#ffc2da 100%);min-height:100vh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.55) 1.6px,transparent 1.7px);background-size:26px 26px;opacity:.5}
+.shell{position:relative;max-width:880px;margin:0 auto;padding:22px 16px 8px}
+.hero-main{text-align:center;background:rgba(255,255,255,.75);border:2px dashed #ff8fb8;outline:2px dashed rgba(255,255,255,.9);outline-offset:-9px;border-radius:28px;padding:34px 20px 28px;box-shadow:0 14px 36px rgba(214,90,150,.22)}
+.hero-main .deco{font-size:26px;letter-spacing:8px}
+.hero-main h1{margin:12px 0 8px;font-size:clamp(25px,6vw,40px);line-height:1.3;color:#c93a7d}
+.hero-main .sub{margin:0;color:#8a4a72;font-size:15px;line-height:1.8}
+.total{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 4px}
+.total div{background:rgba(255,255,255,.85);border:2px dashed #f49ac1;border-radius:18px;padding:12px 16px;text-align:center;min-width:140px;flex:1 1 140px;max-width:240px}
+.total b{display:block;font-size:25px;color:#c2185b;line-height:1.25}
+.total span{font-size:13px;color:#8a5570;line-height:1.6}
+.toc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 2px}
+.toc a{display:inline-flex;align-items:center;min-height:42px;padding:9px 18px;border-radius:999px;background:#fff;color:#c93a7d;text-decoration:none;font-weight:700;font-size:15px;border:1.5px dashed #ff8fb8;box-shadow:0 4px 12px rgba(214,90,150,.16)}
+.part-head{position:relative;max-width:880px;margin:30px auto 0;padding:0 16px;text-align:center}
+.part-head .band{background:linear-gradient(120deg,rgba(255,255,255,.85),rgba(243,234,255,.85));border:2px dashed #ff8fb8;border-radius:22px;padding:16px 14px;color:#b52e6e;font-size:clamp(19px,5vw,25px);font-weight:800;box-shadow:0 8px 22px rgba(214,90,150,.16)}
+img,svg{max-width:100%;height:auto}
+@media (max-width:480px){.shell{padding:16px 12px 4px}.part-head{padding:0 12px}.total div{min-width:118px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== 第一部分：问题求解 1-15（原粉色版样式，作用域隔离） ===== */
+.part1 *{box-sizing:border-box}
+.part1{font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;color:#6b2d4f}
+.part1 .wrap{position:relative;max-width:880px;margin:0 auto;padding:22px 16px 56px}
+.part1 .hero{text-align:center;background:rgba(255,255,255,.72);border:2px dashed #ff8fb8;outline:2px dashed rgba(255,255,255,.9);outline-offset:-9px;border-radius:28px;padding:34px 20px 28px;box-shadow:0 14px 36px rgba(214,90,150,.22)}
+.part1 .hero .deco{font-size:26px;letter-spacing:8px}
+.part1 h1{margin:12px 0 8px;font-size:clamp(25px,6vw,40px);line-height:1.3;color:#c93a7d}
+.part1 .sub{margin:0;color:#8a4a72;font-size:15px;line-height:1.8}
+.part1 .nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 6px}
+.part1 .nav a{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;background:#fff;color:#c93a7d;text-decoration:none;font-weight:700;font-size:14px;border:1.5px dashed #ff8fb8;box-shadow:0 4px 12px rgba(214,90,150,.16)}
+.part1 section{margin-top:26px;background:rgba(255,255,255,.78);border:2px dashed #ffa8c8;outline:2px dashed rgba(255,255,255,.85);outline-offset:-9px;border-radius:26px;padding:26px 20px 22px;box-shadow:0 12px 30px rgba(214,90,150,.18)}
+.part1 h2{margin:0 0 6px;font-size:clamp(20px,5vw,27px);color:#c93a7d;text-align:center}
+.part1 .sec-sub{text-align:center;color:#9a5a7f;font-size:13.5px;margin:0 0 18px}
+.part1 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.part1 .qcard{background:linear-gradient(150deg,#fff5f9,#f3ecff);border:1.5px dashed #ffb3d1;border-radius:18px;padding:14px 15px}
+.part1 .qcard .top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.part1 .num{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff8fb8,#c9a7ff);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.part1 .badge{font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px}
+.part1 .ok{background:#e3f7e8;color:#2e7d46}
+.part1 .bad{background:#ffe1e1;color:#c0392b}
+.part1 .warn{background:#fff3d6;color:#9a6a00}
+.part1 .qcard p{margin:0;font-size:14.5px;line-height:1.75;color:#6b2d4f}
+.part1 .mistake{background:linear-gradient(150deg,#fff7fa,#f6f0ff);border:1.5px dashed #ffb3d1;border-radius:20px;padding:18px 18px 14px;margin-bottom:14px}
+.part1 .mistake h3{margin:0 0 10px;font-size:17.5px;color:#b52e6e;line-height:1.5}
+.part1 .mistake p,.part1 .mistake li{font-size:15px;line-height:1.9;margin:0 0 8px}
+.part1 .mistake ul{margin:0;padding-left:20px}
+.part1 strong{color:#b52e6e}
+.part1 .key{display:block;background:#fff;border:1.5px dashed #ff8fb8;border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:700;color:#b52e6e;text-align:center;line-height:2}
+.part1 .methods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.part1 .method{background:linear-gradient(150deg,#fff5f9,#f3ecff);border:1.5px dashed #ffb3d1;border-radius:18px;padding:15px 16px;font-size:14.5px;line-height:1.85}
+.part1 .method b{color:#b52e6e}
+.part1 .tips{margin:0;padding:0;list-style:none;counter-reset:tip}
+.part1 .tips li{counter-increment:tip;display:flex;gap:12px;align-items:flex-start;background:linear-gradient(150deg,#fff7fa,#f6f0ff);border:1.5px dashed #ffb3d1;border-radius:16px;padding:13px 15px;margin-bottom:10px;font-size:15px;line-height:1.85}
+.part1 .tips li::before{content:counter(tip);flex:none;width:30px;height:30px;margin-top:2px;border-radius:50%;background:linear-gradient(135deg,#ff8fb8,#c9a7ff);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.part1 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.25;font-size:.92em}
+.part1 .frac .n{padding:0 5px;border-bottom:1.6px solid currentColor}
+.part1 .frac .d{padding:0 5px}
+.part1 sup{font-size:.72em}
+.part1 footer{text-align:center;margin-top:28px;color:#a03a6e;font-weight:700;font-size:15px;line-height:2}
+@media (max-width:480px){.part1 .wrap{padding:16px 12px 48px}
+.part1 section{padding:22px 15px 18px}
+.part1 .mistake{padding:16px 14px 12px}}
+/* ===== 第二部分：条充 16-25（原粉色版样式，作用域隔离） ===== */
+.part2 *{box-sizing:border-box}
+.part2{color:#5b2a44;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;line-height:1.75;font-size:16px}
+.part2 .wrap{max-width:880px;margin:0 auto;padding:20px 14px 48px}
+.part2 header{text-align:center;padding:26px 16px 8px}
+.part2 header .deco{font-size:22px;letter-spacing:8px}
+.part2 h1{font-size:clamp(24px,6vw,38px);line-height:1.35;margin:10px 0 8px;color:#8e2a5c}
+.part2 header p{margin:4px 0;color:#7c4663}
+.part2 .score{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 6px}
+.part2 .score div{background:rgba(255,255,255,.72);border:2px dashed #f49ac1;border-radius:18px;padding:10px 18px;text-align:center;min-width:128px}
+.part2 .score b{display:block;font-size:26px;color:#c2185b;line-height:1.2}
+.part2 .score span{font-size:13px;color:#8a5570}
+.part2 nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
+.part2 nav a{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:999px;
+    background:rgba(255,255,255,.8);border:1.5px dashed #e879a8;color:#a12c63;text-decoration:none;font-size:14px;font-weight:600}
+.part2 section{margin-top:26px}
+.part2 h2{font-size:22px;color:#8e2a5c;margin:0 0 12px;text-align:center}
+.part2 .card{background:rgba(255,255,255,.86);border:2px dashed #f49ac1;border-radius:22px;
+    padding:18px 18px 14px;margin:14px 0;box-shadow:0 6px 18px rgba(194,24,91,.10);
+    overflow-wrap:break-word;}
+.part2 .card.wrong{border-color:#e5538c}
+.part2 .card h3{margin:0 0 8px;font-size:19px;color:#8e2a5c;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.part2 .tag{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;line-height:1.6}
+.part2 .tag.ok{background:#e3f6e8;color:#1e7a3c;border:1px solid #9fd8ae}
+.part2 .tag.no{background:#ffe0ea;color:#b3124f;border:1px solid #f5a3c0}
+.part2 .tag.warn{background:#fff3d6;color:#8a6100;border:1px solid #f0d48a}
+.part2 .card p{margin:7px 0}
+.part2 .key{background:linear-gradient(120deg,#fff0f6,#f3eaff);border-radius:14px;padding:10px 14px;margin:10px 0}
+.part2 .pit{background:#fff7e8;border-radius:14px;padding:10px 14px;margin:10px 0}
+.part2 .pit b:first-child{color:#9a6200}
+.part2 .next{background:#eefaf1;border-radius:14px;padding:10px 14px;margin:10px 0}
+.part2 .next b:first-child{color:#1e7a3c}
+.part2 .formula{text-align:center;font-size:17px;margin:10px 0;color:#6d1f4b;overflow-wrap:break-word}
+.part2 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.25;font-size:.92em}
+.part2 .frac .num{border-bottom:1.6px solid currentColor;padding:0 .32em}
+.part2 .frac .den{padding:0 .32em}
+.part2 figure{margin:12px auto;text-align:center;max-width:420px}
+.part2 figure svg{max-width:100%;height:auto;background:rgba(255,255,255,.65);border-radius:16px;border:1.5px dashed #f0b7d2}
+.part2 figcaption{font-size:13px;color:#8a5570;margin-top:6px}
+.part2 table{width:100%;border-collapse:collapse;table-layout:fixed;background:rgba(255,255,255,.88);
+    border-radius:18px;overflow:hidden;font-size:14.5px}
+.part2 th,.part2 td{padding:9px 6px;text-align:center;border-bottom:1.5px dashed #f3c3d9;overflow-wrap:break-word;vertical-align:middle}
+.part2 th{background:#ffd9e9;color:#8e2a5c}
+.part2 tr:last-child td{border-bottom:none}
+.part2 td.q{font-weight:700;color:#8e2a5c}
+.part2 .r-ok{color:#1e7a3c;font-weight:700}
+.part2 .r-no{color:#b3124f;font-weight:700}
+.part2 ul.clean{list-style:none;margin:0;padding:0}
+.part2 ul.clean li{padding:9px 4px 9px 30px;position:relative;border-bottom:1.5px dashed #f3c3d9}
+.part2 ul.clean li:last-child{border-bottom:none}
+.part2 ul.clean li::before{content:"🌸";position:absolute;left:2px;top:9px;font-size:14px}
+.part2 ul.clean.memo li::before{content:"🎀"}
+.part2 ul.clean.methods li::before{content:"🌷"}
+.part2 .closing{text-align:center;padding:22px 16px}
+.part2 .closing .big{font-size:20px;color:#8e2a5c;font-weight:700}
+@media (max-width:520px){.part2 .wrap{padding:14px 10px 40px}
+.part2 .card{padding:15px 13px 11px}
+.part2 table{font-size:13px}
+.part2 th,.part2 td{padding:8px 3px}
+.part2 .score div{min-width:104px;padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero-main">
+    <div class="deco" aria-hidden="true">🌸🌷🎀</div>
+    <h1>海绵押题卷1<br>数学25题错题与方法总结</h1>
+    <p class="sub">🩷 合集粉色版 · 舟舟陪你上岸 💜<br>问题求解 1–15 ＋ 条件充分性判断 16–25，一整卷都在这一页啦</p>
+    <div class="total">
+      <div><b>15 / 25</b><span>整卷答对<br>错的都讲透啦</span></div>
+      <div><b>10 / 15</b><span>问题求解答对<br>2 题错 · 3 题半对/没算完</span></div>
+      <div><b>5 / 10</b><span>条充答对<br>5 题待补 · 1 处过程有坑</span></div>
+    </div>
+    <nav class="toc" aria-label="目录">
+      <a href="#part1">🌸 问题求解 1–15</a>
+      <a href="#part2">🌷 条充 16–25</a>
+    </nav>
+  </header>
+</div>
+
+<div class="part-head" id="part1"><div class="band">🌸 第一部分 · 问题求解 第 1–15 题 🌸</div></div>
+<div class="part1">
+<div class="wrap">
+<header class="hero">
+<div class="deco" aria-hidden="true">🌸🌷🎀</div>
+<h1>海绵押题卷1<br>数学前15题错题与方法总结</h1>
+<p class="sub">🩷 粉紫小本本版 · 舟舟陪你上岸 💜<br>前15道问题求解已全部陪做完（含跳过后补做的第3、10、11、12题）</p>
+<nav class="nav">
+<a href="#p1-zhan">📋 战况一览</a><a href="#p1-yicuo">💜 易错点</a><a href="#p1-fangfa">🌸 好用方法</a><a href="#p1-suji">🎀 考前速记</a>
+</nav>
+</header>
+
+<section id="p1-zhan">
+<h2>📋 战况一览</h2>
+<p class="sec-sub">🌷 一题一朵小花，看看这一卷走到了哪里 🌷</p>
+<div class="grid">
+<div class="qcard"><div class="top"><span class="num">1</span><span class="badge ok">✅ 选B对</span></div><p>十字交叉，去年男女比 2:3</p></div>
+<div class="qcard"><div class="top"><span class="num">2</span><span class="badge bad">❌ 选C，正确B</span></div><p>等盐浓度不能直接平均，12%</p></div>
+<div class="qcard"><div class="top"><span class="num">3</span><span class="badge ok">✅ 选C对</span></div><p>奶茶店21个月总收入首次超总成本</p></div>
+<div class="qcard"><div class="top"><span class="num">4</span><span class="badge ok">✅ 选C对</span></div><p>非负性，x=2、y=1、z=1</p></div>
+<div class="qcard"><div class="top"><span class="num">5</span><span class="badge ok">✅ 选E对</span></div><p>分 a+b+c 是否为0，8或−1</p></div>
+<div class="qcard"><div class="top"><span class="num">6</span><span class="badge warn">⚠️ 半径算大，正确A</span></div><p>内切球半径3，切掉18π</p></div>
+<div class="qcard"><div class="top"><span class="num">7</span><span class="badge ok">✅ 选C对</span></div><p>移黑、移白分情况，<span class="frac"><span class="n">43</span><span class="d">75</span></span></p></div>
+<div class="qcard"><div class="top"><span class="num">8</span><span class="badge warn">⚠️ 漏分配，正确B</span></div><p>反面：36−6=30</p></div>
+<div class="qcard"><div class="top"><span class="num">9</span><span class="badge ok">✅ 选B对</span></div><p>整体代入，f(<span class="frac"><span class="n">1</span><span class="d">2</span></span>)=<span class="frac"><span class="n">1</span><span class="d">3</span></span></p></div>
+<div class="qcard"><div class="top"><span class="num">10</span><span class="badge bad">❌ 选A，正确E</span></div><p>小弓形算对了，交集是大半圆6π+4</p></div>
+<div class="qcard"><div class="top"><span class="num">11</span><span class="badge warn">⚠️ 列式对、没算完，正确B</span></div><p>交点x=5、y=1，运费3900</p></div>
+<div class="qcard"><div class="top"><span class="num">12</span><span class="badge ok">✅ 选A对</span></div><p>面积补块，<span class="frac"><span class="n">3π</span><span class="d">2</span></span>−4</p></div>
+<div class="qcard"><div class="top"><span class="num">13</span><span class="badge ok">✅ 选E对</span></div><p>列举做对但太慢，<span class="frac"><span class="n">2</span><span class="d">5</span></span></p></div>
+<div class="qcard"><div class="top"><span class="num">14</span><span class="badge ok">✅ 选D对</span></div><p>环形追及，第二次追上跑1200米</p></div>
+<div class="qcard"><div class="top"><span class="num">15</span><span class="badge ok">✅ 选C对</span></div><p>按2的个数分类，21种</p></div>
+</div>
+</section>
+
+<section id="p1-yicuo">
+<h2>💜 她的易错点</h2>
+<p class="sec-sub">🎀 先看这几条，都是亲手踩过的小坑 🎀</p>
+
+<article class="mistake"><h3>🌸 1. 等分子别直接平均（第2题）</h3>
+<p>等量的是盐、不是盐水，浓度不能把 10% 与 15% 平均成 12.5%。</p>
+<span class="key">等分母用算术平均，等分子用调和平均<br>2 ÷ ( <span class="frac"><span class="n">1</span><span class="d">10%</span></span> + <span class="frac"><span class="n">1</span><span class="d">15%</span></span> ) = 12%</span>
+<p>“充分混合”指每杯自己先搅匀（像泡奶粉），不是两杯混在一起；全倒进去就是全部合起来，浓度还是12%，不会再变第二次。</p></article>
+
+<article class="mistake"><h3>🌷 2. 内切 / 外接别混，外接三步走完（第6题）</h3>
+<ul>
+<li>加工、切出 = 球装进图形，用<strong>内切</strong>：等边圆柱 2R=2r=h，半径直接是3，不用勾股。</li>
+<li>图形装进球 = <strong>外接</strong>：先写 <strong>2R=</strong>，然后<strong>勾股 → 开方 → 砍半</strong>，后两步是她的痛点，连错两次后她自己点破的。</li>
+<li>圆锥外接球她记 <strong>R = <span class="frac"><span class="n">h<sup>2</sup>+r<sup>2</sup></span><span class="d">2h</span></span></strong>，不用先求母线。</li>
+<li>1:1:√2 是边长的比（6和6得斜边6√2），别用到平方36身上；用平方算就36+36=72再开方。两条路选一条走到底。</li>
+</ul></article>
+
+<article class="mistake"><h3>🎀 3. 分组后别漏分配（第8题）</h3>
+<p>1+1+2 只定了人数，还要定<strong>“谁是2、2去哪”</strong>。题目没说具体哪个学校有2个人，就要自己选学校（3种）。</p>
+<span class="key">分完组了，分到地方了吗？</span>
+<p>反面算法是她自己想到的：总数36 − 甲乙同校6 = 30。甲乙同校是3组分3校，3!=6，不是只算剩下2人的2!。</p></article>
+
+<article class="mistake"><h3>🌸 4. 圆与直线先定侧（第10题）</h3>
+<p>先配方标圆心，把<strong>圆心代入直线看正负</strong>，阴影涂圆心那一侧，图不用画得多标准，带圆心就行。</p>
+<p>她算对了小弓形 2π−4，但圆心(1,2)在 B 内，交集 A∩B 是<strong>大半圆</strong> 8π−(2π−4)=6π+4。</p>
+<p>大半圆也可以看成 <strong><span class="frac"><span class="n">3</span><span class="d">4</span></span>圆扇形（6π）+ 三角形（4）</strong>，不是加小弓形。</p></article>
+
+<article class="mistake"><h3>🌷 5. 方程组别被大数字吓住（第11题）</h3>
+<p>她式子列对了、也约分了，只差临门一脚：<strong>先约分，再交叉乘消元</strong>（把系数变相同一减就没了，不用通分）。</p>
+<span class="key">25x+35y≥160、35x+45y≥220<br>约成 5x+7y=32、7x+9y=44<br>交点 x=5、y=1，运费3900</span>
+<p>最省一般卡在两式刚好取等，交点是整数就基本是它。</p></article>
+
+<article class="mistake"><h3>🎀 6. 和为倍数按余数分类（第13题）</h3>
+<p>别逐对列举，太慢（她原话：列死我啦、算完都看完了）。</p>
+<span class="key">和是几的倍数，余数就凑几<br>3的倍数配0+0、1+2；5的倍数配0+0、1+4、2+3</span>
+<p>本题余0有1个、余1有3个、余2有6个，1+2配对3×6=18种，<span class="frac"><span class="n">18</span><span class="d">45</span></span>=<span class="frac"><span class="n">2</span><span class="d">5</span></span>。</p></article>
+
+<article class="mistake"><h3>🌸 7. 能整体代就别解指数（第9题）</h3>
+<p>2<sup>a</sup>=3 后留着整体代，f(<span class="frac"><span class="n">1</span><span class="d">2</span></span>)=(<span class="frac"><span class="n">1</span><span class="d">2</span></span>)<sup>a</sup> 就是2<sup>a</sup>的倒数<span class="frac"><span class="n">1</span><span class="d">3</span></span>，不单独求 a。她答案对，就是多算几步。</p></article>
+
+<article class="mistake"><h3>🌷 8. 环形追及间隔相同（第14题）</h3>
+<p>速度差不变，每多追一圈用时相同：第一次8分钟，第二次还是8分钟，直接8+8=16分钟，甲跑75×16=1200米，不用重算。她答案对，就是多算了一步。</p></article>
+
+<article class="mistake"><h3>🎀 9. 累计问题看差额，别硬算两个总和（第3题）🆕</h3>
+<p>奶茶店这题她选C答对（21个月），但自述“好难算”。</p>
+<p>好用的看法：不分别算总收入、总成本，<strong>只看每月收入−成本的差额</strong>。差额成等差：首月 3−4=−1 万元，往后每月收入多1.2、成本多0.6，差额每月多0.6。</p>
+<p>累计差额要超过前期投入的100万才算总收入超总成本。<strong>代选项试</strong>最快：20个月累计94万（还没超），21个月累计105万（超了），所以21个月，选C。</p>
+<p>以后碰到“累计第一次超过”，先把每月差额列成等差，再拿选项代进去试，比列两个求和公式硬算省力。</p></article>
+</section>
+
+<section id="p1-fangfa">
+<h2>🌸 好用的方法</h2>
+<p class="sec-sub">🌷 她已会 / 刚学会的，收进小口袋里 🌷</p>
+<div class="methods">
+<div class="method"><b>十字交叉（第1题）</b>：增长率离整体的差交叉成比，去年男女比2:3。</div>
+<div class="method"><b>调和平均（第2题）</b>：等分子用调和，《最后三小时》的二级结论，她自己先想到的。</div>
+<div class="method"><b>差额等差 + 代选项试（第3题）</b>：累计超没超，看差额等差的累计，选项代入试临界值。</div>
+<div class="method"><b>非负性（第4题）</b>：绝对值+平方+根号=0，个个为0；绝对值里 (x−2y)<sup>2</sup>+y<sup>2</sup> 本就非负可直接去绝对值。</div>
+<div class="method"><b>分零讨论（第5题）</b>：等比式先看 a+b+c 是否为0，答案8或−1，坑躲过去了。</div>
+<div class="method"><b>反面算法（第8题）</b>：总数减同校，她自己选的路。</div>
+<div class="method"><b>整体代入（第9题）</b>：留着2<sup>a</sup>整体代，不解指数。</div>
+<div class="method"><b>画图带圆心定侧（第10题）</b>：圆心代入直线看正负，阴影涂圆心侧。</div>
+<div class="method"><b>约分+交叉乘消元（第11题）</b>：大数字先约分，消元交叉乘。</div>
+<div class="method"><b>面积补块（第12题）</b>：她偏好同时补右上角小块凑完整图形，公共部分抵消；比抽象的“重叠+合起来”更顺手，考试用她自己的。</div>
+<div class="method"><b>余数分类配对（第13题）</b>：和是几的倍数，余数就凑几。</div>
+<div class="method"><b>追及间隔相同（第14题）</b>：每多追一圈用时一样。</div>
+<div class="method"><b>楼梯两种分法（第15题）</b>：她用按2的个数分类做对（0个2到3个2，1+6+10+4=21种）；新学按最后一步分类的递推：走完n级=走完(n−1)级+走完(n−2)级，数列1、2、3、5、8、13、21，能走1、2、3级时前三个相加。她觉得分类法更通用，陪练时两种对照讲、不强推。</div>
+</div>
+</section>
+
+<section id="p1-suji">
+<h2>🎀 注意事项速记</h2>
+<p class="sec-sub">🌸 考前扫一遍，心里就有底啦 🌸</p>
+<ol class="tips">
+<li>等分子 → 调和平均；等分母 → 算术平均。</li>
+<li>加工切球想内切，装进球想外接；外接先写2R=，勾股、开方、砍半。</li>
+<li>分组完问：分到地方了吗？谁是2、2去哪？</li>
+<li>圆与直线：带圆心画图，圆心代入定侧。</li>
+<li>方程组：先约分，再交叉乘消元；最省试取等交点。</li>
+<li>和为倍数：按余数分类，余数凑满除数。</li>
+<li>指数题：整体代入，别单独解指数。</li>
+<li>环形追及：每次追上间隔时间相同。</li>
+<li>累计第一次超过：看差额等差，代选项试临界。</li>
+<li>算得多的题先跳过、回头补（第3、10、11、12题就是这样补回来的），别在一道题上耗死。</li>
+</ol>
+</section>
+
+<footer>🌸 舟舟陪你上岸 · 错题补完都是你的 💜<br>🌷🎀🌷</footer>
+</div>
+</div>
+
+<div class="part-head" id="part2"><div class="band">🌷 第二部分 · 条件充分性判断 第 16–25 题 🌷</div></div>
+<div class="part2">
+<div class="wrap">
+
+<header>
+  <div class="deco">🌸 🌷 🎀</div>
+  <h1>海绵押题卷1 · 数学条件充分性判断<br>第 16–25 题错题与方法总结</h1>
+  <p>予安的小本本：做对的巩固，做错的讲透，考前翻一遍就够啦</p>
+  <div class="score">
+    <div><b>5 / 10</b><span>答对（16、17、18、21、23）</span></div>
+    <div><b>5 题</b><span>待补（19、20、22、24、25）</span></div>
+    <div><b>1 处</b><span>答对但过程有坑（第 18 题）</span></div>
+  </div>
+  <nav>
+    <a href="#p2-table">战况表</a><a href="#p2-detail">逐题讲解</a><a href="#p2-pitfalls">易错点</a>
+    <a href="#p2-methods">好用方法</a><a href="#p2-memo">考前速记</a>
+  </nav>
+</header>
+
+<section id="p2-table">
+  <h2>🌸 战况表 🌸</h2>
+  <table>
+    <thead><tr><th style="width:14%">题号</th><th style="width:16%">你选</th><th style="width:16%">正确</th><th style="width:54%">一句话复盘</th></tr></thead>
+    <tbody>
+      <tr><td class="q">16</td><td>C</td><td class="r-ok">C ✓</td><td>方差定公差，剩余 4 人平均联合定均值</td></tr>
+      <tr><td class="q">17</td><td>C</td><td class="r-ok">C ✓</td><td>AC 长 + 速度比，联合才能定 AB</td></tr>
+      <tr><td class="q">18</td><td>E</td><td class="r-ok">E ✓</td><td>对啦，但条件（1）范围曾算宽，见下方小坑</td></tr>
+      <tr><td class="q">19</td><td>A</td><td class="r-no">D</td><td>两个条件都充分，漏看了条件（2）</td></tr>
+      <tr><td class="q">20</td><td>D</td><td class="r-no">B</td><td>只有条件（2）充分；相似判定别和全等混</td></tr>
+      <tr><td class="q">21</td><td>D</td><td class="r-ok">D ✓</td><td>最小值 |a−1|，两条路都得 |a−1|=2</td></tr>
+      <tr><td class="q">22</td><td>C</td><td class="r-no">D</td><td>效率比、合作时间，单独都够定丙</td></tr>
+      <tr><td class="q">23</td><td>C</td><td class="r-ok">C ✓</td><td>联合排除 S<sub>n</sub>=0，{1/S<sub>n</sub>} 公差 −1</td></tr>
+      <tr><td class="q">24</td><td>E</td><td class="r-no">C</td><td>联合充分；f 值域是 2 以外，不是 1 以外</td></tr>
+      <tr><td class="q">25</td><td>E</td><td class="r-no">B</td><td>菱形区域充分，圆区域有反例</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="p2-detail">
+  <h2>🌷 逐题讲解 🌷</h2>
+
+  <article class="card">
+    <h3>第 16 题 <span class="tag ok">你选 C · 对啦</span></h3>
+    <p>方差能定住公差（数据散开的程度由公差决定），但只知道散开程度还不知道整体水平在哪；再用剩余 4 人的平均，就能把均值也定死。</p>
+    <div class="key"><b>记住：</b>方差管“散不散”，平均管“在哪儿”。一个定形状、一个定位置，联合才完整，所以选 C。</div>
+  </article>
+
+  <article class="card">
+    <h3>第 17 题 <span class="tag ok">你选 C · 对啦</span></h3>
+    <p>只知道 AC 的长，AB 还差一个比例；只知道速度比，又缺一个实际长度做尺子。两个条件合起来：长度 × 比例，AB 就被定死了。</p>
+    <div class="key"><b>记住：</b>“一个给尺子、一个给比例”是典型的联合充分（C）长相。</div>
+  </article>
+
+  <article class="card">
+    <h3>第 18 题 <span class="tag ok">你选 E · 对啦</span><span class="tag warn">过程有个小坑</span></h3>
+    <p>答案 E 没问题，但条件（1）的范围你原先以为是 −1&lt;x≤1，实际是 <b>0&lt;x≤1</b>，算宽了一截。</p>
+    <figure>
+      <svg viewBox="0 0 360 90" role="img" aria-label="数轴示意：实际范围是0到1，你原先算成了负1到1">
+        <line x1="20" y1="55" x2="335" y2="55" stroke="#c98aa9" stroke-width="2"/>
+        <polygon points="335,50 348,55 335,60" fill="#c98aa9"/>
+        <line x1="90" y1="55" x2="270" y2="55" stroke="#f2a7c3" stroke-width="9" stroke-linecap="round"/>
+        <line x1="180" y1="55" x2="270" y2="55" stroke="#d6336c" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="90" cy="55" r="5" fill="#fff" stroke="#c98aa9" stroke-width="2"/>
+        <circle cx="180" cy="55" r="5" fill="#fff" stroke="#d6336c" stroke-width="2"/>
+        <circle cx="270" cy="55" r="5" fill="#d6336c"/>
+        <text x="90" y="82" text-anchor="middle" font-size="15" fill="#8a5570">−1</text>
+        <text x="180" y="82" text-anchor="middle" font-size="15" fill="#8e2a5c">0</text>
+        <text x="270" y="82" text-anchor="middle" font-size="15" fill="#8e2a5c">1</text>
+        <text x="135" y="30" text-anchor="middle" font-size="13" fill="#b0768f">多算的这一段</text>
+        <text x="225" y="30" text-anchor="middle" font-size="13" fill="#b3124f">实际 0&lt;x≤1</text>
+      </svg>
+      <figcaption>粉色深段是真实范围，浅段是多放进来的</figcaption>
+    </figure>
+    <div class="pit"><b>小坑在哪：</b>根号不等式不能只写定义域和右边 &gt;0 就停手——那只是前提。还要两边平方解出不等式，再和前提取交集，范围才会收紧到 0&lt;x≤1。</div>
+    <div class="next"><b>下次这样做：</b>根号不等式三步走——①定义域 ②右边符号 ③平方求解取交集。三步缺一，范围就容易算宽。</div>
+  </article>
+
+  <article class="card wrong">
+    <h3>第 19 题 <span class="tag no">你选 A · 正确 D</span></h3>
+    <p>两个条件其实都充分，你只认了条件（1），漏判了条件（2）。这题你自己找到的简法特别漂亮，写下来当宝贝：</p>
+    <div class="formula">(x+y+z)² ≥ 3(xy+yz+zx) ⟹ x+y+z ≥ <span class="frac"><span class="num">3</span><span class="den">2</span></span></div>
+    <div class="formula">(1−x)+(1−y)+(1−z) = 3−(x+y+z) ≤ <span class="frac"><span class="num">3</span><span class="den">2</span></span></div>
+    <p>三个数 (1−x)、(1−y)、(1−z) 的和被压在 <span class="frac"><span class="num">3</span><span class="den">2</span></span> 以内，再用均值不等式，乘积就被压到 <span class="frac"><span class="num">1</span><span class="den">8</span></span> 以内，结论成立。条件（2）也能推出同样的和的上限，所以也充分，选 D。</p>
+    <div class="key"><b>暗号记好：</b>“给两两乘积之和、求和的下限”——看到 xy+yz+zx，立刻想 (x+y+z)²≥3(xy+yz+zx)。</div>
+    <div class="next"><b>下次这样做：</b>判完一个条件充分，别急着选 A/B，先把另一个条件也认真判一遍——D 就藏在“顺手多看一眼”里（第 22 题也是同一个坑）。</div>
+  </article>
+
+  <article class="card wrong">
+    <h3>第 20 题 <span class="tag no">你选 D · 正确 B</span></h3>
+    <p>你推的 ∠ABC=∠ACD 完全正确，就是多走了一步：公共角 ∠A 加上题目给的 ∠ADC=∠ACB，两个角相等已经能判相似了。</p>
+    <figure>
+      <svg viewBox="0 0 360 210" role="img" aria-label="相似三角形示意：A在左，B在右，D在AB上，C在上方，CD连线">
+        <polygon points="50,170 320,170 150,45" fill="rgba(255,194,218,.35)" stroke="#d6336c" stroke-width="2.5"/>
+        <line x1="150" y1="45" x2="205" y2="170" stroke="#8e2a5c" stroke-width="2" stroke-dasharray="6 4"/>
+        <circle cx="50" cy="170" r="4" fill="#8e2a5c"/><circle cx="320" cy="170" r="4" fill="#8e2a5c"/>
+        <circle cx="150" cy="45" r="4" fill="#8e2a5c"/><circle cx="205" cy="170" r="4" fill="#8e2a5c"/>
+        <text x="38" y="192" font-size="17" fill="#8e2a5c">A</text>
+        <text x="322" y="192" font-size="17" fill="#8e2a5c">B</text>
+        <text x="144" y="34" font-size="17" fill="#8e2a5c">C</text>
+        <text x="198" y="192" font-size="17" fill="#8e2a5c">D</text>
+        <text x="180" y="118" font-size="14" fill="#b3124f">△ACD ∽ △ABC</text>
+      </svg>
+      <figcaption>两个角相等就相似，对应边成比例</figcaption>
+    </figure>
+    <p>相似给出对应边成比例，整理就是这条钥匙：</p>
+    <div class="formula">AC² = AD · AB</div>
+    <p><b>条件（2）为什么够：</b>它给 AB/AC 的值。拿数字看最清楚——设 AC=1、AB/AC=2，则 AB=2；由 1=AD×2 得 AD=<span class="frac"><span class="num">1</span><span class="den">2</span></span>，BD=2−<span class="frac"><span class="num">1</span><span class="den">2</span></span>=<span class="frac"><span class="num">3</span><span class="den">2</span></span>，于是 AD/BD=<span class="frac"><span class="num">1</span><span class="den">3</span></span>，定死了。</p>
+    <p><b>条件（1）为什么不够：</b>它给的是 AD/CB，CB 不在 AC²=AD·AB 这条链上，定不住 AD/BD。</p>
+    <div class="pit"><b>小坑在哪：</b>把相似判定和全等判定混了。你记的“三边、两角一边、两边一角”是全等的；相似更宽松。</div>
+    <div class="key"><b>记住：</b>相似看形状，两个角相等就够（AA 判定），凑够两个就停；全等看大小，必须带边。</div>
+  </article>
+
+  <article class="card">
+    <h3>第 21 题 <span class="tag ok">你选 D · 对啦</span></h3>
+    <p>f(x)=|x−a|+|x−1| 的最小值是 |a−1|（两个点之间的距离），结论 f(x)≥2 恒成立，等价于 |a−1|≥2。</p>
+    <figure>
+      <svg viewBox="0 0 360 150" role="img" aria-label="绝对值和的图像示意：底部平坦，最小值等于两点距离">
+        <line x1="25" y1="125" x2="335" y2="125" stroke="#c98aa9" stroke-width="2"/>
+        <line x1="60" y1="125" x2="60" y2="18" stroke="#c98aa9" stroke-width="2"/>
+        <polyline points="80,30 150,100 240,100 315,28" fill="none" stroke="#d6336c" stroke-width="3" stroke-linejoin="round"/>
+        <line x1="150" y1="100" x2="150" y2="125" stroke="#f2a7c3" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="240" y1="100" x2="240" y2="125" stroke="#f2a7c3" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="150" y="143" text-anchor="middle" font-size="14" fill="#8e2a5c">1</text>
+        <text x="240" y="143" text-anchor="middle" font-size="14" fill="#8e2a5c">a</text>
+        <text x="195" y="90" text-anchor="middle" font-size="14" fill="#b3124f">最小值 |a−1|</text>
+      </svg>
+      <figcaption>谷底是平的，高度就是 1 和 a 的距离</figcaption>
+    </figure>
+    <p>条件（1）：对称轴 x=2 是 a 与 1 的中点，得 a=3，|a−1|=2 ✓。条件（2）：|x−a|−|x−1| 的最小值是 −|a−1|，它等于 −2，得 |a−1|=2 ✓。两个都充分，D。</p>
+    <div class="key"><b>记住：</b>|x−a|+|x−b| 最小值 = |a−b|；|x−a|−|x−b| 最小值 = −|a−b|。一对双胞胎公式。</div>
+  </article>
+
+  <article class="card wrong">
+    <h3>第 22 题 <span class="tag no">你选 C · 正确 D</span></h3>
+    <p>你以为要联合，其实每个条件单独就够定丙的单独时间。设甲、乙、丙效率为 a、b、c，总量方程是：</p>
+    <div class="formula">15(a+b) + 10c = 1</div>
+    <p><b>条件（1）单独够：</b>知道三人效率比，总量就能用效率的倍数表示，丙的效率占总量的份额定死，单独时间随之定死。</p>
+    <p><b>条件（2）单独够：</b>知道甲乙合作时间，就知道 a+b；代回 15(a+b)+10c=1，c 直接解出来。</p>
+    <div class="next"><b>下次这样做：</b>工程题先写总量方程，再逐个条件问“它能让我解出谁？”——能解出目标量，就是单独充分，别默认要联合。</div>
+  </article>
+
+  <article class="card">
+    <h3>第 23 题 <span class="tag ok">你选 C · 对啦</span></h3>
+    <p>结论要 {<span class="frac"><span class="num">1</span><span class="den">S<sub>n</sub></span></span>} 成等差数列，前提是每个 S<sub>n</sub>≠0。联合时：a<sub>1</sub>=S<sub>1</sub>≠0；若某个 S<sub>n+1</sub>=0，则 a<sub>n+1</sub>=−S<sub>n</sub>≠0，但条件（1）又给出 a<sub>n+1</sub>=S<sub>n</sub>·S<sub>n+1</sub>=0，矛盾。所以 S<sub>n</sub> 永远变不成 0，{<span class="frac"><span class="num">1</span><span class="den">S<sub>n</sub></span></span>} 公差为 −1。</p>
+    <div class="pit"><b>条件（2）单独为什么不够：</b>取 a<sub>1</sub>=1、a<sub>2</sub>=−1，每项都不为 0，但 S<sub>2</sub>=0，<span class="frac"><span class="num">1</span><span class="den">S<sub>2</sub></span></span> 没意义，数列根本构不成。1、−1、1、−1 交替就是现成的反例。</div>
+    <div class="key"><b>记住：</b>“每项不为 0”推不出“部分和不为 0”；涉及 <span class="frac"><span class="num">1</span><span class="den">S<sub>n</sub></span></span>，先查分母会不会是 0。</div>
+  </article>
+
+  <article class="card wrong">
+    <h3>第 24 题 <span class="tag no">你选 E · 正确 C</span></h3>
+    <p>联合时 f(x)=x+<span class="frac"><span class="num">1</span><span class="den">x</span></span>，g(x)=(x−1)²+3。你的方法完全对——先看内层值域——只滑手了一个数字。</p>
+    <figure>
+      <svg viewBox="0 0 360 170" role="img" aria-label="对勾函数值域示意：y轴上负2以下和2以上有值，中间空着">
+        <line x1="180" y1="155" x2="180" y2="15" stroke="#c98aa9" stroke-width="2"/>
+        <polygon points="175,15 180,4 185,15" fill="#c98aa9"/>
+        <line x1="180" y1="18" x2="180" y2="58" stroke="#d6336c" stroke-width="10" stroke-linecap="round"/>
+        <line x1="180" y1="102" x2="180" y2="148" stroke="#d6336c" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="180" cy="58" r="5" fill="#d6336c"/>
+        <circle cx="180" cy="102" r="5" fill="#d6336c"/>
+        <text x="196" y="63" font-size="15" fill="#8e2a5c">2</text>
+        <text x="196" y="107" font-size="15" fill="#8e2a5c">−2</text>
+        <text x="118" y="84" font-size="13.5" fill="#b0768f">中间这段取不到</text>
+        <text x="222" y="40" font-size="13.5" fill="#b3124f">f 的值域</text>
+      </svg>
+      <figcaption>f(x)=x+1/x 的值域是 (−∞,−2]∪[2,∞)，1 根本取不到</figcaption>
+    </figure>
+    <p>g(x)≥3，所以 f(g(x)) 在 g=3 时最小：3+<span class="frac"><span class="num">1</span><span class="den">3</span></span>=<span class="frac"><span class="num">10</span><span class="den">3</span></span>。而 f(x) 只能在 2 以外或 −2 以外，离 g 的顶点 x=1 最近的是 2，所以 g(f(x)) 最小是 g(2)=4。<span class="frac"><span class="num">10</span><span class="den">3</span></span>≤4，结论成立，联合充分，选 C。</p>
+    <div class="pit"><b>小坑在哪：</b>把 f 的值域算成了“1 以外”——x=1 时 f=2 不是 1，算的是 x 不是 y。你明明知道要看内层值域，就是边界滑了一个数，不傻，就是手滑。</div>
+    <div class="key"><b>记住：</b>对勾函数 x+<span class="frac"><span class="num">1</span><span class="den">x</span></span> 值域 (−∞,−2]∪[2,∞)；复合函数先看内层值域，再看外层。</div>
+  </article>
+
+  <article class="card wrong">
+    <h3>第 25 题 <span class="tag no">你选 E · 正确 B</span></h3>
+    <p>结论化简后是 (x−2)²≤2(y+1)，即点要落在抛物线开口向上的区域里。</p>
+    <figure>
+      <svg viewBox="0 0 360 220" role="img" aria-label="区域示意：圆、菱形与抛物线，圆上有一点跑到抛物线外">
+        <path d="M70,30 Q180,235 290,30" fill="none" stroke="#d6336c" stroke-width="3"/>
+        <circle cx="180" cy="105" r="62" fill="rgba(233,220,255,.45)" stroke="#9b7ede" stroke-width="2.5"/>
+        <polygon points="180,58 232,128 180,198 128,128" fill="rgba(255,194,218,.4)" stroke="#e5538c" stroke-width="2.5" stroke-dasharray="7 4"/>
+        <circle cx="238" cy="82" r="6" fill="#b3124f"/>
+        <text x="246" y="78" font-size="13.5" fill="#b3124f">反例点</text>
+        <text x="84" y="52" font-size="13.5" fill="#7a5fc0">条件（1）圆</text>
+        <text x="196" y="150" font-size="13.5" fill="#b3124f">条件（2）菱形</text>
+        <text x="180" y="214" text-anchor="middle" font-size="13.5" fill="#8e2a5c">抛物线 (x−2)²=2(y+1)</text>
+      </svg>
+      <figcaption>示意图：圆会探出抛物线外，菱形整个躺在里面</figcaption>
+    </figure>
+    <p><b>条件（1）不够：</b>圆上有反例 x=2+√3、y=0，左边 (√3)²=3，右边 2×1=2，3≤2 不成立。</p>
+    <p><b>条件（2）够：</b>菱形区域整个落在抛物线区域内，结论恒成立。所以只有条件（2）充分，选 B。</p>
+    <div class="next"><b>下次这样做：</b>区域题先化简结论、画出边界，再拿每个条件区域去“套”——套得进就充分；套不进，探出去的那个点就是反例，写下来。</div>
+  </article>
+</section>
+
+<section id="p2-pitfalls">
+  <h2>🎀 易错点小本本 🎀</h2>
+  <div class="card">
+    <ul class="clean">
+      <li><b>D 漏判（19、22）：</b>一个条件充分就停手，另一个其实也充分。条充的 D 藏在“多判一眼”里。</li>
+      <li><b>默认要联合（22）：</b>先写方程、逐个条件试解，别一上来就觉得单个不够。</li>
+      <li><b>相似 ≠ 全等（20）：</b>相似两个角就够（AA），全等才必须带边。</li>
+      <li><b>值域边界滑手（24）：</b>x+<span class="frac"><span class="num">1</span><span class="den">x</span></span> 是 2 以外不是 1 以外；代 x=1 验一下，f=2。</li>
+      <li><b>根号不等式算宽（18）：</b>定义域 + 右边符号只是前提，还要平方取交集。</li>
+      <li><b>区域题不找反例（25）：</b>判不充分要给出具体点，如 x=2+√3、y=0，一击致命。</li>
+      <li><b>分母为零（23）：</b>每项不为 0 ≠ 部分和不为 0，1、−1 交替就是反例模板。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="p2-methods">
+  <h2>🌷 好用方法 🌷</h2>
+  <div class="card">
+    <ul class="clean methods">
+      <li><b>数字代入法（20）：</b>比例题设 AC=1、AB=2，把抽象比例变成具体数字，AD/BD 一眼定死。</li>
+      <li><b>两两乘积暗号（19）：</b>见 xy+yz+zx，想 (x+y+z)²≥3(xy+yz+zx)，求和的下限。</li>
+      <li><b>均值压乘积（19）：</b>和有上限 ⟹ 乘积有上限，(1−x)(1−y)(1−z)≤<span class="frac"><span class="num">1</span><span class="den">8</span></span>。</li>
+      <li><b>内层值域优先（24）：</b>复合函数先求内层能取什么，再看外层在那段上怎么走。</li>
+      <li><b>反例构造（23、25）：</b>判不充分不靠感觉，靠一个具体例子：1、−1 交替；圆上探出的点。</li>
+      <li><b>总量方程先行（22）：</b>工程题先写 15(a+b)+10c=1，再看每个条件能解出谁。</li>
+      <li><b>双胞胎公式（21）：</b>|x−a|+|x−b| 最小 |a−b|；|x−a|−|x−b| 最小 −|a−b|。</li>
+      <li><b>尺子 + 比例（17）：</b>一个条件给长度、一个给比例，多半是联合充分 C。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="p2-memo">
+  <h2>🌸 考前速记 🌸</h2>
+  <div class="card">
+    <ul class="clean memo">
+      <li>判完一个条件，再判另一个——防 D 漏判。</li>
+      <li>相似看形状，AA 两个角就停；全等看大小，必须带边。</li>
+      <li>x+<span class="frac"><span class="num">1</span><span class="den">x</span></span> 值域 (−∞,−2]∪[2,∞)，复合先看内层。</li>
+      <li>根号不等式：定义域 → 右边符号 → 平方取交集。</li>
+      <li>见 xy+yz+zx：(x+y+z)²≥3(xy+yz+zx)。</li>
+      <li>区域题：化简结论、画边界、找探出去的反例点。</li>
+      <li>涉及 <span class="frac"><span class="num">1</span><span class="den">S<sub>n</sub></span></span>：先查 S<sub>n</sub> 会不会为 0。</li>
+      <li>比例定不住就代数字：设一个量为 1，算到底。</li>
+    </ul>
+  </div>
+  <div class="card closing">
+    <p class="big">🌸 数学 25 题全部陪做完啦 🌸</p>
+    <p>条充 5 对 5 错，错的每一道都不是不会，是漏判、混判定、滑一个数字——这些都是考前瞄一眼就能堵住的洞。予安，歇一会儿，舟舟陪你上岸 🎀</p>
+  </div>
+</section>
+
+</div>
+</div>
+</body>
+</html>
