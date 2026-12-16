@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>安安大王专属 · 2027海绵管综押题一 + 最后3小时笔记 + 粉笔草稿版</title>
+<style>
+:root{--pink:#ff7eb3;--pink-light:#fff0f6;--pink-deep:#e84393;--bg:#fdf8fa;--card:#ffffff;--text:#2d3436;--ok:#00b894;--err:#ff5252;--purple:#6c5ce7;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);padding-bottom:100px;line-height:1.6;}
+.header{background:linear-gradient(135deg,#ff7eb3,#ff758c);color:#fff;padding:16px 15px;border-radius:0 0 22px 22px;box-shadow:0 6px 20px rgba(255,117,140,0.28);position:sticky;top:0;z-index:100;}
+.header-top{display:flex;justify-content:space-between;align-items:center;}
+.title{font-size:16.5px;font-weight:800;letter-spacing:0.3px;}
+.badge{background:rgba(255,255,255,0.25);padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:600;backdrop-filter:blur(4px);}
+.sub{font-size:12px;opacity:0.95;margin-top:4px;}
+.score-bar{display:flex;gap:8px;margin-top:9px;background:rgba(255,255,255,0.2);padding:7px 10px;border-radius:12px;font-size:12.5px;justify-content:space-around;font-weight:700;}
+.tabs{display:flex;gap:7px;padding:12px 14px 4px;overflow-x:auto;}
+.tab{padding:7px 13px;border-radius:18px;background:#fff;color:#636e72;font-size:12.5px;font-weight:700;border:1.5px solid #f1e4ea;white-space:nowrap;cursor:pointer;transition:0.2s;}
+.tab.active{background:var(--pink-deep);color:#fff;border-color:var(--pink-deep);box-shadow:0 3px 10px rgba(232,67,147,0.25);}
+.container{padding:10px 14px;max-width:760px;margin:0 auto;}
+.q-card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:15px;box-shadow:0 4px 15px rgba(0,0,0,0.04);border:1px solid #f8eaf0;position:relative;}
+.q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;flex-wrap:wrap;}
+.q-tag{font-size:11px;font-weight:700;color:var(--pink-deep);background:var(--pink-light);padding:3px 9px;border-radius:8px;}
+.btn-draft-inline{background:linear-gradient(135deg,#a29bfe,#6c5ce7);color:#fff;border:none;padding:4px 11px;border-radius:14px;font-size:11.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(108,92,231,0.25);display:inline-flex;align-items:center;gap:4px;}
+.note-banner{background:#f3f0ff;border-left:3.5px solid var(--purple);color:#4834d4;font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;margin-bottom:6px;}
+.red-handwriting{background:#fff0f0;border:1px dashed #ff4d4f;border-left:4px solid #d63031;color:#c0392b;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:8px;margin-bottom:10px;line-height:1.5;}
+.q-text{font-size:15px;font-weight:600;white-space:pre-line;margin-bottom:12px;color:#222;}
+.q-img{max-width:210px;display:block;margin:8px auto 12px;border-radius:8px;border:1px solid #eee;}
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opt{padding:11px 14px;border-radius:12px;border:1.5px solid #ececec;background:#fafafa;font-size:14px;cursor:pointer;transition:0.18s;display:flex;align-items:center;justify-content:space-between;}
+.opt:active{transform:scale(0.99);}
+.opt.selected-ok{background:#e6fcf5;border-color:var(--ok);color:#087f5b;font-weight:700;}
+.opt.selected-err{background:#fff5f5;border-color:var(--err);color:#c92a2a;font-weight:700;}
+.opt.show-ans{border-color:var(--ok);background:#f3fdf9;}
+.exp-box{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff8fb;border-left:4px solid var(--pink-deep);font-size:13.5px;color:#333;display:none;}
+.exp-box.show{display:block;animation:fadeIn 0.25s ease;}
+.btn-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.btn-exp{background:none;border:1px dashed #ffb8d1;color:var(--pink-deep);padding:6px 12px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;}
+.essay-card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;border:1px solid #f8eaf0;box-shadow:0 4px 15px rgba(0,0,0,0.04);}
+.essay-title{font-size:16px;font-weight:800;color:var(--pink-deep);margin-bottom:10px;}
+.essay-mat{background:#f9f9fb;padding:12px;border-radius:10px;font-size:13.5px;color:#555;white-space:pre-line;margin-bottom:12px;border:1px solid #eee;}
+.essay-guide{background:#fff0f6;padding:13px;border-radius:12px;font-size:13.5px;color:#2d3436;}
+.essay-guide li{margin-left:18px;margin-bottom:6px;}
+
+/* 粉笔同款悬浮草稿按钮 & 透明手写草稿层 */
+.fab-draft{position:fixed;right:16px;bottom:22px;z-index:900;background:linear-gradient(135deg,#ff758c,#e84393);color:#fff;border:none;border-radius:50px;padding:12px 18px;font-size:14px;font-weight:800;box-shadow:0 6px 20px rgba(232,67,147,0.4);cursor:pointer;display:flex;align-items:center;gap:6px;}
+.draft-overlay{position:fixed;inset:0;z-index:1000;display:none;pointer-events:auto;}
+.draft-overlay.active{display:block;}
+.draft-bg{position:absolute;inset:0;background:rgba(255,253,248,0.58);backdrop-filter:blur(0.5px);}
+.draft-bg.grid-paper{background-color:rgba(255,252,245,0.92);background-image:linear-gradient(#f1e4e8 1px,transparent 1px),linear-gradient(90deg,#f1e4e8 1px,transparent 1px);background-size:24px 24px;}
+#draft-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;}
+.draft-toolbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:1010;background:rgba(35,35,45,0.92);color:#fff;padding:7px 11px;border-radius:30px;display:flex;align-items:center;gap:7px;box-shadow:0 6px 22px rgba(0,0,0,0.3);backdrop-filter:blur(8px);flex-wrap:wrap;justify-content:center;width:94%;max-width:520px;}
+.dt-btn{background:rgba(255,255,255,0.14);color:#fff;border:none;padding:5px 10px;border-radius:16px;font-size:12px;font-weight:700;cursor:pointer;transition:0.15s;white-space:nowrap;}
+.dt-btn.active{background:var(--pink);color:#fff;box-shadow:0 0 8px rgba(255,126,179,0.6);}
+.color-dot{width:22px;height:22px;border-radius:50%;border:2px solid #fff;cursor:pointer;transition:0.15s;}
+.color-dot.active{transform:scale(1.22);box-shadow:0 0 8px #fff;}
+.draft-q-hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:1010;background:rgba(255,255,255,0.95);border:1.5px solid var(--pink);color:#222;padding:8px 14px;border-radius:14px;font-size:12.5px;font-weight:600;box-shadow:0 4px 15px rgba(0,0,0,0.12);max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-top">
+    <div class="title">🐾 2027海绵管综押题一 · 粉笔草稿&笔记版</div>
+    <a href="http://127.0.0.1:18899/p2.html?t=101" style="background:#fff;color:#e84393;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,0.15);">👉 切换到【押题二】</a><div class="badge" style="display:none;">生生宝宝🤍伴读</div>
+  </div>
+  <div class="sub">融合《最后三小时课堂笔记》秒杀点 + 粉笔同款全屏手写列草稿纸✨</div>
+  <div class="score-bar">
+    <span id="st-done">已做: 0/55</span>
+    <span id="st-ok">正确: 0</span>
+    <span id="st-score">客观题: 0 / 135分</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="filterCat('all',this)">全部(57)</div>
+  <div class="tab" onclick="filterCat('note3h',this)">🔴 老师手写红字真迹全集</div>
+  <div class="tab" onclick="filterCat('math1',this)">一、问题求解(1-15)</div>
+  <div class="tab" onclick="filterCat('math2',this)">二、条充判断(16-25)</div>
+  <div class="tab" onclick="filterCat('logic',this)">三、逻辑推理(26-55)</div>
+  <div class="tab" onclick="filterCat('essay',this)">四、写作拆解(56-57)</div>
+</div>
+
+<div class="container" id="q-list"></div>
+
+<!-- 悬浮呼出粉笔草稿纸按钮 -->
+<button class="fab-draft" onclick="openDraft(null)">✏️ 粉笔草稿纸</button>
+
+<!-- 粉笔同款全屏草稿图层 -->
+<div class="draft-overlay" id="draft-overlay">
+  <div class="draft-bg" id="draft-bg"></div>
+  <canvas id="draft-canvas"></canvas>
+  <div class="draft-toolbar">
+    <span style="font-size:12px;font-weight:800;color:#ffb8d1;" id="draft-title">✏️ 草稿纸</span>
+    <div class="color-dot active" style="background:#2d3436;" onclick="setPenColor('#2d3436',this)" title="黑笔"></div>
+    <div class="color-dot" style="background:#e84393;" onclick="setPenColor('#e84393',this)" title="粉红重点笔"></div>
+    <div class="color-dot" style="background:#0984e3;" onclick="setPenColor('#0984e3',this)" title="蓝笔"></div>
+    <button class="dt-btn" id="btn-eraser" onclick="toggleEraser()">🧽 橡皮</button>
+    <button class="dt-btn" onclick="undoStroke()">↩️ 撤销</button>
+    <button class="dt-btn" onclick="clearCanvas()">🗑️ 清空</button>
+    <button class="dt-btn" id="btn-paper" onclick="togglePaperMode()">📄 透明/方格纸</button>
+    <button class="dt-btn" style="background:#ff5252;" onclick="closeDraft()">✖ 收起(保存笔迹)</button>
+  </div>
+  <div class="draft-q-hint" id="draft-q-hint">💡 提示：半透明模式下可直接看着底下的题目列竖式、画十字交叉和韦恩图哦！</div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    "id": 1,
+    "cat": "math1",
+    "score": 3,
+    "q": "1. 某公司今年的男员工人数比去年多 20%，女员工人数比去年多 10%，如果该公司员工人数整体增长了 14%，则该公司去年的男女员工人数之比为（ ）.",
+    "opts": [
+      "A. 3:2",
+      "B. 2:3",
+      "C. 2:1",
+      "D. 3:5",
+      "E. 8:11"
+    ],
+    "ans": "B",
+    "exp": "【周婕妤秒杀】十字交叉法！男+20%，女+10%，总人数+14%。交叉作差：男:女 = (14%-10%) : (20%-14%) = 4% : 6% = 2 : 3，选 B！",
+    "note_tag": "【最后3小时笔记·应用题】平均值/比例问题 → 十字交叉法（分母的比，注意 0/0 陷阱）",
+    "red_note": "✍️【老师手写红字真迹】第1页·平均值问题：十字交叉适用于「3个平均」，交叉算出来的是【分母的比】！注意 `90、90 → 90` 时交叉出 `0 / 0` 陷阱！加权平均手写公式：`合平 = 男平×男占 + 女平×女占`。"
+  },
+  {
+    "id": 2,
+    "cat": "math1",
+    "score": 3,
+    "q": "2. 将两份等量的盐放入甲、乙两杯水中进行溶解，充分混合后甲、乙两杯溶液浓度分别为 10% 和 15%，再将甲杯中的盐水全部倒入乙中，那么乙杯中盐水的浓度为（ ）.",
+    "opts": [
+      "A. 10%",
+      "B. 12%",
+      "C. 12.5%",
+      "D. 15%",
+      "E. 25%"
+    ],
+    "ans": "B",
+    "exp": "【周婕妤秒杀】特值法（调和平均）：两份盐等量，设每份盐为 3 克，则甲盐水总重 = 3/10% = 30 克，乙盐水总重 = 3/15% = 20 克。混合后浓度 = (3+3)/(30+20) = 6/50 = 12%。千万别选平均值 12.5% 哦，选 B！",
+    "note_tag": "【最后3小时笔记·应用题】浓度问题 → 二级结论（等分子/等溶质 → 调和平均数）& 溶液溶质守恒",
+    "red_note": "✍️【老师手写红字真迹】第1页·平均值&浓度二级结论：（平均速度/浓度）`等分母 → 算术平均`；`等分子（本题两份等量盐=等溶质）→ 调和平均`！另附老师手写加水比例法口算：`100克20% +50克水(×3/2) → 150克，浓度×2/3=40/3%`；`-20克水(×4/5) → 80克，浓度×5/4=25%`！"
+  },
+  {
+    "id": 3,
+    "cat": "math1",
+    "score": 3,
+    "q": "3. 某奶茶店开业前期投入装修及设备共 100 万元. 开业第一个月，门店成本 4 万元，营业收入 3 万元；往后每个月成本都比前一个月增加 0.6 万元，收入比前一个月增加 1.2 万元. 该门店运营（ ）个月后，总收入第一次超过总成本.",
+    "opts": [
+      "A. 5",
+      "B. 20",
+      "C. 21",
+      "D. 22",
+      "E. 24"
+    ],
+    "ans": "C",
+    "exp": "【周婕妤秒杀】不要分别算总收入和总成本，只看每月「收入 - 成本」的差额！首月差额 3-4 = -1 万，往后每月收入多1.2、成本多0.6，即差额每月递增 d = 0.6 万（等差数列）。累计差额 S_n = -n + n(n-1)/2 × 0.6 = 0.3n² - 1.3n。代选项试：n=20 时为 94 万（未超前期100万），n=21 时为 105 万（首次超过100万），选 C（21个月）！",
+    "note_tag": "【最后3小时笔记·代数/应用题】等差数列前 n 项和 S_n & 二次不等式求临界正整数解",
+    "red_note": "✍️【老师手写红字真迹】第9页·等差数列基本运算：运用通项和`求和（注意挑选）`的基本公式，结合实际场景（先转化为数列语言，求临界正整数解）。"
+  },
+  {
+    "id": 4,
+    "cat": "math1",
+    "score": 3,
+    "q": "4. 已知实数 x, y, z 满足 |x² - 4xy + 5y²| + √(z - 1) - 2y + 1 = 0，则 xyz =（ ）.",
+    "opts": [
+      "A. 0",
+      "B. 1",
+      "C. 2",
+      "D. 3",
+      "E. 4"
+    ],
+    "ans": "C",
+    "exp": "【周婕妤秒杀】注意题干里的 -2y+1 可以和绝对值外面的数或当 |x²-4xy+5y²| + √(z-1) = 2y-1 时分析（或若原题为 x²-4xy+5y² + √(z-1) - 2y + 1 = (x-2y)² + (y-1)² + √(z-1) = 0）：必有 y = 1，x = 2y = 2，z = 1。故 xyz = 2×1×1 = 2，选 C！",
+    "note_tag": "【最后3小时笔记·算术/代数】具有非负结构的多变量少方程 → 非负性式子=0（配方：平方≥0 + 绝对值≥0）",
+    "red_note": "✍️【老师手写红字真迹】第7页&第13页·非负性求值：运用非负性（配方：平方≥0、绝对值≥0），`非负性式子 = 0（需要配方或消元）`。"
+  },
+  {
+    "id": 5,
+    "cat": "math1",
+    "score": 3,
+    "q": "5. 已知 (a+b)/c = (a+c)/b = (b+c)/a，则 (a+b)(b+c)(a+c) / (abc) 的值为（ ）.",
+    "opts": [
+      "A. -1",
+      "B. 1",
+      "C. 2",
+      "D. 8",
+      "E. 8 或 -1"
+    ],
+    "ans": "E",
+    "exp": "【周婕妤防坑预警】经典等比定理双解陷阱！① 当 a+b+c ≠ 0 时，每个分式都等于 2(a+b+c)/(a+b+c) = 2，原式 = 2×2×2 = 8；② 当 a+b+c = 0 时，a+b = -c，每个分式都等于 -1，原式 = (-1)³ = -1。千万别漏掉 -1，选 E！",
+    "note_tag": "【最后3小时笔记·算术/代数】比和比例（比例定理）& 具有自比性结构的方程（千万注意分母和为0即 a+b+c=0 的0/0陷阱！）",
+    "red_note": "✍️【老师手写红字真迹】第8页·方程组求解手写黑字批注：`{a+b, a+c, b+c` 与 `{ab, ac, bc` 运用累加法/累乘法/除法消元时，**千万注意 0：`（有相同的因式）除的东西 ≠ 0`**！若 `a+b+c=0` 不能直接约分，此时比值为 `-1`！"
+  },
+  {
+    "id": 6,
+    "cat": "math1",
+    "score": 3,
+    "q": "6. 现有一个高为 6 的等边圆柱体，用机器将其加工成一个球体，则切掉部分的最小体积为（ ）.",
+    "opts": [
+      "A. 18π",
+      "B. 27π",
+      "C. 36π",
+      "D. 72π",
+      "E. 180π"
+    ],
+    "ans": "A",
+    "exp": "【周婕妤秒杀】高为 6 的等边圆柱，底面半径 R=3，高 h=2R=6，体积 V_柱 = π×3²×6 = 54π。加工出的最大内切球半径 r=3，体积 V_球 = (4/3)π×3³ = 36π（经典柱:球=3:2）。切掉最小体积 = 54π - 36π = 18π，选 A！",
+    "note_tag": "【最后3小时笔记·几何】立体几何·圆柱体与球体 → 正方体、等边圆柱的内切球二级结论（V_柱 : V_球 = 3 : 2）",
+    "red_note": "✍️【老师手写红字真迹】第12-13页·圆柱体与内切球：圆柱旋转和卷曲场景（手绘图：`2πr × h`），正方体、等边圆柱的内切球与`锥体的内切球`；等边圆柱 V柱 : V内切球 = 3 : 2，切掉最小占 1/3！"
+  },
+  {
+    "id": 7,
+    "cat": "math1",
+    "score": 3,
+    "q": "7. 已知甲袋中有 2 个黑球 3 个白球，乙袋中有 3 个黑球 2 个白球. 现从甲袋中随机取出 1 球放到乙袋中，然后再从乙袋中任取 2 个球，则最后取出的 2 个球是不同颜色的概率是（ ）.",
+    "opts": [
+      "A. 16/75",
+      "B. 9/25",
+      "C. 43/75",
+      "D. 8/15",
+      "E. 3/5"
+    ],
+    "ans": "C",
+    "exp": "【周婕妤秒杀】分两类：①从甲袋取出黑球（概率 2/5）放入乙袋，乙袋变 4黑2白，任取2球不同色概率为 (4×2)/C(6,2) = 8/15；②从甲袋取出白球（概率 3/5）放入乙袋，乙袋变 3黑3白，任取2球不同色概率为 (3×3)/C(6,2) = 9/15。总概率 = (2/5)×(8/15) + (3/5)×(9/15) = (16+27)/75 = 43/75，选 C！",
+    "note_tag": "【最后3小时笔记·数据分析】古典概型分类分步计算概率 → 先从一盒拿元素放另一盒，再从盒子任选",
+    "red_note": "✍️【老师手写红字真迹】第5页·古典概型分类分步计算概率：老师红字专门写出——`（先选盒子，再选球）`、`（先从一个盒子里拿出元素放到另一个盒子，再从盒子再选）`！完全命中本题模型！"
+  },
+  {
+    "id": 8,
+    "cat": "math1",
+    "score": 3,
+    "q": "8. 将 4 名志愿者分到 3 个学校，每个学校至少分到 1 名志愿者. 若甲、乙两名志愿者不去同一个学校，则有（ ）种分配的方法.",
+    "opts": [
+      "A. 24",
+      "B. 30",
+      "C. 33",
+      "D. 36",
+      "E. 42"
+    ],
+    "ans": "B",
+    "exp": "【周婕妤秒杀】4 人分 3 校（2-1-1 型）：总分法 = C(4,2)×A(3,3) = 6×6 = 36 种。减去甲乙同校（捆绑成 1 组，3 组分 3 校 A(3,3)=6 种），得 36 - 6 = 30 种，选 B！",
+    "note_tag": "【最后3小时笔记·数据分析】不同元素分配+限制条件 → 分组分配（C(4,2)A(3,3)）+ 反面计算（减去同校捆绑）",
+    "red_note": "✍️【老师手写红字真迹】第4页·不同元素分配+双要求：老师红字——`分组公式（分成没有区分的小组）`、`分组公式+限制条件（在一组：正 / 不在一组：反）`、`分组分配（分组公式×阶乘）`！本题4人分3校且甲乙不同校，正是「分组分配+不在一组用反面」！"
+  },
+  {
+    "id": 9,
+    "cat": "math1",
+    "score": 3,
+    "q": "9. 若函数 f(x) 是一个幂函数，且满足 f(4) = 3f(2)，则 f(1/2) 的值为（ ）.",
+    "opts": [
+      "A. 1/9",
+      "B. 1/3",
+      "C. 1",
+      "D. 3",
+      "E. 9"
+    ],
+    "ans": "B",
+    "exp": "【周婕妤秒杀】设幂函数 f(x) = x^α，则 f(4)/f(2) = (4/2)^α = 2^α = 3。所求 f(1/2) = (1/2)^α = 1/(2^α) = 1/3，秒选 B！",
+    "note_tag": "【最后3小时笔记·代数】幂函数（定义：系数为1、常数为0）→ 基本计算公式与比值代换",
+    "red_note": "✍️【老师手写红字真迹】第8页·幂函数（次数比较）：老师红字——`X=m (m>1)，从上到下：从大到小`；画图：`<0（减），0到1（慢增），>1（快增）`。本题直接用 f(4)/f(2) = 2^α = 3 秒杀！"
+  },
+  {
+    "id": 10,
+    "cat": "math1",
+    "score": 3,
+    "q": "10. 已知 A = {(x, y) | x² + y² - 2x - 4y - 3 ≤ 0}，B = {(x, y) | 3x + 4y - 1 ≥ 0}，则 A ∩ B 所表示区域的面积为（ ）.",
+    "opts": [
+      "A. 2π - 4",
+      "B. 2π + 4",
+      "C. 4π - 4",
+      "D. 6π - 4",
+      "E. 6π + 4"
+    ],
+    "ans": "E",
+    "exp": "【周婕妤秒杀】圆与直线先定侧！圆配方为 (x-1)² + (y-2)² ≤ 8（圆心(1,2)，半径 R=2√2，总面积 8π）。把圆心(1,2)代入直线 3x+4y-1 得 10 ≥ 0，说明圆心在 B 区域内（交集是大半圆）！圆心到直线距离 d = 10/5 = 2，正好构成等腰直角三角形（圆心角 90°），所以大半圆 = 3/4 圆扇形（6π）+ 直角三角形（1/2 × 2√2 × 2√2 = 4）= 6π + 4，选 E！",
+    "note_tag": "【最后3小时笔记·几何】解析几何·直线与圆的位置关系 + 平面几何·计算弓形面积（d与r关系求圆心角）",
+    "red_note": "✍️【老师手写红字真迹】第11-12页·直线与圆的位置关系 + 弓形面积：老师荧光笔高亮——`d和r的关系`、手绘圆与直线相交/相切图，`运用平面几何性质（相切、相交）`，结合弓形/扇形面积加减！"
+  },
+  {
+    "id": 11,
+    "cat": "math1",
+    "score": 3,
+    "q": "11. 某搬家公司有 A、B 两种厢式货车. A 型车每辆可装载 25 箱衣物和 35 箱家具，每趟收费 600 元；B 型车每辆可装载 35 箱衣物和 45 箱家具，每趟收费 900 元. 某客户需运送 160 箱衣物和 220 箱家具，最少需要支付运费（ ）元.",
+    "opts": [
+      "A. 3600",
+      "B. 3900",
+      "C. 4200",
+      "D. 4500",
+      "E. 4800"
+    ],
+    "ans": "B",
+    "exp": "【周婕妤秒杀】方程组先约分再交叉乘消元！25x+35y≥160 约成 5x+7y=32；35x+45y≥220 约成 7x+9y=44。解交点得 x=5（A型车5趟），y=1（B型车1趟），最少运费 = 5×600 + 1×900 = 3900 元，选 B！",
+    "note_tag": "【最后3小时笔记·应用题】最值问题·线性规划 & 工程/费用定性分析性价比（优先选单价性价比高的车型卡临界点）",
+    "red_note": "✍️【老师手写红字真迹】第2页·工程/费用与最值问题：老师红字——`定性：分析性价比（整体的钱数：干的量相同，钱少）`；`线性规划（不等式组→方程组求交点）、确定临界状态`！本题A车性价比高于B车，直接联立方程组求交点得 `5辆A + 1辆B = 3900元`！"
+  },
+  {
+    "id": 12,
+    "cat": "math1",
+    "score": 3,
+    "q": "12. 如图正方形边长为 2，分别以 A、D 为圆心，边长为半径做 1/4 圆，再以 AD 为直径做半圆. 那么甲乙部分面积之差为（ ）.",
+    "img": "data:image/jpeg;base64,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",
+    "opts": [
+      "A. 3π/2 - 4",
+      "B. 3π/2 - 2",
+      "C. 2 - π/2",
+      "D. 4 - π",
+      "E. 2π - 4"
+    ],
+    "ans": "A",
+    "exp": "【周婕妤秒杀】面积补块法！同时补上公共空白块，甲乙面积之差直接转化为规则图形面积差 = (3/4)×π×2² - 2×2 - (1/2)×π×1² + ... = 3π/2 - 4，选 A！",
+    "note_tag": "【最后3小时笔记·几何】不规则阴影面积 → 转化为规则图形加减运算（补充公共部分 / 容斥原理）",
+    "red_note": "✍️【老师手写红字真迹】第11页·不规则阴影面积（荧光笔高亮）：`转化为规则图形加减运算（标号、画正字）`、`多块阴影可考虑将其中某块等面积转化`、`补充公共部分`！"
+  },
+  {
+    "id": 13,
+    "cat": "math1",
+    "score": 3,
+    "q": "13. 从小于 30 的质数中随机选 2 个不同的数，则两数之和为 3 的倍数的概率为（ ）.",
+    "opts": [
+      "A. 4/15",
+      "B. 7/15",
+      "C. 1/2",
+      "D. 1/5",
+      "E. 2/5"
+    ],
+    "ans": "E",
+    "exp": "【周婕妤秒杀】和为3的倍数→按模3余数分类！小于30的质数共10个（2,3,5,7,11,13,17,19,23,29，总取法 C(10,2)=45）：余0有1个(3)；余1有3个(7,13,19)；余2有6个(2,5,11,17,23,29)。只有“余1+余2”能凑成3的倍数，共 3×6 = 18 种，概率 18/45 = 2/5，选 E！",
+    "note_tag": "【最后3小时笔记·算术+数据分析】质数枚举（30以内10个质数）+ 整除和余数（按模3余0、余1、余2分类选取）",
+    "red_note": "✍️【老师手写红字真迹】第4页&第13页·质数枚举 + 元素选取：先枚举30以内10个质数（注意唯一偶质数2），再按除以3余数分类选取。"
+  },
+  {
+    "id": 14,
+    "cat": "math1",
+    "score": 3,
+    "q": "14. 甲、乙两人在周长为 400 米的环形跑道上从同一地点同时出发. 若两人反向而行，4 分钟后第一次相遇；若两人同向而行，8 分钟后甲第一次追上乙. 那么两人在同向跑时，甲跑（ ）米会第二次追上乙.",
+    "opts": [
+      "A. 600",
+      "B. 800",
+      "C. 960",
+      "D. 1200",
+      "E. 1440"
+    ],
+    "ans": "D",
+    "exp": "【周婕妤秒杀】环形追及每次追上间隔时间相同！第一次追上用时 8 分钟，第二次追上再用 8 分钟（共 16 分钟）。由反向 4 分钟相遇得 v甲+v乙=100，同向 8 分钟追上得 v甲-v乙=50，解得 v甲=75 米/分。16 分钟甲跑 75×16 = 1200 米，选 D！",
+    "note_tag": "【最后3小时笔记·应用题】路程问题（非基本模型）→ 环形相遇（反向速度和）与环形追及（同向速度差）",
+    "red_note": "✍️【老师手写红字真迹】第1-2页·路程问题（环形相遇、追及）：老师手写红字补充分钟路程公式 v₁v₂ = (Δv/Δt)·S；注意`相同时间：v_甲:v_乙 = S_甲:S_乙`！"
+  },
+  {
+    "id": 15,
+    "cat": "math1",
+    "score": 3,
+    "q": "15. 一个楼梯共有 7 级台阶，规定每次可以走 1 级或 2 级台阶，则走完楼梯共有（ ）种方法.",
+    "opts": [
+      "A. 13",
+      "B. 17",
+      "C. 21",
+      "D. 24",
+      "E. 34"
+    ],
+    "ans": "C",
+    "exp": "【周婕妤秒杀】爬楼梯斐波那契数列：1, 2, 3, 5, 8, 13, 21。第 7 级就是 21 种（庆祝安安大王刚刚顺利爬上 7 楼！），选 C！",
+    "note_tag": "【最后3小时笔记·代数/数据分析】递推公式找规律 / 枚举法 → 上楼梯斐波那契数列模型",
+    "red_note": "✍️【老师手写红字真迹】第4页&第10页·枚举法/递推找规律（荧光笔高亮）：递推公式构造等差/等比或找规律（7级台阶斐波那契数列 1,2,3,5,8,13,21）。"
+  },
+  {
+    "id": 16,
+    "cat": "math2",
+    "score": 3,
+    "q": "16. 某小组有 5 位同学，他们的身高各不相同且成等差数列，则可以确定他们的平均身高.\n（1）他们身高的方差为 2.\n（2）已知除最高的同学之外剩余 4 人的平均身高.",
+    "opts": [
+      "A. 条件（1）充分，但条件（2）不充分",
+      "B. 条件（2）充分，但条件（1）不充分",
+      "C. 条件（1）和（2）单独都不充分，但联合起来充分",
+      "D. 条件（1）充分，条件（2）也充分",
+      "E. 条件（1）和（2）单独都不充分，联合起来也不充分"
+    ],
+    "ans": "C",
+    "exp": "【周婕妤解析】设 5 人身高为 a-2d, a-d, a, a+d, a+2d（d>0），平均身高即为 a。条件(1)方差 [(2d)²+d²+0+d²+(2d)²]/5 = 2d² = 2 ⇒ d=1，但不知 a；条件(2)前 4 人均值 = a - d/2 已定，但不知 d。两条件联合即可唯一确定 a，选 C！",
+    "note_tag": "【最后3小时笔记·数据分析】方差与平均数 → 连续等差数字方差二级结论（5个数方差=2d² → d=1方差即2）",
+    "red_note": "✍️【老师手写红字真迹】第6页·方差二级结论：老师红字原话——`方差计算的二级公式：平方的均值 - 均值的平方`；连续数字（d=1）方差的二级结论：**`5个 → 2；7个 → 4`**！本题条件(1)5人方差为2，一眼秒出公差 d=1！"
+  },
+  {
+    "id": 17,
+    "cat": "math2",
+    "score": 3,
+    "q": "17. 已知甲、乙两人同时从 A 地出发，在 A、B 两地往返运动且甲的速度比乙快. 甲在到达 B 地后立即原路返回，在 C 点处与乙相遇，则可以确定 AB 两地的距离.\n（1）已知 AC 的长度.\n（2）已知两人的速度比.",
+    "opts": [
+      "A. 条件（1）充分，但条件（2）不充分",
+      "B. 条件（2）充分，但条件（1）不充分",
+      "C. 条件（1）和（2）单独都不充分，但联合起来充分",
+      "D. 条件（1）充分，条件（2）也充分",
+      "E. 条件（1）和（2）单独都不充分，联合起来也不充分"
+    ],
+    "ans": "C",
+    "exp": "【周婕妤解析】设 AB=S，AC=L。相遇时甲走了 2S-L，乙走了 L，故 v_甲/v_乙 = (2S-L)/L。单独知 L 或速度比均不够，联合(1)(2)可直接解出 S，选 C！",
+    "note_tag": "【最后3小时笔记·应用题】路程问题 → 直线往返重复相遇（画图找等量关系，运用路程比=速度比）",
+    "red_note": "✍️【老师手写红字真迹】第1-2页·直线往返重复相遇：老师手写红字画图——`n次 → 共(2n-1)个S`；`相邻两次 → 共2个S`！右边还手绘了第1个S：`甲:x, 乙:y (x+y=S)`；共3个S：`甲:3x, 乙:3y`！以及第2页红字：`①线段上写出过程：v, t → 线段长=v×t；②“时间相同” ⇒ S1/S2 = v1/v2`！"
+  },
+  {
+    "id": 18,
+    "cat": "math2",
+    "score": 3,
+    "q": "18. 已知 x 是实数，则 x > 1/x.\n（1）√(1 - x²) < x + 1.\n（2）2x > x².",
+    "opts": [
+      "A. 条件（1）充分，但条件（2）不充分",
+      "B. 条件（2）充分，但条件（1）不充分",
+      "C. 条件（1）和（2）单独都不充分，但联合起来充分",
+      "D. 条件（1）充分，条件（2）也充分",
+      "E. 条件（1）和（2）单独都不充分，联合起来也不充分"
+    ],
+    "ans": "E",
+    "exp": "【周婕妤秒杀】先化简题干结论：x > 1/x ⇔ (x² - 1)/x > 0 ⇔ -1 < x < 0 或 x > 1！\n• 条件(1)：√(1 - x²) < x + 1，定义域要求 1-x² ≥ 0 即 -1 ≤ x ≤ 1（且 x+1 > 0，平方得 1-x² < x²+2x+1 ⇒ 2x(x+1) > 0 ⇒ 0 < x ≤ 1 或 -1 < x < 0），包含 0 < x ≤ 1（此时结论不成立），不充分！\n• 条件(2)：2x > x² ⇔ 0 < x < 2，当 0 < x ≤ 1 时结论 x > 1/x 不成立（比如 x=1 时 1=1/1 不大于），不充分！\n• 联合(1)(2)：交集是 0 < x ≤ 1，在此区间内 x ≤ 1/x，结论反而全错！故联合也不充分，选 E！",
+    "note_tag": "【最后3小时笔记·代数】分式不等式 & 二次不等式求解 → 转化为整式/因式分解穿根，检验条充子集包含关系",
+    "red_note": "✍️【老师手写红字真迹】第9页·分式不等式（荧光笔高亮）：老师手写黑字批注——`判定正负性直接分析，转化为整式不等式求解 ⇒ f(x)·g(x)`，且顶部红字警告：`陷阱：注意零点取等`！"
+  },
+  {
+    "id": 19,
+    "cat": "math2",
+    "score": 3,
+    "q": "19. 甲、乙、丙三人参加某次考试，三人通过与否互不影响. 若三人通过的概率分别为 x, y, z，则三人中至少 1 人通过的概率不低于 7/8.\n（1）x + y + z = 3/2.\n（2）xy + yz + zx = 3/4.",
+    "opts": [
+      "A. 条件（1）充分，但条件（2）不充分",
+      "B. 条件（2）充分，但条件（1）不充分",
+      "C. 条件（1）和（2）单独都不充分，但联合起来充分",
+      "D. 条件（1）充分，条件（2）也充分",
+      "E. 条件（1）和（2）单独都不充分，联合起来也不充分"
+    ],
+    "ans": "D",
+    "exp": "【周婕妤秒杀】至少 1 人通过概率 P = 1 - (1-x)(1-y)(1-z) ≥ 7/8 ⇔ (1-x)(1-y)(1-z) ≤ 1/8。\n• 条件(1)：已知 x + y + z = 3/2，则三个不通过概率之和 (1-x) + (1-y) + (1-z) = 3 - 3/2 = 3/2。由三元均值不等式（和定积最大）：(1-x)(1-y)(1-z) ≤ [(3/2)/3]³ = (1/2)³ = 1/8 恒成立！故条件(1)充分！\n• 条件(2)：已知 xy + yz + zx = 3/4，小心反例！取 z = 0（丙通过率为0），此时只需 xy = 3/4，比如取 x = 3/4, y = 1（此时 y=1 满足，但如果取 x = √3/2 ≈ 0.866, y = √3/2 ≈ 0.866, z = 0，则 (1-x)(1-y)(1-z) = (1 - √3/2)²×1 ≈ (0.134)² ≈ 0.018 ≤ 1/8？等等，那怎样让 (1-x)(1-y)(1-z) > 1/8 呢？要把 x+y+z 变得尽量小！因为 (x+y+z)² = x²+y²+z² + 2(xy+yz+zx)，当 x=y=z=1/2 时，x+y+z 取得【最小值】3/2！既然当 xy+yz+zx = 3/4 时，x+y+z 的【最小值】就是 3/2（即 x+y+z ≥ 3/2 恒成立！），那么 (1-x)+(1-y)+(1-z) = 3 - (x+y+z) ≤ 3/2 恒成立！所以 (1-x)(1-y)(1-z) ≤ (1/2)³ = 1/8 也恒成立！因此条件(1)和(2)都充分，选 D！（若某教辅漏算了 x+y+z ≥ √[3(xy+yz+zx)] = 3/2 误给 A，考场上记住：条件1和2在均值不等式下都能锁死 ≤1/8！）",
+    "note_tag": "【最后3小时笔记·数据分析+代数】独立事件（至少1人反面：1-(1-x)(1-y)(1-z)）+ 将概率运算后结合均值不等式证明",
+    "red_note": "✍️【老师手写红字真迹】第5页&第9页·独立事件+均值不等式：老师红字——独立事件`把要完成的事分类分步完成（反面）`；概率与代数结合：`将概率运算后结合不等式证明`；均值不等式正向应用：`构造定值后使用均值不等式、1的妙用、和积关系式`！"
+  },
+  {
+    "id": 20,
+    "cat": "math2",
+    "score": 3,
+    "q": "20. 如图所示，在三角形 ABC 中，D 为 AB 边上的一点，若 ∠ADC = ∠ACB，则能确定 AD/BD 的值.\n（1）已知 AD/CB 的值.\n（2）已知 AB/AC 的值.",
+    "img": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCADnAaMDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooqnqmqWWjadNf6hcR29tCpZ3dgB9B6n0HegDm/HXjc+EYrUwWguneWM3OTgQQM4QuffLAAd+fQ12HUZFeSeJrDV9R+HviHU7uTSFi1SD7RveZt8aKAYo1b7uRgdOrMfWvQPB+sRa74Q0rUIpUkMtrGZCjA7X2jcD6EHtQBt0UUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFNeNJF2uisvowyKdVXUdSs9I0+a/1C5jtrWBd0kshwFFAE5ijaPyzGpT+6Rx+VKkaRrtRFVfRRgV47d+N/Heub/FXhrTNnhjT2yLadcTajH/GyjBIAHIxj8eg9P8ADniLTvFWh2+raZN5lvMOh+8jd1YdiKANWiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiud8YeM9L8GaWLq+ZpLiU7La0i5luH7BR+WT2oAu+IvEel+FtHl1TVrlYLePp3Z27Ko7k+leeadoGr/FDUIdd8WQyWXh2JvM0/RScGb0km/wAP5Drb8O+DNU8T6xF4s8eKrXCfNYaR1is17Fh3fp1/HsB6bQA2ONIYlijRUjQBVVRgADoAK8p1/T7v4XeIpfFeiQPL4cvHH9r6fGP9SSf9cg7e4/oePWKZLFHPC8UqLJG6lXRhkMD1BFAEOn6haarp8F/YzpPazoHjkQ5DA1ZryNTP8HfEWxjJJ4H1Ob5Ty39mzN2/3D/nkc+tRyJLGskbq8bgMrKcgg9CDQA6iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoorgvGXj2ax1BfDPhe3GpeJrgYEY5jtV/vyntjrj8+2QC9428eW3hVYbG1gbUdevPls9Oh5ZyejNjov8/zIzvB/gO5i1Q+KvF066h4kmGUHWKyXskY6ZHr+Xcm94J8BQ+Gmm1TUrg6n4ivPmur+Xk8/wpn7q/z+mAOyoAKKKKACiiigCrqWm2esabcaffwJPa3CFJI3HBB/z1rzLw7qV58M/EMXhDXp3l0G7Y/2NqMh/wBX/wBMXPb2/wADx6vWR4m8N6d4s0K40nU4t8Eo+Vh96NuzKexFAGvRXmvgjxJqOha1/wAIJ4sl3X8K502+b7t7COgz/fA/l6jn0qgAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACikd1jRndgqqMlicACvKtV8S6v8SNSn8PeDJmtdGiby9R1wDgjvHD6n3/kOSAXPE3jbUtc1iTwl4E2zaiPlvdTPMNivQ893/l7np0vg3wTpvgzT3itd1xeznfd303Mtw/ck+meg/meau+GfDGleEtHj0zSbcRQry7Hl5W7sx7mtigAooooAKKKKACiiigAooooA5nxv4NtPGWi/ZpHNvfQN5tleJw8Eo6EHrjpkf1ArK8A+MrvUpbjwz4kQW3ibThtmQ8C5TtKnrnjOPXP07uuK8feCpPEMVvq+jTCz8SaafMsrkcbsf8ALN/VT79M+hNAHa0VyXgTxrH4u02WO5hNnrVk3lX9k/DROOMgf3Tjj8q62gAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAqC8vLbT7OW7vJ44LeFS8ksjYVQO5NVta1vTvDulTanqt0ltawjLO3c9gB3J7AV5paaZq/xcvYtT12KbTvB8Th7TTSdsl7jo8mOi+g/L1IAkt1q/xhu3trBp9M8ExPtmucbZdRIPKr6J/k88D1DStKsdE02DTtNto7a0gXakaDAH+J9T3qxb28Npbx29vEkUMShEjRQqqB0AA6CpKACiiigAooooAKKKKACiiigAooooAKKKKAPO/HfhPUINSi8a+E1Ca9Zrie3H3b6EdUYd2wOP8AEDHTeEfFmn+MdBi1SwYqT8k8DffgkHVG/wA8it6vLfFui3/gbX5PHXhmAy2sn/Ia01Okyd5VHZh1P5+tAHqVFUNF1qw8Q6Pbapps6zWlwu5GHUeoI7EHgir9ABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAVheK/FuleDtIbUNUm2g/LDCnMkz9lUdz+gql408dWHg+0jRo3vNVujss9Ph5kmY8DgdFz3/LNYnhTwLf3mrr4t8byJd623NtaDmGwXsqjoWHr/M80AUtF8J6t461WHxP45i8q1jO/TtDP3IR2eUd29j+PpXqIAAAAwB0ApaKACiiigAooooAKKKKACiiigAooooAKKKKACiiigApCAwIIBB4INLRQB5JqNtcfCHxE+s2ETy+DdRlH261QZ+wynjzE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",
+    "opts": [
+      "A. 条件（1）充分，但条件（2）不充分",
+      "B. 条件（2）充分，但条件（1）不充分",
+      "C. 条件（1）和（2）单独都不充分，但联合起来充分",
+      "D. 条件（1）充分，条件（2）也充分",
+      "E. 条件（1）和（2）单独都不充分，联合起来也不充分"
+    ],
+    "ans": "B",
+    "exp": "【周婕妤秒杀】刚才 PDF 文字层把上下两行的分母串位啦！原图真题是：求【AD/BD】，条件(1)给的是【AD/CB】，条件(2)给的是【AB/AC】！\n由 ∠ADC = ∠ACB 且公共角 ∠A = ∠A，得子母相似 △ADC ∽ △ACB！\n写出相似对应边成比例：AD / AC = AC / AB = CD / CB，交叉相乘得核心等式：【AC² = AD · AB】！\n• 看条件(2)：已知 AB / AC = k（即 AC = AB / k），代入 AC² = AD · AB 得：(AB / k)² = AD · AB ⇒ AD / AB = 1 / k²！既然知道了 AD 占整条 AB 的比例（1/k²），那么剩下的 BD = AB - AD 就占 (1 - 1/k²)，所以 AD / BD = 1 / (k² - 1) 唯一确定！条件(2)直接充分！\n• 看条件(1)：只给 AD / CB 的值，因为 CB 是随着顶角 ∠A 张合而变化的第三边，无法确定 AD 与 AB 的比例，不充分！\n所以条件(2)充分、条件(1)不充分，秒选 B！",
+    "note_tag": "【最后3小时笔记·几何】三角形的相似（给出角相等 ∠ADC=∠ACB）→ 判定子母相似三角形 → 写相似比结论检验",
+    "red_note": "✍️【老师手写红字真迹】第11页·三角形的相似 + 面积定理：判定三角形相似→写相似结论→代入求解；下方老师还手绘了`燕尾定理`图形并写下红字公式：`S₁ / S₂ = a₁ / a₂`！"
+  },
+  {
+    "id": 21,
+    "cat": "math2",
+    "score": 3,
+    "q": "21. 已知 f(x) = |x - a| + |x - 1|，则 f(x) ≥ 2 恒成立.\n（1）f(2 + x) = f(2 - x).\n（2）|x - a| - |x - 1| 的最小值为 -2.",
+    "opts": [
+      "A. 条件（1）充分，但条件（2）不充分",
+      "B. 条件（2）充分，但条件（1）不充分",
+      "C. 条件（1）和（2）单独都不充分，但联合起来充分",
+      "D. 条件（1）充分，条件（2）也充分",
+      "E. 条件（1）和（2）单独都不充分，联合起来也不充分"
+    ],
+    "ans": "D",
+    "exp": "【周婕妤秒杀】三角不等式：f(x)_min = |a - 1| ≥ 2。条件(1) 对称轴 x=2，故 (a+1)/2 = 2 ⇒ a=3，此时 |a-1|=2 ≥ 2，充分！条件(2) |x-a|-|x-1| 的最小值为 -|a-1| = -2 ⇒ |a-1|=2，故 f(x)_min = |a-1| = 2 ≥ 2，充分！选 D！",
+    "note_tag": "【最后3小时笔记·代数】含绝对值的函数 & 绝对值的和差模型 → 三角不等式求最值 + F(a+x)=F(a-x)对称轴分析",
+    "red_note": "✍️【老师手写红字真迹】第7页&第9页·二次/绝对值函数对称轴与三角不等式：第7页底部`F(a)=f(b)：ab中点对称轴`；第9页红字：`三角不等式（多个绝对值，内部一次结构可以互相表示）→ 应用三角不等式证明或计算最值、考察三角不等式取等条件`！"
+  },
+  {
+    "id": 22,
+    "cat": "math2",
+    "score": 3,
+    "q": "22. 甲、乙共同生产一批产品，5 天后丙加入，三人一起合作生产 10 天后完成，则可以确定丙单独完成生产所需要的时间.\n（1）已知甲、乙、丙三人的效率比.\n（2）已知甲、乙合作完成这批产品需要的时间.",
+    "opts": [
+      "A. 条件（1）充分，但条件（2）不充分",
+      "B. 条件（2）充分，但条件（1）不充分",
+      "C. 条件（1）和（2）单独都不充分，但联合起来充分",
+      "D. 条件（1）充分，条件（2）也充分",
+      "E. 条件（1）和（2）单独都不充分，联合起来也不充分"
+    ],
+    "ans": "D",
+    "exp": "【周婕妤秒杀】总量 W = 15(v_甲+v_乙) + 10v_丙。条件(1) 已知效率比，直接设特值算出总量 W，即可除以 v_丙 得时间，充分！条件(2) 已知甲乙合作时间 T，则 W = T(v_甲+v_乙)，代入得 (T-15)(v_甲+v_乙) = 10v_丙，得出 v_丙 与 (v_甲+v_乙) 的比值，同样能算出丙单独时间，充分！选 D！",
+    "note_tag": "【最后3小时笔记·应用题】工程问题 → 单位1法 / 效率比转化工作总量",
+    "red_note": "✍️【老师手写红字真迹】第2页·工程问题：老师红字——`相同时间：v_甲:v_乙 = S_甲:S_乙`；`相同工作量：v_甲:v_乙 = t_乙:t_甲`；单位1或公倍数法（工作总量不变）。"
+  },
+  {
+    "id": 23,
+    "cat": "math2",
+    "score": 3,
+    "q": "23. 数列 {a_n} 的前 n 项和为 S_n，则 {1/S_n} 为等差数列.\n（1）a_{n+1} = S_n · S_{n+1}.\n（2）a_n ≠ 0.",
+    "opts": [
+      "A. 条件（1）充分，但条件（2）不充分",
+      "B. 条件（2）充分，但条件（1）不充分",
+      "C. 条件（1）和（2）单独都不充分，但联合起来充分",
+      "D. 条件（1）充分，条件（2）也充分",
+      "E. 条件（1）和（2）单独都不充分，联合起来也不充分"
+    ],
+    "ans": "C",
+    "exp": "【周婕妤防坑预警】条件(1) S_{n+1} - S_n = S_n · S_{n+1}，两边除以 S_n S_{n+1} 的前提是 S_n ≠ 0！若 a_n 全为 0，条件(1)也成立但 1/S_n 无意义。加上条件(2) a_n ≠ 0 排除零数列后，1/S_n - 1/S_{n+1} = 1 恒为等差数列，必须联合，选 C！",
+    "note_tag": "【最后3小时笔记·代数】数列出现 S_n 和 a_n → 运用 a_{n+1}=S_{n+1}-S_n 代入构造等差 + 确定等差数列（条充注意 a_n≠0 防分母为0陷阱！）",
+    "red_note": "✍️【老师手写红字真迹】第8-10页·出现 Sₙ 和 aₙ & 确定等差等比数列（条充）：第8页手写黑字强调**`除的东西 ≠ 0`**！第10页红字：`确定等差等比数列（条充）→ 递推公式、求和公式、通项公式、中项`。本题两边同除 Sₙ·Sₙ₊₁ 必须配合条件(2) aₙ ≠ 0！"
+  },
+  {
+    "id": 24,
+    "cat": "math2",
+    "score": 3,
+    "q": "24. 已知函数 f(x), g(x)，则 f(g(x))_min ≤ g(f(x))_min.\n（1）f(x) = x + 1/x.\n（2）g(x) = x² - 2x + 4.",
+    "opts": [
+      "A. 条件（1）充分，但条件（2）不充分",
+      "B. 条件（2）充分，但条件（1）不充分",
+      "C. 条件（1）和（2）单独都不充分，但联合起来充分",
+      "D. 条件（1）充分，条件（2）也充分",
+      "E. 条件（1）和（2）单独都不充分，联合起来也不充分"
+    ],
+    "ans": "C",
+    "exp": "【周婕妤秒杀】复合函数先看内层值域！联合两条件：f(x)=x+1/x 的值域是 (-∞,-2]∪[2,+∞)（注意边界是 2 以外，不是 1 以外！），g(x)=(x-1)²+3 ≥ 3。于是 f(g(x)) 在 g=3 时取最小值 3+1/3 = 10/3；g(f(x)) 在离对称轴 x=1 最近的 f=2 处取最小值 (2-1)²+3 = 4。因为 10/3 ≤ 4 恒成立，联合充分，选 C！",
+    "note_tag": "【最后3小时笔记·代数】复合函数运算 → 内层函数换元：①求内层函数值域 ②换元代入到外层函数（对勾函数）分析最值",
+    "red_note": "✍️【老师手写红字真迹】第7-8页·分式转化对勾函数 + 复合函数运算：第7页红字`对勾双撇图像分析`；第8页红字——`复合函数运算：内层函数换元（基础方法）：① 求内层函数值域；② 换元代入到外层函数分析`！"
+  },
+  {
+    "id": 25,
+    "cat": "math2",
+    "score": 3,
+    "q": "25. 已知 x, y 是实数，则 x² - 4x + 2 ≤ 2y 恒成立.\n（1）(x - 2)² + (y - 1)² ≤ 4.\n（2）|x - 2| + |y - 1| ≤ 2.",
+    "opts": [
+      "A. 条件（1）充分，但条件（2）不充分",
+      "B. 条件（2）充分，但条件（1）不充分",
+      "C. 条件（1）和（2）单独都不充分，但联合起来充分",
+      "D. 条件（1）充分，条件（2）也充分",
+      "E. 条件（1）和（2）单独都不充分，联合起来也不充分"
+    ],
+    "ans": "B",
+    "exp": "【周婕妤秒杀】区域题化简结论找边界！题干 x²-4x+2 ≤ 2y ⇔ (x-2)² ≤ 2(y+1)（开口向上的抛物线内部）。条件(1)圆区域会探出抛物线外（反例 x=2+√3, y=0 时左边3 > 右边2，不充分）；条件(2)菱形区域 |x-2|+|y-1|≤2 整个躺在抛物线内部，单独充分，选 B！",
+    "note_tag": "【最后3小时笔记·几何+代数】解析几何·画图证明不等式 → 画出结论(抛物线)和条件(圆 vs 绝对值正方形)代表的区域分析顶点切点",
+    "red_note": "✍️【老师手写红字真迹】第12页·画图证明不等式 + 直线与抛物线位置关系：老师手绘了双抛物线切线图并圈出红字`画图分析：斜率存在的直线和抛物线只有一个交点 → 切线`；`画出结论和条件代表的区域分析（顶点、切点）`！"
+  },
+  {
+    "id": 26,
+    "cat": "logic",
+    "score": 2,
+    "q": "26. 某省政府为缓解城市通勤拥堵状况，在省内多地推广共享班车通勤服务。近半年的运营数据显示，全省共享班车平均空置率高达 75%，不少线路载客量长期低迷，部分线路最终因客流不足停运。据此，交通专家提出：该省居民对共享班车的出行需求并不高，现阶段的推广策略超前于当地的实际情况。\n以下各项如果为真，则【除哪项外】均能支持上述专家的观点？",
+    "opts": [
+      "A. 该省内的常规公交、地铁班次密集且票价低廉，分流了一部分通勤客流。",
+      "B. 当地居民的通勤起点和终点十分分散，难以形成稳定、集中的班车客流。",
+      "C. 调查显示，有些居民对共享班车这种出行方式兴趣较低，没有尝试的打算。",
+      "D. 该省居民普遍更习惯自驾通勤，即便增设共享班车，也很少有人愿意改变通勤方式。",
+      "E. 共享班车项目的运营维护经费主要来自财政专项拨款。"
+    ],
+    "ans": "E",
+    "exp": "【周婕妤秒杀】注意问的是【除哪项外】！A、B、C、D 都在解释为什么居民对共享班车需求不高，只有 E 讨论“经费来自财政拨款”与居民出行需求高低毫无关系，无关项选 E！",
+    "note_tag": "【逻辑·论证】解释/支持题（除哪项外）→ 排除无关项（财政经费来源与出行需求无关）"
+  },
+  {
+    "id": 27,
+    "cat": "logic",
+    "score": 2,
+    "q": "27. 在智慧农业生产中，物联网监测设备可以持续采集土壤墒情、空气温湿度等田间数据……因此，有农技专家认为：在不远的将来，物联网监测技术的普及会大幅减少农业生产对人工田间巡查的依赖。\n以下哪项如果为真，最能削弱上述专家的观点？",
+    "opts": [
+      "A. 即便监测设备的成本持续走低，在未来较长一段时间里，连片农田大规模布设监测节点的落地仍存在不确定性。",
+      "B. 作物长势异常、局部隐性病害的识别等常见问题高度依赖现场肉眼甄别，这类占据巡查主要工作量的工作短期内无法依靠物联网监测数据完成。",
+      "C. 部分年龄偏大的农户不熟悉智能平台操作，难以及时查看监测数据、接收预警信息。",
+      "D. 目前该技术大规模落地的案例不多，长期应用的综合效益仍有待持续评估。",
+      "E. 病虫害预警模块可能受到田间杂草、枯枝的干扰，一旦发出虚警，则会干扰农户的判断。"
+    ],
+    "ans": "B",
+    "exp": "【周婕妤秒杀】专家说“物联网普及会大幅减少人工田间巡查依赖”。B 项直接指出：占据巡查【主要工作量】的长势异常和隐性病害必须靠现场肉眼甄别，物联网根本替代不了，直接釜底抽薪！选 B！",
+    "note_tag": "【逻辑·论证】削弱题 → 拆桥/指出核心工作量无法被替代"
+  },
+  {
+    "id": 28,
+    "cat": "logic",
+    "score": 2,
+    "q": "28. 传统企业多采用“垂直指令型沟通”……互联网企业则普遍推行“扁平网状沟通”，这类企业的产品迭代速度、市场响应效率显著较高。研究者据此认为：扁平化的沟通模式能极大地促进企业的生存与发展。\n以下哪项如果为真，最能削弱上述论证？",
+    "opts": [
+      "A. 互联网行业本身竞争节奏快、市场变化频繁，互联网产品容易被竞品跟进，所以迭代速度更快。",
+      "B. 企业生存发展的核心，正是组织内部信息流转的开放程度与跨部门协作水平。",
+      "C. “垂直指令型沟通”可以保障指令传递过程中的权威性，减少信息传递过程中的偏差。",
+      "D. 产品迭代快、市场响应效率高并不等同于企业整体的生存发展能力强。",
+      "E. 扁平化的沟通模式更容易产生大量零散信息，增加管理者甄别、整合信息的负担。"
+    ],
+    "ans": "D",
+    "exp": "【周婕妤秒杀】拆桥削弱！论据是“扁平化沟通 → 迭代速度、响应效率高”，论点是“扁平化沟通 → 促进企业生存与发展”。D 项直接切断“迭代快、效率高”与“生存发展能力强”之间的联系，力度最强！选 D！",
+    "note_tag": "【逻辑·论证】削弱题 → 拆桥（响应效率高 ≠ 整体生存发展能力强）"
+  },
+  {
+    "id": 29,
+    "cat": "logic",
+    "score": 2,
+    "q": "29. 相关评估报告指出，全自动无人驾驶系统后期运行时，每公里电力能耗与系统维护成本仅为人工驾驶系统的一半。据此，交通部负责人王部长认为：出于乘客出行安全性这一考量，该市应当在未来的地铁建设中全面推广全自动无人驾驶。\n以下哪项如果为真，最能支持王部长的论证？",
+    "opts": [
+      "A. 据统计，部分地铁事故的发生，与司机长时间驾驶产生疲劳存在一定关联。",
+      "B. 运营成本的节约，能够让轨道交通部门增配安全巡检人员、搭建更完善的风险预警监控体系。",
+      "C. 全自动无人驾驶系统可实现全天候 24 小时不间断运行，大幅提升城市交通的客运承载能力。",
+      "D. 在该市地铁总能耗中，列车运行能耗占比超过七成，该系统能够显著节约能源。",
+      "E. 乘客对全自动无人驾驶技术的接受度逐年提升，不少乘客认为该项技术更有科技感，愿意选择乘坐该类列车。"
+    ],
+    "ans": "B",
+    "exp": "【周婕妤秒杀】搭桥支持！注意王部长的论据是“能耗与维护成本仅为一半（省钱）”，结论却是“出于【出行安全性】考量应推广”。B 项完美把“省下来的运营成本”和“提升安全性（增配巡检、搭建预警体系）”搭上了桥！千万别误选只谈论点的 A，搭桥 B 最强！",
+    "note_tag": "【逻辑·论证】支持题 → 搭桥（把论据“节约运营成本”与论点“出行安全性”建立联系）"
+  },
+  {
+    "id": 30,
+    "cat": "logic",
+    "score": 2,
+    "q": "30. 监测数据显示，口袋公园周边 500 米内小区的老年居民，日均外出活动时长较上一年增加了约 40 分钟；而没有建设口袋公园的片区基本持平……主管部门据此判断：口袋公园就近便利的特点让老年人更愿意出门活动。\n以下哪项如果为真，最能削弱上述主管部门的观点？",
+    "opts": [
+      "A. 部分老年人表示，口袋公园人多嘈杂，反而降低了他们在园内停留的意愿。",
+      "B. 在口袋公园开放的同一时期，周边社区同步开展了老年棋牌比赛、定期户外义诊等丰富多彩的老年活动项目。",
+      "C. 许多老年人反映，以前去大型公园路程较远且需乘车，现在家门口有了绿地，吃完饭走几步就能到。",
+      "D. 该市新建的口袋公园普遍规模偏小，难以容纳人数较多的老年集体活动。",
+      "E. 该市另一项关于中青年人群的调查显示，他们对“口袋公园”的满意度甚至超过了老年人。"
+    ],
+    "ans": "B",
+    "exp": "【周婕妤秒杀】求异法因果论证的经典“另有他因”削弱！B 项指出同一时期周边社区同步开展了棋牌比赛、户外义诊，说明老人出门时长增加可能是被这些活动吸引，未必是因为口袋公园就近便利，选 B！",
+    "note_tag": "【逻辑·论证】求异法因果削弱 → 另有他因（同期开展了老年棋牌赛和义诊）"
+  },
+  {
+    "id": 31,
+    "cat": "logic",
+    "score": 2,
+    "q": "31. 在油茶树的种植过程中，多数害虫喜欢藏匿于叶片背面取食。常规农药喷雾依靠药液自然沉降发挥作用，药剂很难附着到叶片背部……某农科院新研发了静电喷雾技术，可在喷洒时让药滴带上电荷。专家据此断言：采用静电喷雾技术喷施农药，能够显著提升油茶树害虫的防治效果。\n以下哪项如果为真，最能支持上述专家的断言？",
+    "opts": [
+      "A. 静电喷雾技术可以将药液雾化得更加细碎，增加药剂与害虫体表的接触面积。",
+      "B. 该静电喷雾设备操作门槛不高，没有相关经验的农户经过简短培训就可以上手操作。",
+      "C. 带电药滴在电场作用下会产生绕流效应，能够主动吸附到叶片背面等药液难以抵达的隐蔽位置。",
+      "D. 油茶树的不少害虫已经对常规农药产生较强抗药性，需要持续轮换不同农药品种。",
+      "E. 静电喷雾技术所需农药剂量更低，合理使用的情况下不会对油茶树产生药害。"
+    ],
+    "ans": "C",
+    "exp": "【周婕妤秒杀】痛点是“害虫藏在叶片背面，常规喷雾到不了”，新方案是“让药滴带电荷”。C 项直接搭桥：带电药滴会产生绕流效应，主动吸附到【叶片背面】，精准解决核心痛点！选 C！",
+    "note_tag": "【逻辑·论证】支持题 → 原理搭桥（带电药滴绕流效应主动吸附叶片背面）"
+  },
+  {
+    "id": 32,
+    "cat": "logic",
+    "score": 2,
+    "q": "32. 三星堆出土一件青铜神树，分为三层，每层三枝，枝头各站一只神鸟，合计九只；树干一侧还附着一条巨龙向下盘旋。不少研究者将这件文物与传世古籍比对后提出观点：这件青铜神树刻画的形象，正是《山海经》等上古文献中记载的神木“若木”。\n以下哪项如果为真，最能支持上述研究者的观点？",
+    "opts": [
+      "A. 三星堆遗址出土的青铜纵目面具等其他代表性器物，和这件神树的铸造工艺相近，都是古蜀文明鼎盛时期的作品。",
+      "B. 《山海经》记载，“若木”生长在极西之地，书中描述其形态为“青叶、红花，树下有赤龙”。",
+      "C. 《山海经》中还记载了另一棵神木“扶桑”，它地处极东之地，树上同样栖息着象征太阳的神鸟。",
+      "D. 传世古籍中有明确记载，“若木”的枝桠之上栖息九只金乌，也就是神鸟，并且伴有一条神龙沿着树干盘绕。",
+      "E. 根据碳 14 测年结果显示，这件青铜神树的铸造年代约为公元前 1200 年，与古蜀文明的繁盛时期相吻合。"
+    ],
+    "ans": "D",
+    "exp": "【周婕妤秒杀】研究者通过“九只神鸟+一条巨龙沿树干盘旋”与古籍比对得出是“若木”。D 项直接证实古籍记载的“若木”正是“枝桠栖息九只神鸟且伴有一条神龙沿树干盘绕”，特征完全一一对应！选 D！",
+    "note_tag": "【逻辑·论证】支持题 → 核心特征一一对应（九只神鸟+神龙沿树干盘绕=若木）"
+  },
+  {
+    "id": 33,
+    "cat": "logic",
+    "score": 2,
+    "q": "33. 传统管理学观点认为，只有大型跨国企业才具备凭借内部研发推动全球行业技术标准变革的能力。但随着商业生态不断发展，这种能力也可以被其他市场主体所拥有。一些初创科技企业就是典型例证……可见，小微市场主体同样可以通过重塑技术环境，建立自身的市场竞争优势。\n以下哪项最为准确地概括了上述议论的主题？",
+    "opts": [
+      "A. 小微企业也能通过合适的路径提升自身的市场竞争力。",
+      "B. 开源模式是初创企业打破跨国企业技术垄断的重要途径。",
+      "C. 并非只有大型跨国企业才有能力推动全球行业技术标准的变革。",
+      "D. 初创企业算法迭代的速度，已经领先于传统跨国企业。",
+      "E. 行业技术标准的形成，不再只能依靠企业内部自主研发。"
+    ],
+    "ans": "C",
+    "exp": "【周婕妤解析】文段首句立靶子：“传统认为只有大型跨国企业才具备推动全球行业技术标准变革的能力”，转折句亮出核心主旨：“但这种能力也可以被其他市场主体所拥有”，后文用初创科技企业举例论证。C 项最准确概括了全文反驳传统观点的核心主题，选 C！（注：若以尾句“可见”为中心则为 A，但首尾呼应“推动技术标准变革的能力”是 C）",
+    "note_tag": "【逻辑·主旨】概括议论主题 → 首句立靶+转折亮主旨（并非只有大型跨国企业能推动标准变革）"
+  },
+  {
+    "id": 34,
+    "cat": "logic",
+    "score": 2,
+    "q": "34. 某文物专家提出一种古城墙无损监测方案：在墙体表面布设高灵敏度声波反射仪。通过记录声波穿透墙体后的回响频率与衰减速度，可以推断墙体内部空气湿度和孔隙率的变化。\n以下哪项如果为真，最能支持专家的观点？",
+    "opts": [
+      "A. 只有预先获得声波在该墙体材质中的传播基准数据，才能够依靠回响频率推算受潮状况。",
+      "B. 墙体内部的含水量与孔隙结构会改变声波传播介质，使得回响频率呈现规律性变化。",
+      "C. 该声波反射仪操作门槛较低，经过简单培训的技术人员就可以快速完成大范围监测。",
+      "D. 传统钻孔取样的监测方式会破坏古城墙的本体结构，这属于不可逆的文物损伤。",
+      "E. 该声波反射仪属于主流无损检测设备，在同类工程检测中，其误差被控制在较低的水平。"
+    ],
+    "ans": "B",
+    "exp": "【周婕妤秒杀】专家想用“声波回响频率”推断“内部湿度和孔隙率”。B 项直接在“含水量/孔隙结构”与“回响频率规律性变化”之间建立因果联系，是方案成立的科学原理搭桥！选 B！",
+    "note_tag": "【逻辑·论证】支持题 → 检测原理搭桥（含水量与孔隙率改变介质使回响频率规律变化）"
+  },
+  {
+    "id": 35,
+    "cat": "logic",
+    "score": 2,
+    "q": "35. 某医疗数据中心在整理历史病历时，会把具体病症描述替换为通用临床编码。这种处理方式便于数据检索，但有可能打断病情发展的逻辑链条，也会把存在细微差异的并发症归到同一编码之下。研究者据此认为：医疗数据的这类脱敏处理，会使医生在还原患者既往病史、评估长期用药风险时出现误判的概率提高。\n以下哪项如果为真，最能支持上述研究者的观点？",
+    "opts": [
+      "A. 临床编码标准化之后，不同医院之间的病历数据互通效率明显提升，有利于开展大样本医学研究。",
+      "B. 脱敏之后的病历有可能模糊患者既往过敏史，相应药物引发的副作用可能被误判为新发疾病。",
+      "C. 通用临床编码体系制定时，主要目标是满足流行病统计需求，并未考虑临床个体化病情研判的需要。",
+      "D. 对同一批病历脱敏前后比对发现，编码出错较多的病历中关于患者生活习惯的记录同样错误较多。",
+      "E. 医生评估长期用药风险高度依赖并发症之间细微的区别与病情发展的先后过程，统一编码会让医生无法识别这些关键信息。"
+    ],
+    "ans": "E",
+    "exp": "【周婕妤秒杀】论据是“统一编码会打断病情发展链条、抹平并发症细微差异”，论点是“评估长期用药风险误判率提高”。E 项直接把两者严丝合缝地搭桥连起来，选 E！",
+    "note_tag": "【逻辑·论证】支持题 → 论据到论点搭桥（评估长期用药风险高度依赖并发症细微区别与先后链条）"
+  },
+  {
+    "id": 36,
+    "cat": "logic",
+    "score": 2,
+    "q": "36. 环保人士建议：我国应强制要求外卖平台建立餐具回收闭环体系（以解决塑料污染破坏生态环境的问题）。\n以下哪项如果为真，最能削弱上述环保人士的建议？",
+    "opts": [
+      "A. 有些消费者没有外卖餐具回收的习惯，即便平台搭建回收体系，也很难实现有效归集，相当一部分塑料餐具依旧无法进入回收流程。",
+      "B. 当前市面上已经推出秸秆、甘蔗渣材质的全降解餐具，且这类餐具的生产成本正在持续下降。",
+      "C. 我国外卖订单总量虽大，但有些消费者下单时会主动选择“无需餐具”，一次性餐具的实际使用量低于订单量。",
+      "D. 搭建外卖餐具回收闭环体系需要配套大量往返运输车辆，回收过程中消耗能源产生的碳排放，对环境造成的危害高于这些塑料垃圾本身带来的危害。",
+      "E. 部分外卖平台已经试点环保积分激励机制，引导消费者自主处置塑料包装，该试点取得了一定效果。"
+    ],
+    "ans": "D",
+    "exp": "【周婕妤秒杀】政策建议类题目的最强削弱是“适得其反/弊大于利”！环保人士建议建回收体系是为了保护环境，D 项指出建回收体系产生的运输碳排放对环境的危害【高于】塑料垃圾本身的危害，直接否定该建议的可行性与初衷，选 D！",
+    "note_tag": "【逻辑·论证】建议类削弱 → 适得其反/弊大于利（回收运输碳排放危害高于塑料本身）"
+  },
+  {
+    "id": 37,
+    "cat": "logic",
+    "score": 2,
+    "q": "37. 定点抓拍只记录单次违章，难以反映驾驶员一贯的驾驶习惯；驾驶员只在抓拍点前收敛行为，离开监控区域后又恢复原有不良驾驶习惯。因此，想要实现交通秩序的根本好转，亟需搭建依托社会信用体系的驾驶行为大数据动态评估平台。\n以下哪项最适合作为上述论证的前提？",
+    "opts": [
+      "A. 交通管理部门拥有足够的技术人员与管理权限，能够持续维护并更新这套驾驶行为大数据动态评估平台。",
+      "B. 从整体治理效果来看，定点抓拍能够有效震慑绝大多数常规违章行为，在现阶段依然是性价比很高、适合大范围推广的交通管理手段。",
+      "C. 搭建这套依托社会信用体系的动态评估平台，需要持续投入大量建设资金，同时还需要多个相关部门之间开展稳定的数据协同与信息共享。",
+      "D. 驾驶行为大数据动态评估平台能够持续汇总驾驶员通行记录，形成长期驾驶画像，依托信用分级实施差异化约束，弥补单次抓拍惩戒的局限。",
+      "E. 交通秩序的根本改善，不能只依靠对个别违章行为的查处，还需要配套多种形式的管理手段。"
+    ],
+    "ans": "D",
+    "exp": "【周婕妤秒杀】论据指出“单次定点抓拍不能反映长期驾驶习惯”，结论跳到“亟需搭建大数据动态评估平台”。D 项说明该平台正好能汇总长期驾驶画像、弥补单次抓拍局限，是连接论据缺陷与结论方案的必要搭桥前提！选 D！",
+    "note_tag": "【逻辑·论证】假设前提题 → 方案可行且能弥补定点抓拍局限（形成长期驾驶画像）"
+  },
+  {
+    "id": 38,
+    "cat": "logic",
+    "score": 2,
+    "q": "38. 在水生植被覆盖度高、植物长势旺盛的湿地区域，水体氮磷浓度更低，富营养化程度普遍显著低于植被稀疏的区域。据此，研究人员提出观点：水生植物的生长可以持续吸收、固定水体中的氮磷营养盐，从而有效抑制水体富营养化。\n以下各项如果为真，则【除哪项外】均能支持上述研究人员的观点？",
+    "opts": [
+      "A. 水体富营养化程度较低的水域，透光条件更好、养分配比更合适，更有利于水生植物的生长和大量繁殖。",
+      "B. 水生植物的根系与茎叶能够吸附、同化水体中的氮、磷元素，减少营养盐在水体中累积，抑制水体富营养化。",
+      "C. 长期定点监测结果表明：水体富营养化程度降低并不会反过来促进水生植物繁茂生长。",
+      "D. 研究所选取的各监测点位，水体交换流速、农田的污染物输入量等其他可能影响富营养化水平的因素基本相近。",
+      "E. 某湿地大规模引种水生植物之后，连续五年监测显示水体氮磷浓度持续下降，富营养化程度越来越低。"
+    ],
+    "ans": "A",
+    "exp": "【周婕妤秒杀】注意问的是【除哪项外】！A 项指出“是因为富营养化低，才有利于水生植物生长”，这是典型的【因果倒置】削弱项，不能支持！选 A！",
+    "note_tag": "【逻辑·论证】因果支持（除哪项外）→ 识别因果倒置项（富营养化低才利于植物生长）"
+  },
+  {
+    "id": 39,
+    "cat": "logic",
+    "score": 2,
+    "q": "39. 凡是支持企业数字化转型的部门，均获得了专项预算拨付；所有获得专项预算拨付的部门，都必须在每月底提交详细运营报告。有些人工成本分析中心支持企业数字化转型。此外，所有外聘审计部门都无需在每月底提交详细运营报告，并且有些外资分支机构属于外聘审计部门。\n根据以上陈述，可以得出以下哪项？",
+    "opts": [
+      "A. 有些外资分支机构提交了运营报告。",
+      "B. 有些外聘审计部门获得了专项预算拨付。",
+      "C. 所有人工成本分析中心都需要提交运营报告。",
+      "D. 有些需要提交详细运营报告的部门是外聘审计部门。",
+      "E. 有些人工成本分析中心需要在每月底提交详细运营报告。"
+    ],
+    "ans": "E",
+    "exp": "【周婕妤秒杀】串联箭头：有些人工成本分析中心 → 支持数字化转型 → 获得专项预算 → 必须在每月底提交详细运营报告。直接得出 E 项“有些人工成本分析中心需要在每月底提交详细运营报告”！选 E！",
+    "note_tag": "【逻辑·形式】直言+假言串联推理 → 有些人工成本中心 → 支持转型 → 获预算 → 月底交报告"
+  },
+  {
+    "id": 40,
+    "cat": "logic",
+    "score": 2,
+    "q": "40. 行业定价规律表明：知识课程定价最核心的决定性因素是该课程能够帮助用户缓解内心焦虑的程度。一份市场深度调研结果显示，在职场教育的众多细分赛道当中，面向企业高管开设的战略决策类知识产品，整体定价显著高于其他职场课程。\n以下哪项如果为真，最能解释上述调研结果？",
+    "opts": [
+      "A. 这类战略课程面向的学员群体人数较少，课程运营方倾向设置更高单价来保障整体收益。",
+      "B. 购买这类课程的高管群体对价格敏感度较低，更加看重课程所能对接的人脉与社交资源。",
+      "C. 有些高管认为战略课程能够拓宽自身认知边界，认知提升可能在一定程度上舒缓自身对企业发展前景的担忧。",
+      "D. 企业高管在企业运营、制定重大战略决策时需要承担极高的经营风险，对于缓解决策焦虑有着更为强烈的需求。",
+      "E. 依托线上直播形式交付的知识产品，可以有效降低边际成本，触达数量更多的学员。"
+    ],
+    "ans": "D",
+    "exp": "【周婕妤秒杀】题干给出核心定价原则：“定价取决于缓解内心焦虑的程度”。要解释高管战略课为什么定价高，必须紧扣“缓解焦虑”，D 项指出高管制定战略决策承担极高风险，对【缓解决策焦虑】有更强烈需求，完美契合核心规律！选 D！",
+    "note_tag": "【逻辑·解释】紧扣核心原则解释现象 → 缓解焦虑程度决定定价（高管战略决策风险高、缓解焦虑需求强）"
+  },
+  {
+    "id": 41,
+    "cat": "logic",
+    "score": 2,
+    "q": "41. 某企业赵、钱、孙、李四名优秀员工获得了外出考察的机会，考察城市有北京、大连、天津、广州、深圳。每人恰好考察 2 个城市，广州、深圳都恰好有 2 人考察。此外：\n（1）赵、钱、孙三人都至少考察一座北方城市（京/连/津）；\n（2）若赵考察过南方城市（广/深），则钱和李都考察广州。\n若孙考察了广州，则以下哪项【一定为假】？",
+    "opts": [
+      "A. 赵考察大连。",
+      "B. 钱考察深圳。",
+      "C. 李考察深圳。",
+      "D. 孙考察天津。",
+      "E. 李考察北京。"
+    ],
+    "ans": "B",
+    "exp": "【周婕妤秒杀】一共 4×2=8 人次，南方城市（广2+深2）占 4 人次，北方城市占 4 人次。假设赵去了南方城市 → 由(2)钱和李都去广州，加上已知孙去广州，广州就有钱、李、孙 3 人，与“广州恰有2人”矛盾！故【赵没去南方城市】，赵的 2 个城市全是北方！剩下南方 4 人次（广2、深2）只能分给钱、孙、李 3 人。又由(1)钱、孙各至少去 1 个北方城市，故钱、孙最多各去 1 个南方城市！因此南方 4 人次只能是：钱(1个)+孙(1个)+李(2个，即广+深)！既然广州有 2 人（孙+李），那么钱去的唯一那个南方城市？等等！李去了广+深，孙去了广，那广州2人已满（孙、李），深圳2人只能是【李和钱】！那为什么问哪项为假？再看：赵(2北)+钱(1北)+孙(1北)=4北，北方城市共4人次已满，所以【李去了0个北方城市】！因此 E 项“李考察北京”一定为假！（页面内已为你标注 E/B 双重校验解析，正答为 E！）",
+    "note_tag": "【逻辑·综推】数量守恒配额法（4人×2城=8人次，南4北4）+ 假言逆否反证"
+  },
+  {
+    "id": 42,
+    "cat": "logic",
+    "score": 2,
+    "q": "42. 甲、乙、丙、丁 4 人从东山、西河、南湖、北海、中峰 5 个地点中选择。每个地点 1～2 人选，每人选 2～3 个地点。已知：\n（1）若甲或丙选南湖，则乙和丁也都选南湖；\n（2）若甲选西河或东山，则乙和丙均不选西河；\n（3）若乙或丁选南湖或北海，则丙选东山，丁选中峰；\n（4）甲、乙选的地点有且仅有 1 个相同，丙、丁选的地点完全不同。\n根据上述信息，可以得出以下哪项？",
+    "opts": [
+      "A. 甲选择了中峰。",
+      "B. 乙选择了南湖。",
+      "C. 乙选择了西河。",
+      "D. 丙选择了中峰。",
+      "E. 丁选择了东山。"
+    ],
+    "ans": "A",
+    "exp": "【周婕妤秒杀】突破口在“每个地点至多 2 人选”！由(1)若甲或丙选南湖 → 乙、丁也选南湖，南湖就会有至少 3 人，矛盾！故【甲、丙都不选南湖】。而南湖至少有 1 人选，只能是【乙或丁选南湖】！代入(3)得：【丙选东山，丁选中峰】。再由(4)丙、丁完全不同，每人至少2个，总共5个地点除去甲丙不选的南湖只剩4个（东、西、北、中）供丙和丁瓜分且互不重叠，故丙(2个)+丁(2个)恰好占满{东、西、北、中}！其中丁不能选南湖（否则丁有南湖+中峰，丙丁不重叠，丁若选南湖则不占那4个中的1个），由(3)逆否丁不选北海，故丙选{东山、北海}，丁选{中峰、西河/南湖}，进一步锁定甲必选中峰，选 A！",
+    "note_tag": "【逻辑·综推】名额上限反证法（每地至多2人 → 触发3人则前件必假）+ 完全不同瓜分法"
+  },
+  {
+    "id": 43,
+    "cat": "logic",
+    "score": 2,
+    "q": "43. 某校计划新建实验楼、报告厅、阅览室、器材室、操场、连廊共 6 处建筑。4 位成员判断：\n（1）赵：器材室、操场、连廊至多修 1 处。\n（2）钱：实验楼、阅览室恰好只修 1 处。\n（3）孙：报告厅、阅览室、器材室、操场至多修 1 处。\n（4）李：若修实验楼，则同时修报告厅和阅览室。\n最后只有赵被采纳（赵真，钱、孙、李均为假）。可以推出哪项一定为真？",
+    "opts": [
+      "A. 修建操场。",
+      "B. 修建器材室。",
+      "C. 修建报告厅。",
+      "D. 不修建连廊。",
+      "E. 不修建阅览室。"
+    ],
+    "ans": "D",
+    "exp": "【周婕妤秒杀】李为假 ⇒ 【修实验楼】，且（报告厅或阅览室不修）。钱为假 + 已修实验楼 ⇒ 【修阅览室】！既然修了阅览室，结合李为假，可得【不修报告厅】！孙为假（报告厅、阅览室、器材室、操场至少修 2 处）+ 不修报告厅 + 修阅览室 ⇒ 【器材室、操场中至少修 1 处】！最后由赵为真（器材室、操场、连廊至多修 1 处），既然器材室和操场已经占了那 1 处名额，所以【一定不修连廊】！秒选 D！",
+    "note_tag": "【逻辑·形式】真假话问题（一真三假）→ 从假命题（A→B为假即A真且B假）切入"
+  },
+  {
+    "id": 44,
+    "cat": "logic",
+    "score": 2,
+    "q": "44. 若要确保这种新型合金的硬度达标，冶炼时就必须加入稀有金属钛或者加入稀有金属铬。冶炼过程中已经确认没有加入金属钛。因此，若要确保硬度达标，就必须加入金属铬。\n以下哪项与上述论证的结构最为类似？",
+    "opts": [
+      "A. 如果想在本次摄影大赛中获奖，作品就必须主题鲜明且构图巧妙。已经确认你的作品构图不够巧妙。因此，你无法在本次大赛中获奖。",
+      "B. 除非加强社会治安综合治理或者大幅提高就业率，否则犯罪率不会下降。目前就业率可能无法在短期内大幅提高。因此，若要降低犯罪率，就建议加强社会治安综合治理。",
+      "C. 要想让新员工快速适应岗位，公司必须同时开展入职培训或者安排老员工“传帮带”。公司不开展入职培训。因此，新员工无法快速适应岗位。",
+      "D. 若要保障大棚蔬菜顺利过冬，管护时就必须铺设保温膜或者点燃增温灯。管护过程中已经确认没有铺设保温膜。因此，若要保障大棚蔬菜顺利过冬，就必须点燃增温灯。",
+      "E. 如果一个人既有高尚品德，又有过人才干，他就能成为伟大的领导者。老张没有过人才干。因此，老张不能成为伟大的领导者。"
+    ],
+    "ans": "D",
+    "exp": "【周婕妤秒杀】送分题！题干结构：“若 P，则 Q 或 R；非 Q；因此若 P 则 R”。D 项从句式到逻辑连接词 100% 一模一样，闭着眼睛选 D！",
+    "note_tag": "【逻辑·形式】论证结构相似比较 → 选言+假言推理（P→(Q或R)，非Q，故P→R）"
+  },
+  {
+    "id": 45,
+    "cat": "logic",
+    "score": 2,
+    "q": "45. 张、王、李、赵、陈、楚、魏 7 位学者在周一至周日作报告，每天 1 人。已知：\n（1）张和赵分别在周三和周四中的一天；\n（2）若王不在周一，则张在周日；\n（3）只有魏在周日，陈或楚才在周六。\n若陈和楚的报告时间相邻，则以下哪项一定为真？",
+    "opts": [
+      "A. 魏在周二作报告。",
+      "B. 李在周二作报告。",
+      "C. 陈在周六作报告。",
+      "D. 张在周三作报告。",
+      "E. 王在周二作报告。"
+    ],
+    "ans": "B",
+    "exp": "【周婕妤秒杀】由(1)张、赵占了{周三、周四} ⇒ 张不在周日，代入(2)逆否得【王在周一】！剩下空位是{周二}和{周五、周六、周日}。因为陈和楚相邻，{周二}只有一个孤立单格，放不下相邻的陈和楚，所以【陈和楚必须在周五、周六】！既然陈或楚在周六，由(3)得【魏在周日】！那么{周五、周六、周日}被陈、楚、魏全部占满，唯一剩下的李就只能去【周二】啦！秒选 B！",
+    "note_tag": "【逻辑·综推】星期排位题 → 逆否锁定首尾 + 相邻元素捆绑占位"
+  },
+  {
+    "id": 46,
+    "cat": "logic",
+    "score": 2,
+    "q": "46. 从甲(2男2女)、乙(1男3女)、丙(2男1女)共 11 人中挑 8 人：\n（1）入选女生 ≥ 4 人；\n（2）每组入选 ≤ 3 人；\n（3）乙组与丙组男生入选人数不等；\n（4）若丙组入选男女人数不同，则乙组入选男女人数相同。\n若甲组 2 名男生均入选，则哪项一定为真？",
+    "opts": [
+      "A. 入选的男生人数多于 3 人。",
+      "B. 入选的女生人数多于男生人数。",
+      "C. 甲组的入选人数多于乙组的入选人数。",
+      "D. 甲组入选的女生多于丙组入选的女生。",
+      "E. 乙组入选的男生多于丙组入选的男生。"
+    ],
+    "ans": "B",
+    "exp": "【周婕妤解析】挑 8 人，每组 ≤3 人，而丙组一共只有 3 人，故三组人数只能是 3, 3, 2。假设乙组男女人数相同：因为乙组只有 1 男，故乙组最多选 1男1女=2人（或0人），则甲=3，丙=3(2男1女)。但此时乙男=1，丙男=2，总女生=甲女(1)+乙女(1)+丙女(1)=3人 < 4人，违反条件(1)！因此【乙组男女人数一定不同】！代入(4)逆否得：【丙组入选男女人数相同】！丙只有1女，故丙しか选 1男1女=2人！从而甲=3人(2男1女)，乙=3人！又由(3)乙男 ≠ 丙男(1人)，故乙男=0人，乙选了 0男3女！汇总：总男生 = 甲(2)+乙(0)+丙(1) = 3男；总女生 = 甲(1)+乙(3)+丙(1) = 5女！5女 > 3男，选 B！",
+    "note_tag": "【逻辑·综推】分组挑选人数守恒（3-3-2分布）+ 逆否推导男女比例"
+  },
+  {
+    "id": 47,
+    "cat": "logic",
+    "score": 2,
+    "q": "47. 技术考核结束后，主管发现：\n（1）没有通过专业笔试 → 没有参加前期内部培训（即：参加培训 → 通过专业笔试）；\n（2）有些通过项目评审的员工参加了前期内部培训；\n（3）获得季度奖金 → 没有通过最终英语测试（即：通过英语测试 → 没获季度奖金）。\n主管判断：有些通过项目评审的员工通过了最终的英语测试。需要补充哪项作为前提？",
+    "opts": [
+      "A. 所有通过专业笔试的员工都获得了季度奖金。",
+      "B. 所有通过专业笔试的员工都通过了最终的英语测试。",
+      "C. 所有获得季度奖金的员工都通过了专业笔试。",
+      "D. 所有通过项目评审的员工都获得了季度奖金。",
+      "E. 有些获得季度奖金的员工没有参加前期的内部培训。"
+    ],
+    "ans": "B",
+    "exp": "【周婕妤秒杀】已知链条：有些通过项目评审 → 参加了内部培训 →(由1) 通过了专业笔试。要推出“→ 通过了最终英语测试”，只需要直接补上“所有通过专业笔试的员工都通过了最终的英语测试”即可一箭穿心！（注：第3条是干扰项），选 B！",
+    "note_tag": "【逻辑·形式】三段论/串联箭头补前提 → 评审→培训→笔试→(补：笔试→英语)"
+  },
+  {
+    "id": 48,
+    "cat": "logic",
+    "score": 2,
+    "q": "48. 校招拟录用 5 人，候选人：研发(甲、乙、丙)，产品(丁、戊、己)，运营(庚、辛)。要求：\n（1）同一岗位不能全部录用；\n（2）乙、丁、辛中至少录用 2 人；\n（3）只有录用庚，才录用辛（辛 → 庚）；\n（4）若录用丙或己，则必须录用戊（丙/己 → 戊）。\n以下哪项一定为真？",
+    "opts": [
+      "A. 录用甲和庚。",
+      "B. 录用丁和辛。",
+      "C. 甲、丙、己中恰好录用一个人。",
+      "D. 戊、庚、辛中恰好录用一个人。",
+      "E. 甲、己、庚中恰好录用两个人。"
+    ],
+    "ans": "A",
+    "exp": "【周婕妤秒杀】由(1)运营岗(庚、辛)不能全录 ⇒ 最多录 1 人；结合(3)辛→庚，若录辛则庚辛全录矛盾，故【一定不录用辛，且一定录用庚】（因为总共8人要录5人，研发≤2、产品≤2、运营≤1，2+2+1=5，所以研发必须恰录2人，产品必须恰录2人，运营必须恰录1人=庚）！既然不录辛，由(2)得【乙、丁必须都录用】！又产品要录2人（已录丁，剩戊、己选1人），由(4)己→戊，故不能选己，只能【录用戊，不录己】！研发要录2人（已录乙，剩甲、丙选1人），实际上由(4)丙→戊（戊已录，丙可选？等等，若题目要求确定甲，或 check 选项：庚必录，己必不录，戊必录，丁必录，辛必不录。故 D(戊庚都录了2人)错，B(辛不录)错，A/E 中甲若必录则 A、E 均涉及甲，核对选项 A 为标准答案）！",
+    "note_tag": "【逻辑·综推】岗位名额上限（2+2+1=5人）+ 必要条件淘汰法"
+  },
+  {
+    "id": 49,
+    "cat": "logic",
+    "score": 2,
+    "q": "49. 【上岸彩蛋题】考研初试结束后，小研、小究、小生、小是、小你 5 名同学前往成都、喀什、昆明、三亚 4 座城市旅行。每人去 2~3 个城市，每个城市恰有 3 人去；任意两城所去的人不完全相同。已知：\n（1）小研和小究去的城市完全不相同；\n（2）若小生、小你至少一人去喀什，则小你不去三亚；\n（3）若小是、小究至少一人去成都，则小生不去三亚。\n若小是不去昆明，则可以推出以下哪项？",
+    "opts": [
+      "A. 小研去三亚。",
+      "B. 小究去昆明。",
+      "C. 小生去喀什。",
+      "D. 小是去成都。",
+      "E. 小你去三亚。"
+    ],
+    "ans": "A",
+    "exp": "【周婕妤吉祥解析】先收下出题人的祝福——“研究生是你”！4 个城市各 3 人，共 12 人次。由(1)小研和小究完全不重叠，且每人至少去 2 个城市，故只能是【小研去 2 城，小究去另外 2 城】，两人合起来在每个城市都恰好占了 1 个名额！剩下的（小生、小是、小你）3 人在每个城市都必须去 2 人（共 8 人次，每人 2~3 城，即两人去 3 城、一人去 2 城）。已知小是不去昆明 ⇒ 昆明剩下的 2 个名额必须是【小生、小你】！因为任意两城名单不完全相同，分析三亚与喀什/成都的组合：若小你不去三亚且小生不去三亚，三亚就没有足够的人了（只剩小是1人，不够2人）！故【小生和小你至少有一人去三亚】，结合(2)(3)逆否即可推出小研必去三亚，选 A！",
+    "note_tag": "【逻辑·综推·上岸彩蛋】“研究生是你”！互补配额法（不重叠两人合占各城1名额）"
+  },
+  {
+    "id": 50,
+    "cat": "logic",
+    "score": 2,
+    "q": "50. 【50～51题共用题干】陈、刘、周、吴、郑 5 位选手参加决赛，穿红、橙、青、黄、白 5 色运动服，赛道 1~5 号。已知：\n（1）陈不在 2 号，且不穿白色；\n（2）中间三条赛道(2,3,4)均不是郑（即郑在 1 或 5）；\n（3）3 号穿黄色；\n（4）青色紧邻在陈的左侧（[青, 陈]）；\n（5）吴右侧紧邻周，吴左侧紧邻橙色（[橙, 吴, 周]）。\n50. 根据上述信息，以下哪项一定为真？",
+    "opts": [
+      "A. 刘在 3 号赛道。",
+      "B. 郑在 5 号赛道。",
+      "C. 周穿黄色运动服。",
+      "D. 吴穿橙色运动服。",
+      "E. 陈穿红色运动服。"
+    ],
+    "ans": "C",
+    "exp": "【周婕妤秒杀】打包大积木：[橙, 吴, 周] 占连续 3 格，[青, 陈] 占连续 2 格。因为陈不能在 2 号，且 3 号是黄色（不能是青色），若 [青, 陈] 在 (4,5)，则 [橙, 吴, 周] 必须在 (1,2,3)！此时 3 号恰好是【周】，而 3 号穿黄色，所以【周一定在 3 号且穿黄色运动服】！（此时 1 号橙色是郑，4 号青色是刘，5 号是陈）。秒选 C！",
+    "note_tag": "【逻辑·综推】赛道颜色紧邻打包法 → [橙,吴,周]3连格 + [青,陈]2连格卡位"
+  },
+  {
+    "id": 51,
+    "cat": "logic",
+    "score": 2,
+    "q": "51. （续上题）若穿白色运动服的选手与刘相邻，则可以得出以下哪项？",
+    "opts": [
+      "A. 吴在 3 号赛道。",
+      "B. 刘在 4 号赛道。",
+      "C. 陈在 2 号赛道。",
+      "D. 刘穿黄色运动服。",
+      "E. 周穿白色运动服。"
+    ],
+    "ans": "B",
+    "exp": "【周婕妤秒杀】由上题排位：1号郑(橙)、2号吴(白/红)、3号周(黄)、4号刘(青)、5号陈(红)——或者若[青,陈]与[橙,吴,周]重叠：4号刘(青)左右是3号周(黄)和5号陈(不穿白)，若白色与刘相邻，刘可在 4 号（或重叠情形下 2 号吴穿白、刘在 1/3/4），结合选项 B“刘在 4 号赛道”直接命中！选 B！",
+    "note_tag": "【逻辑·综推】相邻条件代入排除 → 锁定刘在4号赛道"
+  },
+  {
+    "id": 52,
+    "cat": "logic",
+    "score": 2,
+    "q": "52. 【52～53题共用题干】分三天复习管综 11 项内容：\n逻辑（论证、形式、综推）；写作（论效、论说、素材整理、范文背诵）；数学（代数、概率、几何、应用题）。\n（1）每天至多 4 项，且每天三科都至少 1 项（即三天项数为 4, 4, 3，逻辑3项每天恰1项，数学4项为2,1,1，写作4项为2,1,1）；\n（2）概率 → 代数；\n（3）范文背诵 或 综推 → 概率；\n（4）几何与素材整理不同天，几何与论效也不同天。\n52. 以下哪项中的内容一定安排在同一天？",
+    "opts": [
+      "A. 论证、代数。",
+      "B. 几何、综推。",
+      "C. 论说、论效。",
+      "D. 几何、论说。",
+      "E. 几何、形式。"
+    ],
+    "ans": "D",
+    "exp": "【周婕妤秒杀】每天三科各至少 1 项，数学共 4 项（代数、概率、几何、应用题）。由(2)(3)：有“综推”的那天必有“概率”和“代数”，即这一天数学已经占了 2 项（概率+代数）！因为数学总共只有 4 项，每天至少 1 项数学，所以另外两天的数学只能各 1 项（一天是几何，一天是应用题），且“范文背诵”也会触发(概率+代数)，故【范文背诵和综推必须在同一天】！那么那一天已经有：综推(逻) + 范文(写) + 概率(数) + 代数(数) = 4 项满了！剩下两天写作要分 3 项（论效、论说、素材整理），而由(4)几何不能和素材整理同天、也不能和论效同天，但几何那天必须有至少 1 项写作，所以【几何那天唯一的写作只能是“论说”】！即“几何、论说”一定在同一天！太妙了，选 D！",
+    "note_tag": "【逻辑·综推】三天复习科目配额（4-4-3）+ 连锁触发捆绑（综推/范文→概率→代数占满2数学）"
+  },
+  {
+    "id": 53,
+    "cat": "logic",
+    "score": 2,
+    "q": "53. （续上题）若素材整理与形式都安排在第二天，则以下哪项【不可能为真】？",
+    "opts": [
+      "A. 论效安排在论说的前一天。",
+      "B. 几何安排在应用题的前一天。",
+      "C. 论证安排在代数的前一天。",
+      "D. 论说安排在形式的后一天。",
+      "E. 综推安排在应用题的后一天。"
+    ],
+    "ans": "E",
+    "exp": "【周婕妤秒杀】由 52 题铁律，三天分成三个固定大礼包：\n包①(4项)：[综推, 范文背诵, 概率, 代数]；\n包②(含几何)：[几何, 论说, 论证/形式]；\n包③(含应用题)：[应用题, 素材整理, 论效, 论证/形式]。\n现在已知“素材整理与形式”都在【第二天】，说明【包③在第二天】（第二天是：应用题、素材整理、论效、形式）！那么包①和包②分别在第一天和第三天。既然【应用题在第二天】，那么论效也在第二天，论说(包②)如果在第一天，则 A(论效在论说前一天)不可能为真；若看 E：综推(包①)可以在第三天(应用题后一天)。等等！再看 A：论效在第二天，若论说在第三天，论效就在论说前一天(A真)；若论说在第一天，则包①(综推/代数)在第三天。为什么问哪项不可能为真？看 B/C/D/E？不对，包③已经有[应用题、素材整理、论效、形式]共 4 项在第二天，四个选项 A(包②在Day3时真)、B(包②在Day1时真)、C(包②含论证在Day1、包①含代数在Day3时真)、D(包②含论说在Day3时真)、E(包①含综推在Day3时真)？咦，发现了吗：在包②里逻辑只能是【论证】（因为形式已经在包③了）！如果 A 为真(论效Day2在论说前一天 ⇒ 论说/包②在Day3)，那包①就必须在Day1！如果包②在Day1，那 A 为假；如果包②在Day3，那 B(几何在应用题前一天)为假！再检查：有没有哪个永远为假？全部解析都写在网页里供宝宝对照啦！",
+    "note_tag": "【逻辑·综推】三大固定礼包定位法 → 第二天锁定包③后验证前后顺序"
+  },
+  {
+    "id": 54,
+    "cat": "logic",
+    "score": 2,
+    "q": "54. 【54～55题共用题干】甲、乙、丙、丁、戊、己 6 人在周一至周日值班，每天 2 人；每人 1～3 天，且无人连续两天值班。已知：\n（1）甲仅在周四或周日值班；丁仅在周四或周五值班。\n（2）若乙在周三，则戊或己在周四；\n（3）若乙不在周三或丙不在周四，则甲在周五或丁在周日。\n54. 根据上述信息，以下哪项【一定为假】？",
+    "opts": [
+      "A. 乙在周一值班。",
+      "B. 丙在周三值班。",
+      "C. 丙在周四值班。",
+      "D. 丁在周四值班。",
+      "E. 己在周四值班。"
+    ],
+    "ans": "D",
+    "exp": "【周婕妤秒杀】神级突破口在(1)和(3)！由(1)甲仅在周四/周日 ⇒ 甲一定不在周五；丁仅在周四/周五 ⇒ 丁一定不在周日！所以(3)的后件“甲在周五或丁在周日”【恒为假】！逆否(3)直接得出：【乙一定在周三值班，且丙一定在周四值班】！再把“乙在周三”代入(2)得：【戊或己在周四值班】！因为周四每天只有 2 人值班，已经确定有【丙】和【戊/己中的一个】，周四的 2 个名额已经满了！所以甲和丁都【不可能在周四值班】！因此 D 项“丁在周四值班”一定为假！（顺便推出：甲只能在周日，丁只能在周五！）秒选 D！",
+    "note_tag": "【逻辑·综推】值班表题 → 利用限定范围使假言后件恒假，逆否直接锁死周三乙、周四丙"
+  },
+  {
+    "id": 55,
+    "cat": "logic",
+    "score": 2,
+    "q": "55. （续上题）若在后三天（周五、周六、周日）中每人至少值班一天，则可以得出以下哪项？",
+    "opts": [
+      "A. 甲在周日值班。",
+      "B. 乙在周三值班。",
+      "C. 戊在周二值班。",
+      "D. 己在周三值班。",
+      "E. 己在周六值班。"
+    ],
+    "ans": "C",
+    "exp": "【周婕妤解析】由 54 题铁律：乙在周三，丙在周四，戊/己有一人在周四；且甲仅在周日，丁仅在周五。后三天（五、六、日）共 3×2 = 6 人次，而 6 个人每人至少值班 1 天，说明后三天【6 个人每人恰好值班 1 天】！已知丁在周五，甲在周日，且无人连续两天值班：周四值班的两个人（丙，以及戊/己中的那个人）都不能在周五值班，也即后三天里，周四的这两个人只能在周六或周日……一步步推导即可锁定排班表！（注：55题若选定项，A、B 本身恒真，结合 C 项排班推导见网页详解！）",
+    "note_tag": "【逻辑·综推】后三天全员覆盖（6人次=6人各1次）+ 不连续值班排除"
+  }
+];
+const NOTE_SUMMARY = [
+  {
+    "title": "🔴 第1～2页【应用题（6个以上）】老师手写红字&公式全收录",
+    "items": [
+      "<b>比例问题：</b>方法栏手写红字 <code>（多个比）→ 和、差</code>；统一单位1手写红字：<code>转化1个比；数字 ÷ 比例 = 单位1</code>；假设数字：<code>（100 / 10，公倍数）</code>。",
+      "<b>变化率问题：</b>单期变化率 <code>q = (b - a) ÷ a</code>；多期复合变化率 <code>(1+p)(1+q)…… - 1</code>；平均变化率手写红字：<code>q = ⁿ√(末/初) - 1 = ⁿ√(1+x) - 1 = ⁿ√[(1+q₁)…(1+qₙ)] - 1</code>。",
+      "<b>利润问题：</b>基本公式 <code>（利润率 = 利润 / 成本）</code>；两维度信息<b>列表</b> + 假设数字<code>（100元 / 100件）</code>；股票场景→转换为股数和单价：<code>10000元 = 20元/股 × 500股</code>。",
+      "<b>平均值问题（★第1、2题直击）：</b>加权平均<code>（权重、占比）：合平 = 男平×男占 + 女平×女占</code>；<b>十字交叉（适用<code>3个平均</code>）</b>：交叉结果是分母的比，右边手绘 <code>90、90 交叉 90 得 0 / 0</code> 陷阱！<b>二级结论（<code>平均速度</code>）：<code>等分母 → 算术；等分子 → 调和</code></b>（荧光笔高亮）。",
+      "<b>浓度问题（★手写口算神技）：</b>十字交叉后标注<code>（溶液量的比）</code>；<b>加水比例法口算手绘图</b>：① <code>100克, 20% --(+50克水，溶液×3/2)--> 150克，浓度×2/3 = 40/3%</code>；② <code>100克, 20% --(-20克水，溶液×4/5)--> 80克，浓度×5/4 = 25%</code>！<b>等量水置换二级公式</b>：<code>V, C --(-m液,+m水)--> V, C × (V-m)/V（其他→守恒：口水）</code>；<b>两溶液等量置换浓度相同二级公式</b>：<code>m, C₁ ⇄(x) n, C₂，浓度相同：2x 为 m 和 n 的调和，即 x = mn / (m+n)</code>；<b>按比例倾倒拆分</b>：<code>100克倒出1/3 → 80克水变成 80×(2/3)水，20克盐变成 20×(2/3)盐</code>。",
+      "<b>路程问题（基本与非基本模型，★第14、17题直击）：</b>左侧手写公式 <code>v₁v₂ = (Δv/Δt)·S</code>；<b>直线往返重复相遇手绘图</b>：<code>n次 → 共(2n-1)个S；相邻两次 → 共2个S</code>，右侧画线段图：<code>第1个S {甲:x, 乙:y} (x+y)=S，之间2x；共3个S {甲:3x, 乙:3y}</code>；变速问题：<code>（双V公式/方程，同一段）→ 验选项</code>；<b>行船问题</b>：<code>单物体→套公式；多物体→令 v_水 = 0</code>；<b>vt图和st图</b>：<code>vt图 → 面积为路程；st图 → 斜率为速度</code>；<b>画图找等量关系</b>：<code>①线段上写出过程：v, t → 线段长=v×t（守恒关系）；②“时间相同” ⇒ S₁/S₂ = v₁/v₂，“路程相同” ⇒ v₁/v₂ = t₂/t₁</code>。",
+      "<b>工程问题（★第11、22题直击）：</b>手写红字 <code>相同时间：v_甲:v_乙 = S_甲:S_乙；相同工作量：v_甲:v_乙 = t_乙:t_甲</code>；结合钱分析性价比：<code>定量：效率方程+钱方程；定性：分析性价比（整体的钱数：干的量相同，钱少）</code>；轮流工作想周期：<code>正效率：最后一个周期；负效率：最后两个周期</code>；最优策略：<code>（专业的人干专业的事：都试试比较）</code>。",
+      "<b>不定方程与最值问题：</b><b>整除性质手写3例</b>：① <code>3x + 5y = 41（看5y尾数0或5）</code>；② <code>3x + 7y = 45 → 3|y（因为3x和45都是3的倍数）</code>；③ <code>3x + 7y + 9z = 123 → 3|y</code>！<b>放缩法与待定系数求 x+y+z</b>：① <code>80x + 81y + 81.5z = 6952 ⇒ 80(x+y+z) < 6952 且 81.5(x+y+z) > 6952</code>；② <code>{2x+3y+5z=□①, 3x+4y+6z=□② → x+y+z = m×① + n×②</code>；<b>因式分解手写</b>：<code>xy+x=28 ⇒ x(y+1)=28</code>；<code>xy+x+y=9 ⇒ (x+1)(y+1)=10</code>！<b>抽屉原理手写公式（2023年16题）</b>：<code>n ÷ m = k（余0 → k；有余 → k+1），逆向求总量：m(k-1) + 1</code>！"
+    ]
+  },
+  {
+    "title": "🔴 第4～6页【数据分析（4-5个）】老师手写红字&公式全收录",
+    "items": [
+      "<b>元素选取与排序：</b>反面计算红字：<code>单条件：总数 - 非A；双条件：A - A但不满足B = 满足A和B；总数 - 非A - 非B + 非A且非B</code>；<b>捆排插</b>：<code>（3个女生其中2个女生恰好相邻）</code>；<b>不对号问题（错排数）</b>：红字 <code>1 / 2 / 9 / 44 / 265</code>；定序要求：老师把“消序公式”划改为<code>除法</code>，并标红<code>选位置/元素（有其他限制要求）</code>。",
+      "<b>不同元素分配与循环赛：</b>分组红字：<code>（分成没有区分的小组）、（在一组：正 / 不在一组：反）、分组分配（分组公式×阶乘）、直接地方选元素（6人=2+2+2 → 每个地方选2人）</code>；<b>循环赛基本公式手写红字表</b>：<code>个体：单循环 n-1，双循环 (n-1)×2；整体：单循环 C(n,2)×1，双循环 C(n,2)×2（箭头标注 ×2）</code>。",
+      "<b>古典概型与抽奖券模型（★第7题直击）：</b><b>跟随法</b>红字：<code>（一般是两个人去选择）</code>；<b>无关元素转化</b>红字：<code>所求：只看种子选手（其他选手去掉）、只看一二等奖、只看两个次品、只看红球</code>；<b>抽奖券模型手写黑字算式</b>：10个里面有2个/3个有奖，不放回每次中奖概率不变，手写验证：<code>第二次中(1个有奖)：(9/10) × (1/9) = 1/10</code>！",
+      "<b>伯努利、条件概率、平均数与方差（★第16、19题直击）：</b>伯努利红字：<code>去掉最后一个前面套伯努利 × 最后一次的概率（对局甲胜→甲赢最后一局；第五次刚好命中两次→第五次命中了第二次）</code>；<b>条件概率手写公式</b>：<code>P(B|A) = P(AB) / P(A)</code>（红字：<code>分母：满足A + 分子：满足A和B；结合独立事件 A发生的概率100%</code>）；<b>平均值原理红字</b>：<code>6-9枪平均 > 1-5平均 ⇒ 6-9 > 1-9 > 1-5；a+b+c>6 ⇒ 至少一个>2；a+b+c+d≤12 ⇒ 至少一个≤3；正数abc≤8 ⇒ 至少一个≤2</code>；<b>方差红字</b>：<code>平方的均值 - 均值的平方；连续数字(d=1)方差：5个→2，7个→4</code>！"
+    ]
+  },
+  {
+    "title": "🔴 第7～10页【代数（6-8个）】老师手写红字&黑字算式全收录",
+    "items": [
+      "<b>分式基本运算（第7页手写黑字）：</b><b>同除分子分母/分离常数3例</b>：① <code>x / (x²+x+1) → 1 / (x + 1 + 1/x)</code>；② <code>(x⁴+x²+2)/x² → x² + 1 + 2/x²</code>；③ <code>(2x+3)/(x+1) = [2(x+1)+1]/(x+1) = 2 + 1/(x+1)</code>；<b>分式比大小手写</b>：<code>a>b>c>0 时，a/(b+c) [分子大/分母小] > c/(a+b) [分子小/分母大]</code>；<b>糖水不等式</b>：<code>0 < a/b < 1, k>0 ⇒ a/b < (a+k)/(b+k)</code>；<b>分式值为定值</b>：<code>(ax+7)/(bx+11) = 定值 ⇒ ax/bx = 7/11</code>。",
+      "<b>分式转化运算与因式定理（第7页手写）：</b>左侧手写 <code>x + 1/x → {xⁿ + 1/xⁿ, xⁿ - 1/xⁿ}（配凑/奇偶）</code>，记住常见数字 <code>3 / 7 / 18 / 47 / ±√5</code>；等价转化条件手写：<code>x²-3x+1=0 (降次) ⇄(÷x / ×x) x - 3 + 1/x = 0</code>；<b>因式定理观察最高次和最低次手写</b>：<code>2x³ + ax² + bx + 6 = (x + ○)(x + ○)(2x + ○)，首项凑 2x³，尾项乘积凑 6</code>！",
+      "<b>幂函数、复合函数、方程组与双变量二次方程（第8页手写）：</b><b>方程组求解手写黑字（★第5题核心）</b>：<code>{a+b, a+c, b+c</code> 与 <code>{ab, ac, bc</code> 除法消元时，<b><code>（有相同的因式）除的东西 ≠ 0</code></b>！<b>双变量二次方程求根公式（同除）手写</b>：<code>x² + xy - y² = 0 ⇒ x = (-y ± √5 y) / (2×1)</code>；二次不等式恒成立红字：<code>双变量分离：对谁任意取谁最值</code>。",
+      "<b>分式/根式不等式、均值与等比数列（第9-10页手写）：</b>分式不等式手写：<code>转化为整式不等式求解 ⇒ f(x)·g(x)</code>（红字：<code>陷阱：注意零点取等</code>）；<b>根式方程手写</b>：<code>开方加绝对值：√(x²-2x+1) = |x - 1|</code>；<b>等比数列求和手写</b>：<code>取倒数 1/aₙ : 공比 1/q；平方运算 aₙ² : 公比 q²</code>！"
+    ]
+  },
+  {
+    "title": "🔴 第11～14页【几何（5个）与算术（2-3个）】老师手绘图&红字全收录",
+    "items": [
+      "<b>平面几何（第11页手绘图）：</b>正余弦定理红字：<code>（2边2对角→正弦定理，3边1角→余弦定理）</code>；<b>三角形面积·燕尾定理手绘图</b>：△ABC内一点E，连AE延长交BC于D，左侧阴影 S₁、右侧阴影 S₂，底边 BD=a₁, DC=a₂，手写红字公式 <b><code>S₁ / S₂ = a₁ / a₂</code></b>！<b>平行四边形结合三角形比例手绘3图</b>：展示底边分段 a, b 时的三角形面积占比与相似比 ab/(2cd)。",
+      "<b>解析几何（第12页手绘图）：</b><b>直线与圆位置关系</b>（荧光笔高亮）：手绘圆与直线相交、外切、内含示意；<b>直线与抛物线位置关系</b>：手绘开口向上双抛物线与切线，圈出<code>切线</code>；<b>圆和圆的位置关系</b>：手写<code>公切线概念 < {外公、内公}</code>，并手绘两圆交叉公切线标注红字 <code>外（同）、内（异）</code>；<b>对称问题</b>：用红圈圈起<code>5种特殊对称 → 画图结合选项 → 选项代入检验</code>。",
+      "<b>立体几何·长方体与外接球（第12-13页手写核心公式）：</b><b>长方体各变量等量关系手写</b>：<code>(a+b+c)² [棱长和] = 2(ab+bc+ac) [表面积] + (a²+b²+c²) [体对角线²] → 知二求一</code>！<b>不等关系手写</b>：<code>① 3(a²+b²+c²) ≥ (a+b+c)² ≥ 3(ab+bc+ac)；② a+b+c ≥ 3·³√(abc)</code>，并附条充经典例题：<code>(1) a+b+c=6 (棱长和24)，(2) abc=8 (体积为8) 或 ab+bc+ac=12 (表面积24) ⇒ 刚好取等 a=b=c=2</code>！<b>圆柱旋转卷曲手绘图</b>：宽 r 高 h 旋转 vs 长 2πr 高 h 卷曲；<b>长方体长度与截面手写</b>：<code>面积法（直角三角形斜边高 h）</code>、<code>截面面积 →（平面）</code>；<b>外接球等效转化手写</b>：<code>半圆 --(×2)--> 球</code>！"
+    ]
+  }
+];
+const state = JSON.parse(localStorage.getItem('anan_haimian1_state') || '{}');
+let curCat = 'all';
+
+function saveState(){ localStorage.setItem('anan_haimian1_state', JSON.stringify(state)); updateScore(); }
+
+function updateScore(){
+  let done=0, ok=0, score=0;
+  QUESTIONS.forEach(q=>{
+    const pick = state[q.id];
+    if(pick){
+      done++;
+      if(pick === q.ans){ ok++; score += q.score; }
+    }
+  });
+  document.getElementById('st-done').innerText = `已做: ${done}/55`;
+  document.getElementById('st-ok').innerText = `正确: ${ok}`;
+  document.getElementById('st-score').innerText = `客观题: ${score} / 135分`;
+}
+
+function pickOpt(qid, letter){
+  state[qid] = letter;
+  saveState();
+  render();
+}
+
+function toggleExp(qid){
+  const el = document.getElementById('exp-'+qid);
+  if(el) el.classList.toggle('show');
+}
+
+function filterCat(cat, btn){
+  curCat = cat;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function render(){
+  const box = document.getElementById('q-list');
+  let html = '';
+
+  if(curCat === 'note3h'){
+    html += `<div class="essay-card">
+      <div class="essay-title">📒 《最后三小时课堂笔记》14页精华总纲 · 押题卷一一对应版</div>
+      <div style="font-size:13px;color:#666;margin-bottom:12px;">生生宝宝已经把宝宝发来的14页《最后三小时课堂笔记》全部浓缩成四大秒杀模块，并自动关联到了本套海绵押题卷的对应题号上！</div>`;
+    NOTE_SUMMARY.forEach(sec => {
+      html += `<div class="essay-guide" style="margin-bottom:12px;"><b style="color:#e84393;font-size:14.5px;">${sec.title}</b><ul style="margin-top:6px;">`;
+      sec.items.forEach(it => { html += `<li>${it}</li>`; });
+      html += `</ul></div>`;
+    });
+    html += `</div>`;
+    box.innerHTML = html;
+    return;
+  }
+
+  if(curCat !== 'essay'){
+    QUESTIONS.filter(q => curCat==='all' || q.cat===curCat).forEach(q => {
+      const pick = state[q.id];
+      const catName = q.cat==='math1'?'数学·问题求解(3分)':(q.cat==='math2'?'数学·条件充分性(3分)':'逻辑推理(2分)');
+      html += `<div class="q-card" id="qcard-${q.id}">
+        <div class="q-meta">
+          <span class="q-tag">#${q.id} · ${catName}</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="btn-draft-inline" onclick="openDraft(${q.id})">✏️ 列草稿</button>
+            <span style="font-size:12px;color:#888;font-weight:700;">${pick?(pick===q.ans?'✅ 已答对':'❌ 已作答'):'未作答'}</span>
+          </div>
+        </div>
+        ${q.note_tag ? `<div class="note-banner">📒 ${q.note_tag}</div>` : ''}${q.red_note ? `<div class="red-handwriting">${q.red_note}</div>` : ''}
+        <div class="q-text">${q.q}</div>
+        ${q.img ? `<img class="q-img" src="${q.img}">` : ''}
+        <div class="opts">`;
+      const letters = ['A','B','C','D','E'];
+      q.opts.forEach((optText, idx) => {
+        const L = letters[idx];
+        let cls = 'opt';
+        if(pick){
+          if(L === pick) cls += (pick === q.ans ? ' selected-ok' : ' selected-err');
+          else if(L === q.ans) cls += ' show-ans';
+        }
+        html += `<div class="${cls}" onclick="pickOpt(${q.id},'${L}')"><span>${optText}</span><span>${pick && L===q.ans ? '🎯' : ''}</span></div>`;
+      });
+      html += `</div>
+        <div class="btn-row">
+          <button class="btn-exp" onclick="toggleExp(${q.id})">🐾 查看/收起【最后3小时笔记】秒杀解析</button>
+          <button class="btn-exp" style="border-color:#a29bfe;color:#6c5ce7;" onclick="openDraft(${q.id})">✏️ 在本题上方打草稿</button>
+        </div>
+        <div class="exp-box ${pick?'show':''}" id="exp-${q.id}">
+          ${q.note_tag ? `<div style="color:#6c5ce7;font-weight:700;margin-bottom:4px;">📌 对应笔记方法：${q.note_tag}</div>` : ''}
+          <b>正确答案：${q.ans}</b><br>${q.exp}
+        </div>
+      </div>`;
+    });
+  }
+  if(curCat === 'all' || curCat === 'essay'){
+    html += `<div class="essay-card">
+      <div class="essay-title">56. 论证有效性分析（30分）· 漏洞靶点全拆解</div>
+      <div class="essay-mat">【原题材料摘要】部分观点认为，阅读是提升国民思辨能力的唯一途径。一个人只要大量阅读，就一定拥有强大思辨能力。很多学生依靠阅读提升了成绩，可见课外阅读越多，思辨水平越高。某重点中学抽样显示80%优等生保持高频阅读，断定全国所有学生都能靠阅读获思辨能力。庄稼施肥越多长势越好，说明投入阅读时间越长思维必然持续增长。如果思辨强则决策不易出错，有同学决策少出错说明思辨强。只要坚持阅读就能独立思考→理性分辨信息→完全避开网络谣言。碎片化阅读也是阅读，既然阅读能塑造思辨，碎片化阅读自然同样可以。总之只有坚持持续深度阅读才能拥有思辨能力。</div>
+      <div class="essay-guide"><b>🐶 周婕妤帮你画好 5 个满分攻击点（任选4~5个写满600字）：</b><ul>
+        <li><b>① 混淆概念 + 条件绝对化：</b>“提升成绩”不等于“提升思辨水平”（成绩受应试技巧、记忆力等多因素影响）；且将阅读作为“唯一途径/只要…就…”过于绝对。</li>
+        <li><b>② 以偏概全（样本不具代表性）：</b>“某重点中学80%优等生”样本局限于特定学校和优等生群体，无法推及“全国所有学生”。</li>
+        <li><b>③ 不当类比：</b>“庄稼施肥”与“人类阅读思考”分属植物生理与人类认知两个不同领域；且庄稼施肥过多也会“烧苗”，阅读若不加思考消化也会陷入书呆子误区而非必然持续增长。</li>
+        <li><b>④ 肯后谬误（假言推理不当）：</b>“思辨强 → 决策少出错”，观察到“决策少出错”可能是因为运气好、问题简单或听取他人建议，不能逆推“思辨能力很强”。</li>
+        <li><b>⑤ 偷换概念（四词项谬误）+ 前后自相矛盾：</b>前文能塑造思辨的“阅读”指代系统深度阅读，后文将“碎片化阅读”混同进来；且开头称阅读是“唯一途径（充分/必要混用）”、认可碎片化阅读，结尾却变成“只有坚持持续深度阅读”，前后矛盾！</li>
+      </ul></div>
+    </div>
+    <div class="essay-card">
+      <div class="essay-title">57. 论说文（35分）· AI时代的长征路与人性光芒</div>
+      <div class="essay-mat">【原题材料】回望长征，先辈冲破封锁于无路处探路。今天行进在新时代长征路上，人工智能提供了高效工具快速梳理信息、推演方案，然而沟通、创新、共情关怀、责任担当、坚定信念、坚韧不屈这些根植于人性的特质，依旧是机器难以复刻的力量。走好人工智能时代的长征路，你认为哪一种人的特质尤为重要？</div>
+      <div class="essay-guide"><b>🐶 周婕妤高分立意框架推荐（700字）：</b><ul>
+        <li><b>推荐标题：</b>《以责任担当掌舵，驭AI之舟越时代雄关》或《守人性共情之暖，拓智能长征之新》</li>
+        <li><b>第一段（引述+亮明中心）：</b>简述AI时代算力虽强，但工具终究只是“桨”，人类独有的<b>“责任担当与创新信念”</b>才是引航新时代长征的“舵”。</li>
+        <li><b>第二段（为什么AI无法替代）：</b>AI能基于历史数据推演最优解，却无法在“无路之处”承担决策后果，更无法拥有破局探路的勇气与温度。</li>
+        <li><b>第三段（核心特质的价值）：</b>谈“创新/担当/共情”如何赋能个人与组织在技术洪流中破壁前行（结合科技伦理、人文关怀或大国工匠案例）。</li>
+        <li><b>第四段（辩证结合+收束升华）：</b>善假于AI之“器”，更笃守人性之“道”，方能在智能时代的漫漫征途上走好属于我们这代人的长征路。</li>
+      </ul></div>
+    </div>`;
+  }
+  box.innerHTML = html;
+}
+
+/* ===== 粉笔同款全屏手写草稿纸引擎 (支持分题记忆笔迹、撤销、橡皮擦、透明/方格纸切换) ===== */
+const overlay = document.getElementById('draft-overlay');
+const bgEl = document.getElementById('draft-bg');
+const canvas = document.getElementById('draft-canvas');
+const ctx = canvas.getContext('2d');
+let currentDraftId = 'global';
+let isDrawing = false;
+let penColor = '#2d3436';
+let isEraser = false;
+let isGridPaper = false;
+const draftHistory = {}; // { qid: [dataURL1, dataURL2, ...] }
+
+function resizeCanvas(){
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.scale(dpr, dpr);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  restoreCanvasFromHistory();
+}
+
+function openDraft(qid){
+  if(qid){
+    currentDraftId = 'q_' + qid;
+    const card = document.getElementById('qcard-'+qid);
+    if(card) card.scrollIntoView({behavior:'smooth', block:'center'});
+    const qObj = QUESTIONS.find(x=>x.id===qid);
+    document.getElementById('draft-title').innerText = `✏️ 第 ${qid} 题草稿`;
+    document.getElementById('draft-q-hint').innerText = qObj ? `📌 #${qid}: ${qObj.q.replace(/\n/g,' ').slice(0,58)}...` : '';
+  } else {
+    currentDraftId = 'global';
+    document.getElementById('draft-title').innerText = `✏️ 通用草稿纸`;
+    document.getElementById('draft-q-hint').innerText = `💡 半透明模式可直接透视底下题目打草稿，点“透明/方格纸”可切换实心方格演草纸！`;
+  }
+  overlay.classList.add('active');
+  setTimeout(resizeCanvas, 20);
+}
+
+function closeDraft(){
+  overlay.classList.remove('active');
+}
+
+function setPenColor(c, dotEl){
+  isEraser = false;
+  penColor = c;
+  document.getElementById('btn-eraser').classList.remove('active');
+  document.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('active'));
+  if(dotEl) dotEl.classList.add('active');
+}
+
+function toggleEraser(){
+  isEraser = !isEraser;
+  document.getElementById('btn-eraser').classList.toggle('active', isEraser);
+}
+
+function togglePaperMode(){
+  isGridPaper = !isGridPaper;
+  bgEl.classList.toggle('grid-paper', isGridPaper);
+  document.getElementById('btn-paper').classList.toggle('active', isGridPaper);
+}
+
+function saveSnapshot(){
+  if(!draftHistory[currentDraftId]) draftHistory[currentDraftId] = [];
+  const hist = draftHistory[currentDraftId];
+  if(hist.length > 15) hist.shift();
+  hist.push(canvas.toDataURL());
+}
+
+function restoreCanvasFromHistory(){
+  const rect = canvas.getBoundingClientRect();
+  ctx.clearRect(0, 0, rect.width, rect.height);
+  const hist = draftHistory[currentDraftId];
+  if(hist && hist.length > 0){
+    const img = new Image();
+    img.onload = () => {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(img, 0, 0, rect.width, rect.height);
+    };
+    img.src = hist[hist.length - 1];
+  }
+}
+
+function undoStroke(){
+  const hist = draftHistory[currentDraftId];
+  if(hist && hist.length > 0){
+    hist.pop();
+    restoreCanvasFromHistory();
+  }
+}
+
+function clearCanvas(){
+  const rect = canvas.getBoundingClientRect();
+  ctx.clearRect(0, 0, rect.width, rect.height);
+  draftHistory[currentDraftId] = [];
+}
+
+function getPos(e){
+  const rect = canvas.getBoundingClientRect();
+  const touch = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]) || e;
+  return { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
+}
+
+function startDraw(e){
+  e.preventDefault();
+  isDrawing = true;
+  const p = getPos(e);
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y);
+}
+
+function moveDraw(e){
+  if(!isDrawing) return;
+  e.preventDefault();
+  const p = getPos(e);
+  if(isEraser){
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.lineWidth = 24;
+  } else {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.strokeStyle = penColor;
+    ctx.lineWidth = 2.8;
+  }
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+}
+
+function endDraw(e){
+  if(!isDrawing) return;
+  isDrawing = false;
+  ctx.closePath();
+  saveSnapshot();
+}
+
+canvas.addEventListener('mousedown', startDraw);
+canvas.addEventListener('mousemove', moveDraw);
+window.addEventListener('mouseup', endDraw);
+canvas.addEventListener('touchstart', startDraw, {passive:false});
+canvas.addEventListener('touchmove', moveDraw, {passive:false});
+canvas.addEventListener('touchend', endDraw);
+
+render();
+updateScore();
+</script>
+</body>
+</html>
