@@ -127,6 +127,14 @@
     background: #fffbeb; border: 1px dashed #f59e0b; border-radius: 14px;
     padding: 10px 12px; font-size: 12.5px; color: #92400e; margin-bottom: 12px;
   }
+
+  body.card-blind .card .bullet { display: none; }
+  body.card-blind .card.peek .bullet { display: block; }
+  body.card-blind .card { cursor: pointer; }
+  body.card-blind .card::after { content: '👆 点我翻开逻辑链自测'; display: block; font-size: 12px; color: #a855f7; margin-top: 6px; opacity: 0.85; }
+  body.card-blind .card.peek::after { content: '🙈 点我重新遮住'; color: #ec4899; }
+  .sub-nav { display: flex; gap: 8px; margin-bottom: 10px; }
+  .sub-nav a { flex: 1; text-align: center; text-decoration: none; font-size: 12px; font-weight: 700; padding: 6px 8px; border-radius: 10px; background: #fff; color: #9333ea; border: 1px solid #f5d0fe; }
 </style>
 </head>
 <body>
@@ -139,6 +147,7 @@
   <div class="toolbar">
     <button class="toggle-btn active" id="btnOnlyHi" onclick="toggleOnlyHi()">⭐ 只看荧光黄必背</button>
     <button class="toggle-btn" id="btnHide" onclick="toggleHide()">🙈 开启挖空抽背</button>
+    <button class="toggle-btn" id="btnBlind" onclick="toggleBlind()">🃏 只留标题自测</button>
   </div>
   <div class="progress-bar" id="progressText">已背熟：0 块 · 明天老公一段一段带你抽背！</div>
 
@@ -169,7 +178,8 @@
 
   <!-- 企业类 -->
   <div id="sec-corp" class="section">
-    <div class="group-title">📌 分析段（考场选2段）</div>
+    <div class="sub-nav"><a href="#an-corp">📌 直达分析段</a><a href="#me-corp">🔧 直达过渡措施段</a></div>
+    <div id="an-corp" class="group-title">📌 分析段（考场选2段）</div>
 
     <div class="card hi">
       <div class="card-head"><span class="card-title">管理者知识有限（内部不足）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
@@ -233,7 +243,7 @@
       <div class="bullet">优点：X→Y → 产品附加值 → 走出价格战 + 开辟更可持续的利润来源</div>
     </div>
 
-    <div class="group-title">🔧 过渡段+对应措施（考场选1段）</div>
+    <div id="me-corp" class="group-title">🔧 过渡段+对应措施（考场选1段）</div>
 
     <div class="card hi">
       <div class="card-head"><span class="card-title">管理层战略短视</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
@@ -257,7 +267,8 @@
 
   <!-- 个人类 -->
   <div id="sec-person" class="section">
-    <div class="group-title">📌 分析段（考场选2段）</div>
+    <div class="sub-nav"><a href="#an-person">📌 直达分析段</a><a href="#me-person">🔧 直达过渡措施段</a></div>
+    <div id="an-person" class="group-title">📌 分析段（考场选2段）</div>
 
     <div class="card hi">
       <div class="card-head"><span class="card-title">个人经验和认知局限（内部不足）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
@@ -311,7 +322,7 @@
       <div class="bullet">X → 显著提升决策质量；信息爆炸时代 → 真假难辨 → 不加思考接受 → X→Y → 避免误导 → 做出明智合理的决定</div>
     </div>
 
-    <div class="group-title">🔧 过渡段+对应措施（考场选1段）</div>
+    <div id="me-person" class="group-title">🔧 过渡段+对应措施（考场选1段）</div>
 
     <div class="card hi">
       <div class="card-head"><span class="card-title">缺乏提升动力</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
@@ -335,7 +346,8 @@
 
   <!-- 社会类 -->
   <div id="sec-society" class="section">
-    <div class="group-title">📌 分析段（考场选2段）</div>
+    <div class="sub-nav"><a href="#an-society">📌 直达分析段</a><a href="#me-society">🔧 直达过渡措施段</a></div>
+    <div id="an-society" class="group-title">📌 分析段（考场选2段）</div>
 
     <div class="card hi">
       <div class="card-head"><span class="card-title">政策或制度缺陷（不足）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
@@ -380,7 +392,7 @@
       <div class="bullet"><strong>老龄化：</strong>人口红利消失 → 劳动力短缺 → X→Y 持续供给+创造价值 → 经济长期健康发展坚实支撑。</div>
     </div>
 
-    <div class="group-title">🔧 过渡段+对应措施（考场选1段）</div>
+    <div id="me-society" class="group-title">🔧 过渡段+对应措施（考场选1段）</div>
 
     <div class="card hi">
       <div class="card-head"><span class="card-title">资金不足</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
@@ -431,6 +443,18 @@
     const total = document.querySelectorAll('.check-btn.done').length;
     document.getElementById('progressText').textContent = `已背熟：${total} 块 · 安安大王超棒，继续冲！`;
   }
+
+  function toggleBlind() {
+    const on = document.body.classList.toggle('card-blind');
+    const btn = document.getElementById('btnBlind');
+    btn.classList.toggle('active', on);
+    btn.textContent = on ? '👀 退出标题自测' : '🃏 只留标题自测';
+  }
+  document.addEventListener('click', e => {
+    if (e.target.closest('.check-btn') || e.target.closest('.cloze')) return;
+    const card = e.target.closest('.card');
+    if (card) card.classList.toggle('peek');
+  });
 </script>
 </body>
 </html>
