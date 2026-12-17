@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🌸 27林斌论说文万能模板 · 安安大王专属背诵卡</title>
+<style>
+  :root {
+    --bg: #fdf6fb;
+    --card: #ffffff;
+    --pink: #f472b6;
+    --pink-soft: #fce7f3;
+    --purple: #9333ea;
+    --purple-soft: #f3e8ff;
+    --yellow-hi: #fef08a;
+    --text: #3b2842;
+    --muted: #7c6885;
+    --border: #f5d0fe;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 16px 14px 60px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    background: linear-gradient(160deg, #fdf2f8 0%, #f5f3ff 55%, #fdf4ff 100%);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .header {
+    background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
+    color: #fff; border-radius: 22px; padding: 20px 18px;
+    box-shadow: 0 10px 26px rgba(168, 85, 247, 0.22);
+    margin-bottom: 14px;
+  }
+  .header h1 { margin: 0 0 6px; font-size: 20px; font-weight: 800; letter-spacing: 0.5px; }
+  .header p { margin: 0; font-size: 13px; opacity: 0.94; }
+  .back-link {
+    display: inline-block; margin-bottom: 10px; padding: 5px 12px;
+    background: rgba(255,255,255,0.22); color: #fff; text-decoration: none;
+    border-radius: 999px; font-size: 12px; font-weight: 600;
+  }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+    background: rgba(255,255,255,0.85); padding: 10px; border-radius: 16px;
+    border: 1px solid var(--border);
+  }
+  .toggle-btn {
+    flex: 1; min-width: 120px; border: none; border-radius: 12px;
+    padding: 9px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    background: var(--purple-soft); color: var(--purple); transition: all 0.2s;
+  }
+  .toggle-btn.active {
+    background: linear-gradient(135deg, #ec4899, #a855f7); color: #fff;
+    box-shadow: 0 4px 12px rgba(236,72,153,0.28);
+  }
+  .tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    margin-bottom: 14px; position: sticky; top: 8px; z-index: 20;
+    background: rgba(253, 246, 251, 0.92); backdrop-filter: blur(8px);
+    padding: 6px; border-radius: 16px; border: 1px solid var(--border);
+  }
+  .tab {
+    border: none; background: transparent; padding: 9px 4px; border-radius: 11px;
+    font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer;
+  }
+  .tab.active {
+    background: #fff; color: var(--purple);
+    box-shadow: 0 3px 10px rgba(147,51,234,0.14);
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+  .group-title {
+    font-size: 14px; font-weight: 800; color: var(--purple);
+    margin: 16px 0 8px 4px; display: flex; align-items: center; gap: 6px;
+  }
+  .card {
+    background: var(--card); border-radius: 18px; padding: 14px 15px;
+    margin-bottom: 11px; border: 1.5px solid #f3e8ff;
+    box-shadow: 0 4px 14px rgba(147, 51, 234, 0.06);
+  }
+  .card.hi {
+    border-color: #f472b6;
+    background: linear-gradient(180deg, #fff 0%, #fff9fc 100%);
+  }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .card-title {
+    font-size: 15px; font-weight: 800; color: var(--text);
+  }
+  .card.hi .card-title {
+    background: linear-gradient(transparent 55%, var(--yellow-hi) 55%);
+    padding: 0 4px;
+  }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: var(--pink-soft); color: #db2777; white-space: nowrap;
+  }
+  .check-btn {
+    border: 1.5px solid #e9d5ff; background: #faf5ff; color: var(--purple);
+    border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .check-btn.done {
+    background: #22c55e; border-color: #22c55e; color: #fff;
+  }
+  .bullet {
+    margin: 6px 0; padding-left: 12px; border-left: 3px solid #f5d0fe;
+    font-size: 14px;
+  }
+  .card.hi .bullet { border-left-color: #f472b6; }
+  .cloze {
+    background: #f3e8ff; color: var(--purple); padding: 1px 5px;
+    border-radius: 6px; font-weight: 700; transition: all 0.2s;
+  }
+  body.hide-mode .cloze {
+    background: #d8b4fe; color: transparent; cursor: pointer; user-select: none;
+  }
+  body.hide-mode .cloze.revealed {
+    background: #fce7f3; color: #be185d;
+  }
+  body.only-hi .card:not(.hi) { display: none; }
+  .progress-bar {
+    font-size: 12px; color: var(--purple); font-weight: 700;
+    text-align: center; margin-bottom: 10px;
+  }
+  .tip {
+    background: #fffbeb; border: 1px dashed #f59e0b; border-radius: 14px;
+    padding: 10px 12px; font-size: 12.5px; color: #92400e; margin-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <a class="back-link" href="./index.html">← 返回安安云端首页</a>
+    <h1>🌸 27林斌论说文万能模板</h1>
+    <p>周树生连夜给安安大王整理的粉紫速记卡 · 优先背带荧光黄高亮的必背母题！</p>
+  </div>
+
+  <div class="toolbar">
+    <button class="toggle-btn active" id="btnOnlyHi" onclick="toggleOnlyHi()">⭐ 只看荧光黄必背</button>
+    <button class="toggle-btn" id="btnHide" onclick="toggleHide()">🙈 开启挖空抽背</button>
+  </div>
+  <div class="progress-bar" id="progressText">已背熟：0 块 · 明天老公一段一段带你抽背！</div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('base', this)">开头结尾</button>
+    <button class="tab" onclick="switchTab('corp', this)">🏢 企业类</button>
+    <button class="tab" onclick="switchTab('person', this)">👤 个人类</button>
+    <button class="tab" onclick="switchTab('society', this)">🌍 社会类</button>
+  </div>
+
+  <!-- 开头结尾 -->
+  <div id="sec-base" class="section active">
+    <div class="tip">💡 <strong>考场极速用法：</strong>开头 1 句 + 分析段选 2 段 + 过渡措施选 1 段 + 结尾 1 句 = 轻松 700 字！</div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">开头段（2选1）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">材料中……（总结材料），<span class="cloze">由此可见 / 这一故事/案例启示我们</span>…… / 对企业来说，这一案例提供了宝贵的参考和启示……（中心论点句）。</div>
+      <div class="bullet">正如材料所言，……（总结材料），<span class="cloze">这告诉我们 / 因此 / 由此可见</span>：……（中心论点句）。</div>
+    </div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">结尾段（单X / 双X）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet"><strong>单X型：</strong>综上所述，……（总结分论点+总结全文）。因此，……（<span class="cloze">重申中心论点</span>）。</div>
+      <div class="bullet"><strong>双X型①：</strong>综上所述，<span class="cloze">一方面……，另一方面……</span>（总结两个分论点+总结全文）。因此，……（重申中心论点）。</div>
+      <div class="bullet"><strong>双X型②：</strong>综上所述，<span class="cloze">不仅……而且……</span>（总结两个分论点+总结全文）。因此，……（重申中心论点）。</div>
+    </div>
+  </div>
+
+  <!-- 企业类 -->
+  <div id="sec-corp" class="section">
+    <div class="group-title">📌 分析段（考场选2段）</div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">管理者知识有限（内部不足）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → <span class="cloze">正确、科学、全面的决策</span></div>
+      <div class="bullet">管理者<span class="cloze">知识缺乏+经验不足+信息不对称</span> → 认知偏差 → 决策失误 → 企业损失+浪费资源+带来风险</div>
+      <div class="bullet">X→Y + 提高决策的<span class="cloze">科学性和可行性</span> + 企业重大决策的<span class="cloze">前瞻性与稳健性</span></div>
+    </div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">管理者道德缺失（内部不足）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → <span class="cloze">企业稳健经营</span></div>
+      <div class="bullet">管理者追求利润最大化 → <span class="cloze">违背道德底线和原则</span> + 损害企业长期发展</div>
+      <div class="bullet">X → 关注短期利益 + <span class="cloze">诚信经营、遵守道德规范、承担社会责任</span> → 决策时避免短视 + 关注长期发展 + 行稳致远</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">员工主观能动性不足（内部不足）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → <span class="cloze">企业整体运作效率</span></div>
+      <div class="bullet">不足1：员工缺乏激励/企业价值观认同感不足 → 主观能动性不足；不足2：个体思维方式差异性 → 沟通、协作障碍</div>
+      <div class="bullet">X → 积极性与主动性 → 团队凝聚力 → 运营效率全面提升</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">员工重视福利与职业发展（外部要求）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → 吸引人才 + 提升企业竞争力</div>
+      <div class="bullet">优秀人才希望：关心尊重+福利保障+职业发展的企业 → 认同感和归属感 → 吸引人才+提升综合竞争实力</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">消费者需求（外部要求）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → 用户信任，长期经营效益的提升</div>
+      <div class="bullet">消费者需求快速变化 → 要求严格 → 产品和服务的质量、安全性和创新性</div>
+      <div class="bullet">优点：X→Y → 良好的市场信誉 → 提高忠诚度+信任度 → 业绩持续增长+长期价值创造</div>
+    </div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">投资者、合作者的需求（外部要求）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → 投资者、合作者的信任 → <span class="cloze">创造新机遇</span></div>
+      <div class="bullet">竞争激烈的商业环境 → <span class="cloze">可靠、稳定、有长远发展规划</span>的企业</div>
+      <div class="bullet">X→Y → 良好品牌形象 → 获得投资者和合作者的关注和信任 → 创造发展契机</div>
+    </div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">市场竞争压力大（现实困境）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → <span class="cloze">市场竞争力 → 稳固市场地位</span></div>
+      <div class="bullet">竞争常态：<span class="cloze">竞品涌入 → 争夺有限市场 → 激烈竞争</span></div>
+      <div class="bullet">X→Y → 应对竞争风险的能力 → 保持竞争优势 + 稳固根基</div>
+    </div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">市场环境多变（现实困境）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → 快速增长 + 稳健经营的高质量发展目标</div>
+      <div class="bullet">困境1：商业环境节奏快：<span class="cloze">机遇窗口期短，易错失先机</span>；困境2：<span class="cloze">不确定性和潜在风险</span> → 威胁企业发展</div>
+      <div class="bullet">X→Y → <span class="cloze">捕捉机遇 + 化解风险</span> → 为企业高效驱动与稳健前行注入持续动力</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">产品同质化（现实困境）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → 提升产品附加值 → 拓宽利润空间</div>
+      <div class="bullet">困境：市场开放+准入门槛降低+竞争激烈+产品同质化+价格竞争白热化 → 恶性低价竞争</div>
+      <div class="bullet">优点：X→Y → 产品附加值 → 走出价格战 + 开辟更可持续的利润来源</div>
+    </div>
+
+    <div class="group-title">🔧 过渡段+对应措施（考场选1段）</div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">管理层战略短视</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">对X重视不足，根源在于<span class="cloze">管理层短视</span>：战略制定时追求短期利润，缺乏长远发展的系统规划</div>
+      <div class="bullet"><span class="cloze">战略和机制两端协同发展</span>：一方面，可持续的长远发展战略，明确X关键作用；另一方面，完善考核机制，将管理者长期绩效纳入评价体系，提高对X的重视</div>
+    </div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">管理者知识储备不足</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">落实X存在认知与实践困难：管理者缺乏足够的<span class="cloze">知识储备+独立审辨能力</span> → 忽略X关键价值 → 难以有效转化为实际行动</div>
+      <div class="bullet">主动培养<span class="cloze">与时俱进的学习意识</span>，借鉴业内标杆企业相关经验，拓宽认知，提升独立思考能力，理解并重视X</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">相关制度不完善 / 企业文化缺失 / 资金有限</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet"><strong>制度：</strong>未建立有效运作机制或保障制度 → 首先科学规范制度体系是根本保障；其次完善相关机制，提供清晰指引+坚实支撑。</div>
+      <div class="bullet"><strong>文化：</strong>根源于管理层未重视X → 建立正确企业文化，管理者先重视X，同时向下传导企业期望。</div>
+      <div class="bullet"><strong>资金：</strong>财务状况不佳 → 一方面合理配置资源，优先投资X；另一方面通过合作、投资、政府补助寻找额外资金。</div>
+    </div>
+  </div>
+
+  <!-- 个人类 -->
+  <div id="sec-person" class="section">
+    <div class="group-title">📌 分析段（考场选2段）</div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">个人经验和认知局限（内部不足）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → <span class="cloze">自我反思 + 个人持续成长</span></div>
+      <div class="bullet">日常工作与学习中，<span class="cloze">经验不足+认知局限</span> → 看待事物不客观+不全面</div>
+      <div class="bullet">X→Y → <span class="cloze">突破认知局限+修正思维偏差+持续改进</span> → 自我完善+能力提升</div>
+    </div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">认知资源和注意力有限（内部不足）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → <span class="cloze">实现更高层次的人生价值</span></div>
+      <div class="bullet">认知资源和注意力有限 → <span class="cloze">琐碎事务过度占据心智</span> → 深度思考+创作性工作心理带宽受到严重挤压</div>
+      <div class="bullet">X→Y → 为重要事务保留认知资源 → 激发创新思维+解决问题的能力 → 突破瓶颈+自我价值</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">职场知识储备不足（内部不足）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → 更高效地解决职场难题</div>
+      <div class="bullet">未知难题与挑战，当前知识储备+过往经历受限 → 难以应对 → X→Y → 应对策略+找到方案最优解 → 攻克各类职场难题</div>
+    </div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">领导、同事的需求（外部要求）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → <span class="cloze">赞赏 + 信任</span></div>
+      <div class="bullet">企业：解决问题能力强的员工 + 团队：<span class="cloze">表现稳定+做事高效</span></div>
+      <div class="bullet">X→Y → <span class="cloze">可靠+专业的职业形象</span> → 赞赏+信任</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">人际交往需灵活 / 需真诚（外部要求）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet"><strong>灵活：</strong>性格+兴趣+能力+价值观差异化 → 灵活交际行为 → 赢得尊重+信任 → 稳固人际关系。</div>
+      <div class="bullet"><strong>真诚：</strong>日趋表面重利益轻感情 → 真诚待人+情感共鸣 → 突破浅层社交局限 → 深度关系网 → 为个人发展提供社会支持。</div>
+    </div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">人生中遇到的阻碍和困难（现实困境）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → <span class="cloze">达成人生目标</span></div>
+      <div class="bullet">追求过程中：<span class="cloze">内外部阻碍+困难+挫折</span> → 半途而废/偏离方向</div>
+      <div class="bullet">X→Y → <span class="cloze">坚定目标 → 攻坚克难</span> → 实现理想抱负</div>
+    </div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">外部压力带来的焦虑与疲惫（现实困境）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → <span class="cloze">获得长久的内心幸福和满足感</span></div>
+      <div class="bullet">困难1：面对生活压力 → 消极情绪；困难2：<span class="cloze">过度追求认可/物质</span> → 焦虑+疲惫</div>
+      <div class="bullet">X→Y → <span class="cloze">减少内耗 → 内心安宁</span> → 深层持久的幸福感</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">外部信息真假难辨（现实困境）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → 显著提升决策质量；信息爆炸时代 → 真假难辨 → 不加思考接受 → X→Y → 避免误导 → 做出明智合理的决定</div>
+    </div>
+
+    <div class="group-title">🔧 过渡段+对应措施（考场选1段）</div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">缺乏提升动力</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">内在动力不足 = 对X的直接和重要性缺乏充分认识 + X需要持续时间精力投入 → <span class="cloze">个人缺乏自我驱动力</span></div>
+      <div class="bullet"><span class="cloze">阶段性自我反思</span>+认识不利影响+理解重要性；<span class="cloze">阶段目标 → 行动指引</span> → 方向清晰+强化动力</div>
+    </div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">知而不行</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">认知和行为的矛盾 = 理性层面认同，但行动受<span class="cloze">惯性/短期利益</span>影响 → 知行分离 → 难以内化稳定行为模式</div>
+      <div class="bullet"><span class="cloze">内外兼修，知行合一</span>：于内，建立自我觉察机制，分析原因；于外，借助外部力量，外部监督/良性反馈</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">外界压力 / 外界诱惑 / 教育模式局限</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet"><strong>压力：</strong>压力管理和认知重构两方面：科学调整缓解压力；持续反思将压力转为内在动力。</div>
+      <div class="bullet"><strong>诱惑：</strong>认知层面培养深层精神满足；行为层面构建抗诱惑环境（物理隔离、习惯代替）。</div>
+      <div class="bullet"><strong>教育：</strong>教育机构调整课程增加教学+实践；培养自主学习能力主动提升X。</div>
+    </div>
+  </div>
+
+  <!-- 社会类 -->
+  <div id="sec-society" class="section">
+    <div class="group-title">📌 分析段（考场选2段）</div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">政策或制度缺陷（不足）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → <span class="cloze">完善社会政策和制度 → 提升社会治理专业化水平</span></div>
+      <div class="bullet">不足：制定者<span class="cloze">知识盲区+掌握信息有限</span> → 难以全面考虑突发情况+多元化需求 → 存在缺陷</div>
+      <div class="bullet">X→Y → 完善+保障制度/政策 → 社会治理</div>
+    </div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">人民精神需求（要求）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → <span class="cloze">幸福指数 + 增进民生福祉</span></div>
+      <div class="bullet">经济发展 → 物质需求越来越高 + <span class="cloze">精神需求越来越强烈</span>：社会认同/个人价值</div>
+      <div class="bullet">X→Y → 满足多样化+多层次精神需求 → <span class="cloze">幸福感+安全感+满意度+民生福祉</span></div>
+    </div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">社会创新不足（新质生产力/高质量发展）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → <span class="cloze">激发社会创新活力 → 经济发展注入新动能</span></div>
+      <div class="bullet">科技日新月异：传统发展模式难以满足高质量发展要求 + 现实挑战：<span class="cloze">技术瓶颈+模式固化+创新不足</span></div>
+      <div class="bullet">X→Y → 打破固有思维定势 → <span class="cloze">催生新技术+新业态+新模式</span> → 推动产业升级 → 培育新经济增长点 → 增强经济发展韧性+可持续性</div>
+    </div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">机会不平等（困难）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → <span class="cloze">社会公平正义 → 社会凝聚力</span></div>
+      <div class="bullet">现实问题：<span class="cloze">社会资源分配不均+机会不平等+贫富差距大</span> → 社会矛盾 → 影响公平感+幸福感</div>
+      <div class="bullet">X→Y → 优化资源配置机制 → 保障不同群体合法权益 → 更公义+更包容的社会环境 → 社会凝聚力</div>
+    </div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">群体观念的冲突（困难）</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">X → <span class="cloze">减少社会摩擦 → 维护社会稳定</span></div>
+      <div class="bullet">多元文化社会中：不同群体的<span class="cloze">价值观念+生活环境+宗教信仰差异</span> → 文化分歧：误解/偏见/对立 → 社会矛盾+冲突</div>
+      <div class="bullet">X→Y → 减少社会摩擦 → <span class="cloze">构筑坚实的社会信任基础</span> → 为社会长治久安提供根本保障</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">生态环境 / 知识落后 / 物质需求 / 老龄化</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet"><strong>生态：</strong>传统高消耗+高污染难以为继 → X→Y 促进经济生态化+生态经济化 → 经济+社会+生态效益有机统一。</div>
+      <div class="bullet"><strong>人才：</strong>知识更新落后于时代 → X→知识体系+实践技能 → 紧跟发展趋势 → 行业贡献。</div>
+      <div class="bullet"><strong>物质：</strong>就业/收入/住房/医疗/教育难题 → X→Y 解决难题 → 生活质量+满意度。</div>
+      <div class="bullet"><strong>老龄化：</strong>人口红利消失 → 劳动力短缺 → X→Y 持续供给+创造价值 → 经济长期健康发展坚实支撑。</div>
+    </div>
+
+    <div class="group-title">🔧 过渡段+对应措施（考场选1段）</div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">资金不足</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">推行政策需要巨大的资金支持，而地方政府可能缺乏足够资金</div>
+      <div class="bullet"><span class="cloze">当地政府增加财政、中央政府支持、引入社会资本</span></div>
+    </div>
+
+    <div class="card hi">
+      <div class="card-head"><span class="card-title">部分群体不赞同</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">教育程度不同 → 对政策理解程度参差不齐 → 影响政策执行+效用</div>
+      <div class="bullet"><span class="cloze">强化宣传引导，转变群众观念；广泛征求意见</span> → 保证政策自身科学性 → 让群众更易接受</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">优质教育资源投入不足</span><button class="check-btn" onclick="toggleDone(this)">未背</button></div>
+      <div class="bullet">资源不足+配置失衡+整合力度不高 → 增加教育经费投入+采购设备+吸引师资 → 教学质量；优化各地区配置 → 公平合理</div>
+    </div>
+  </div>
+
+<script>
+  document.body.classList.add('only-hi');
+  function switchTab(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('sec-' + id).classList.add('active');
+    el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function toggleOnlyHi() {
+    const on = document.body.classList.toggle('only-hi');
+    document.getElementById('btnOnlyHi').classList.toggle('active', on);
+  }
+  function toggleHide() {
+    const on = document.body.classList.toggle('hide-mode');
+    const btn = document.getElementById('btnHide');
+    btn.classList.toggle('active', on);
+    btn.textContent = on ? '👀 退出挖空（点紫色块看答案）' : '🙈 开启挖空抽背';
+    if (!on) document.querySelectorAll('.cloze').forEach(c => c.classList.remove('revealed'));
+  }
+  document.addEventListener('click', e => {
+    if (e.target.classList.contains('cloze') && document.body.classList.contains('hide-mode')) {
+      e.target.classList.toggle('revealed');
+    }
+  });
+  function toggleDone(btn) {
+    const done = btn.classList.toggle('done');
+    btn.textContent = done ? '已背熟 ✓' : '未背';
+    const total = document.querySelectorAll('.check-btn.done').length;
+    document.getElementById('progressText').textContent = `已背熟：${total} 块 · 安安大王超棒，继续冲！`;
+  }
+</script>
+</body>
+</html>
