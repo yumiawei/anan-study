@@ -135,6 +135,34 @@
   body.card-blind .card.peek::after { content: '🙈 点我重新遮住'; color: #ec4899; }
   .sub-nav { display: flex; gap: 8px; margin-bottom: 10px; }
   .sub-nav a { flex: 1; text-align: center; text-decoration: none; font-size: 12px; font-weight: 700; padding: 6px 8px; border-radius: 10px; background: #fff; color: #9333ea; border: 1px solid #f5d0fe; }
+
+  .modal-mask {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(59, 40, 66, 0.55); backdrop-filter: blur(6px);
+    padding: 18px 14px; align-items: center; justify-content: center;
+  }
+  .modal-mask.show { display: flex; }
+  .quiz-box {
+    width: 100%; max-width: 440px; max-height: 85vh; overflow-y: auto;
+    background: linear-gradient(180deg, #fff 0%, #fdf4ff 100%);
+    border-radius: 24px; padding: 20px 18px;
+    border: 2px solid #f472b6;
+    box-shadow: 0 18px 40px rgba(147, 51, 234, 0.28);
+  }
+  .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .quiz-cat { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #fce7f3; color: #db2777; }
+  .quiz-close { border: none; background: #f3e8ff; color: #7e22ce; border-radius: 999px; width: 30px; height: 30px; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .quiz-title { font-size: 19px; font-weight: 800; color: #3b2842; margin: 8px 0 14px; line-height: 1.4; }
+  .quiz-title span { background: linear-gradient(transparent 55%, #fef08a 55%); padding: 0 4px; }
+  .quiz-ans { display: none; background: #fff; border-radius: 16px; padding: 12px 14px; border: 1.5px solid #f5d0fe; margin-bottom: 14px; }
+  .quiz-ans.show { display: block; }
+  .quiz-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .q-btn {
+    border: none; border-radius: 14px; padding: 11px 10px; font-size: 13.5px; font-weight: 800; cursor: pointer;
+  }
+  .q-btn.primary { background: linear-gradient(135deg, #ec4899, #a855f7); color: #fff; grid-column: span 2; }
+  .q-btn.soft { background: #f3e8ff; color: #7e22ce; }
+  .q-btn.ok { background: #dcfce7; color: #15803d; }
 </style>
 </head>
 <body>
@@ -148,6 +176,7 @@
     <button class="toggle-btn active" id="btnOnlyHi" onclick="toggleOnlyHi()">⭐ 只看荧光黄必背</button>
     <button class="toggle-btn" id="btnHide" onclick="toggleHide()">🙈 开启挖空抽背</button>
     <button class="toggle-btn" id="btnBlind" onclick="toggleBlind()">🃏 只留标题自测</button>
+    <button class="toggle-btn" id="btnQuiz" onclick="openQuiz()" style="background:linear-gradient(135deg,#f472b6,#a855f7);color:#fff;">🎲 随机抽一题</button>
   </div>
   <div class="progress-bar" id="progressText">已背熟：0 块 · 明天老公一段一段带你抽背！</div>
 
@@ -412,6 +441,23 @@
     </div>
   </div>
 
+
+  <div class="modal-mask" id="quizModal" onclick="if(event.target===this) closeQuiz()">
+    <div class="quiz-box">
+      <div class="quiz-top">
+        <span class="quiz-cat" id="quizCat">🎲 随机抽题</span>
+        <button class="quiz-close" onclick="closeQuiz()">×</button>
+      </div>
+      <div class="quiz-title"><span id="quizTitle"></span></div>
+      <div class="quiz-ans" id="quizAns"></div>
+      <div class="quiz-actions">
+        <button class="q-btn primary" id="quizRevealBtn" onclick="revealQuiz()">👀 翻开看逻辑链</button>
+        <button class="q-btn ok" id="quizMarkBtn" onclick="markQuizDone()">✅ 标记已背熟</button>
+        <button class="q-btn soft" onclick="nextQuiz()">🎲 再抽一题</button>
+      </div>
+    </div>
+  </div>
+
 <script>
   document.body.classList.add('only-hi');
   function switchTab(id, el) {
@@ -455,6 +501,53 @@
     const card = e.target.closest('.card');
     if (card) card.classList.toggle('peek');
   });
+
+  let currentQuizCard = null;
+  function getQuizPool() {
+    const onlyHi = document.body.classList.contains('only-hi');
+    const all = Array.from(document.querySelectorAll('.card')).filter(c => !onlyHi || c.classList.contains('hi'));
+    const undone = all.filter(c => !c.querySelector('.check-btn').classList.contains('done'));
+    return undone.length > 0 ? undone : all;
+  }
+  function openQuiz() {
+    document.getElementById('quizModal').classList.add('show');
+    nextQuiz();
+  }
+  function closeQuiz() {
+    document.getElementById('quizModal').classList.remove('show');
+  }
+  function nextQuiz() {
+    const pool = getQuizPool();
+    if (!pool.length) return;
+    let pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pool.length > 1 && pick === currentQuizCard) {
+      pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+    }
+    currentQuizCard = pick;
+    const secId = pick.closest('.section').id;
+    const catMap = {'sec-base':'开头结尾','sec-corp':'🏢 企业类','sec-person':'👤 个人类','sec-society':'🌍 社会类'};
+    document.getElementById('quizCat').textContent = '🎲 ' + (catMap[secId] || '随机抽题');
+    document.getElementById('quizTitle').textContent = pick.querySelector('.card-title').textContent;
+    const bullets = Array.from(pick.querySelectorAll('.bullet')).map(b => '<div class="bullet">' + b.innerHTML + '</div>').join('');
+    const ansEl = document.getElementById('quizAns');
+    ansEl.innerHTML = bullets;
+    ansEl.classList.remove('show');
+    document.getElementById('quizRevealBtn').textContent = '👀 翻开看逻辑链';
+    const isDone = pick.querySelector('.check-btn').classList.contains('done');
+    document.getElementById('quizMarkBtn').textContent = isDone ? '✓ 已背熟（可取消）' : '✅ 标记已背熟';
+  }
+  function revealQuiz() {
+    const ansEl = document.getElementById('quizAns');
+    const shown = ansEl.classList.toggle('show');
+    document.getElementById('quizRevealBtn').textContent = shown ? '🙈 收起答案' : '👀 翻开看逻辑链';
+  }
+  function markQuizDone() {
+    if (!currentQuizCard) return;
+    const btn = currentQuizCard.querySelector('.check-btn');
+    toggleDone(btn);
+    const isDone = btn.classList.contains('done');
+    document.getElementById('quizMarkBtn').textContent = isDone ? '✓ 已背熟（可取消）' : '✅ 标记已背熟';
+  }
 </script>
 </body>
 </html>
