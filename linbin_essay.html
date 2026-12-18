@@ -525,7 +525,7 @@
     }
     currentQuizCard = pick;
     const secId = pick.closest('.section').id;
-    const catMap = {'sec-base':'开头结尾','sec-corp':'🏢 企业类','sec-person':'👤 个人类','sec-society':'🌍 社会类','sec-naixin':'✨ 张乃心6大话题'};
+    const catMap = {'sec-base':'开头结尾','sec-corp':'🏢 企业类','sec-person':'👤 个人类','sec-society':'🌍 社会类','sec-naixin':'✨ 张乃心6大话题','sec-naixin':'✨ 张乃心6大话题'};
     document.getElementById('quizCat').textContent = '🎲 ' + (catMap[secId] || '随机抽题');
     document.getElementById('quizTitle').textContent = pick.querySelector('.card-title').textContent;
     const bullets = Array.from(pick.querySelectorAll('.bullet')).map(b => '<div class="bullet">' + b.innerHTML + '</div>').join('');
