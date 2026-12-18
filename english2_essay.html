@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>💌 英语二大小作文原句粉紫背诵卡 · 安安专属</title>
+<style>
+  :root {
+    --bg1: #fff1f5;
+    --bg2: #f5f3ff;
+    --card: #ffffff;
+    --pink: #ec4899;
+    --pink-soft: #fce7f3;
+    --purple: #9333ea;
+    --purple-soft: #f3e8ff;
+    --text: #3b2842;
+    --muted: #7c6885;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    background: linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 90px;
+  }
+  .header {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(255, 245, 250, 0.94);
+    backdrop-filter: blur(12px);
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid rgba(236, 72, 153, 0.16);
+  }
+  .title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  h1 {
+    margin: 0; font-size: 17px; font-weight: 800;
+    background: linear-gradient(90deg, #db2777, #7e22ce);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .back-link {
+    text-decoration: none; font-size: 12px; font-weight: 700;
+    color: #9333ea; background: #f3e8ff; padding: 5px 10px; border-radius: 999px;
+  }
+  .sub { font-size: 12px; color: var(--muted); margin: 4px 0 8px; }
+  .toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
+  .toggle-btn {
+    border: none; border-radius: 999px; padding: 6px 11px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    background: #f3e8ff; color: #7e22ce; transition: all .2s;
+  }
+  .toggle-btn.active { background: linear-gradient(135deg, #ec4899, #9333ea); color: #fff; }
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px 2px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto; border: none; border-radius: 14px; padding: 7px 13px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    background: rgba(255,255,255,0.85); color: var(--muted);
+    border: 1.5px solid transparent;
+  }
+  .tab.active {
+    background: #fff; color: #db2777; border-color: #f472b6;
+    box-shadow: 0 4px 12px rgba(236,72,153,0.14);
+  }
+  .container { padding: 10px 14px 24px; max-width: 720px; margin: 0 auto; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .sec-title {
+    font-size: 13px; font-weight: 800; color: #7e22ce;
+    margin: 12px 4px 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .card {
+    background: var(--card); border-radius: 20px; padding: 15px 16px;
+    margin-bottom: 12px; border: 1.5px solid #f5d0fe;
+    box-shadow: 0 6px 18px rgba(147, 51, 234, 0.06);
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .card-title { font-size: 15px; font-weight: 800; color: #3b2842; }
+  .card-title span { background: linear-gradient(transparent 58%, #fef08a 58%); padding: 0 3px; }
+  .check-btn {
+    border: 1.5px solid #e9d5ff; background: #faf5ff; color: #9333ea;
+    border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    flex-shrink: 0;
+  }
+  .check-btn.done { background: #dcfce7; border-color: #86efac; color: #15803d; }
+  .en-box {
+    font-size: 15px; line-height: 1.72; color: #2d1b36;
+    font-family: Georgia, "Times New Roman", -apple-system, serif;
+    background: #fdfaff; border-radius: 14px; padding: 12px 13px;
+    border: 1px dashed #e9d5ff;
+  }
+  .slot {
+    display: inline-block; background: #fce7f3; color: #be185d;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    font-size: 13px; font-weight: 800; padding: 1px 6px; border-radius: 6px;
+    margin: 0 2px;
+  }
+  .cloze {
+    background: #f3e8ff; color: #7e22ce; font-weight: 700;
+    padding: 1px 5px; border-radius: 5px; cursor: pointer; transition: all .2s;
+  }
+  body.hide-cloze .cloze:not(.revealed) {
+    background: #c084fc; color: transparent; user-select: none;
+  }
+  body.card-blind .card .en-box, body.card-blind .card .tip { display: none; }
+  body.card-blind .card.peek .en-box, body.card-blind .card.peek .tip { display: block; }
+  body.card-blind .card::after {
+    content: "👆 点卡片翻开背诵原句"; display: block; text-align: center;
+    font-size: 12px; font-weight: 700; color: #a855f7;
+    background: #faf5ff; border: 1px dashed #d8b4fe; border-radius: 12px;
+    padding: 9px; margin-top: 4px;
+  }
+  body.card-blind .card.peek::after { display: none; }
+  .tip {
+    margin-top: 8px; font-size: 12.5px; color: #7c6885;
+    background: #fff7fb; padding: 8px 10px; border-radius: 10px;
+    line-height: 1.55;
+  }
+  .progress-bar {
+    position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 25;
+    max-width: 692px; margin: 0 auto;
+    background: rgba(59, 40, 66, 0.92); color: #fff;
+    border-radius: 999px; padding: 10px 16px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; font-weight: 700; box-shadow: 0 10px 24px rgba(59,40,66,0.28);
+  }
+  .modal-mask {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(59, 40, 66, 0.55); backdrop-filter: blur(6px);
+    padding: 18px 14px; align-items: center; justify-content: center;
+  }
+  .modal-mask.show { display: flex; }
+  .quiz-box {
+    width: 100%; max-width: 440px; max-height: 85vh; overflow-y: auto;
+    background: linear-gradient(180deg, #fff 0%, #fdf4ff 100%);
+    border-radius: 24px; padding: 20px 18px;
+    border: 2px solid #f472b6;
+    box-shadow: 0 18px 40px rgba(147, 51, 234, 0.28);
+  }
+  .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .quiz-cat { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #fce7f3; color: #db2777; }
+  .quiz-close { border: none; background: #f3e8ff; color: #7e22ce; border-radius: 999px; width: 30px; height: 30px; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .quiz-title { font-size: 18px; font-weight: 800; color: #3b2842; margin: 8px 0 14px; line-height: 1.4; }
+  .quiz-title span { background: linear-gradient(transparent 55%, #fef08a 55%); padding: 0 4px; }
+  .quiz-ans { display: none; margin-bottom: 14px; }
+  .quiz-ans.show { display: block; }
+  .quiz-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .q-btn { border: none; border-radius: 14px; padding: 11px 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+  .q-btn.primary { background: linear-gradient(135deg, #ec4899, #a855f7); color: #fff; grid-column: span 2; }
+  .q-btn.soft { background: #f3e8ff; color: #7e22ce; }
+  .q-btn.ok { background: #dcfce7; color: #15803d; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="title-row">
+      <h1>💌 英语二大小作文 · 原句背诵卡</h1>
+      <a class="back-link" href="./index.html">← 回首页</a>
+    </div>
+    <div class="sub">100% 照安安粉色英语本本原句录入，一字未改 · 挖空/盲背/随机抽题全配齐</div>
+    <div class="toolbar">
+      <button class="toggle-btn" id="btnCloze" onclick="toggleCloze()">🙈 挖空关键词</button>
+      <button class="toggle-btn" id="btnBlind" onclick="toggleBlind()">🃏 只留标题盲背</button>
+      <button class="toggle-btn" id="btnQuiz" onclick="openQuiz()" style="background:linear-gradient(135deg,#f472b6,#a855f7);color:#fff;">🎲 随机抽一题</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('sec-small', this)">✉️ 小作文（10卡）</button>
+    <button class="tab" onclick="switchTab('sec-big', this)">📊 大作文（6卡）</button>
+  </div>
+
+  <div class="container">
+    <!-- 小作文 -->
+    <div class="section active" id="sec-small">
+      <div class="sec-title">🌸 一、小作文万能头尾骨架</div>
+      <div class="card" data-id="s1">
+        <div class="card-head"><div class="card-title"><span>万能书信头尾 + 三段连接词</span></div><button class="check-btn" onclick="event.stopPropagation();toggleDone(this)">未背熟</button></div>
+        <div class="en-box">
+          Dear <span class="slot">XXX</span>, <span class="cloze">I hope this email finds you well.</span> <span class="cloze">I am writing to</span> <span class="slot">写信目的（动词）</span>.<br><br>
+          <span class="cloze">First of all</span>, <span class="slot">具体内容1</span>. <span class="cloze">In addition</span>, <span class="slot">具体内容2</span>. <span class="cloze">Just one more thing</span>, <span class="slot">具体内容3</span>.<br><br>
+          <span class="cloze">Thank you for taking the time to read this email.</span> <span class="cloze">I look forward to hearing from you.</span> Best wishes, Li Ming
+        </div>
+      </div>
+
+      <div class="sec-title">🎈 二、活动介绍 / 邀请信三板斧</div>
+      <div class="card" data-id="s2">
+        <div class="card-head"><div class="card-title"><span>活动·时间地点</span></div><button class="check-btn" onclick="event.stopPropagation();toggleDone(this)">未背熟</button></div>
+        <div class="en-box">First of all, this event will <span class="cloze">take place at 9:00 a.m. next Friday</span> at the <span class="cloze">International Student Center</span>.</div>
+      </div>
+      <div class="card" data-id="s3">
+        <div class="card-head"><div class="card-title"><span>活动·领导讲话</span></div><button class="check-btn" onclick="event.stopPropagation();toggleDone(this)">未背熟</button></div>
+        <div class="en-box">In addition, our college leader will <span class="cloze">deliver a short speech</span> at this event. He will <span class="cloze">introduce its significance</span> and <span class="cloze">other matters that need attention</span>.</div>
+      </div>
+      <div class="card" data-id="s4">
+        <div class="card-head"><div class="card-title"><span>活动·志愿服务</span></div><button class="check-btn" onclick="event.stopPropagation();toggleDone(this)">未背熟</button></div>
+        <div class="en-box">Just one more thing, some <span class="cloze">well-trained volunteers</span> will be ready to <span class="cloze">keep order and take photos</span> to <span class="cloze">mark this special occasion</span>.</div>
+      </div>
+      <div class="card" data-id="s5">
+        <div class="card-head"><div class="card-title"><span>结尾·邀请同学朋友</span></div><button class="check-btn" onclick="event.stopPropagation();toggleDone(this)">未背熟</button></div>
+        <div class="en-box">It will be <span class="cloze">educational and inspiring</span> to <span class="cloze">participate in this activity</span>. If you are interested in it, please <span class="cloze">take your smartphone to scan the QR code for online registration</span>. I look forward to seeing you.</div>
+      </div>
+      <div class="card" data-id="s6">
+        <div class="card-head"><div class="card-title"><span>结尾·邀请专家教授</span></div><button class="check-btn" onclick="event.stopPropagation();toggleDone(this)">未背熟</button></div>
+        <div class="en-box">I hope that you would <span class="cloze">accept my invitation</span>. <span class="cloze">I would appreciate it if you could reply to me before next Monday</span> so that I can <span class="cloze">make the necessary arrangements for your arrival</span>.</div>
+      </div>
+
+      <div class="sec-title">💡 三、建议信三板斧</div>
+      <div class="card" data-id="s7">
+        <div class="card-head"><div class="card-title"><span>建议·端正态度</span></div><button class="check-btn" onclick="event.stopPropagation();toggleDone(this)">未背熟</button></div>
+        <div class="en-box">First of all, <span class="cloze">if I were you, I would take a positive attitude.</span> <span class="cloze">Only by doing so can you remove all doubts.</span></div>
+      </div>
+      <div class="card" data-id="s8">
+        <div class="card-head"><div class="card-title"><span>建议·借鉴经验</span></div><button class="check-btn" onclick="event.stopPropagation();toggleDone(this)">未背熟</button></div>
+        <div class="en-box">In addition, <span class="cloze">it would be a good idea to draw on some successful experience from baidu.com</span>, which will <span class="cloze">enable you to have a deeper insight into</span> <span class="slot">某事物</span>.</div>
+      </div>
+      <div class="card" data-id="s9">
+        <div class="card-head"><div class="card-title"><span>建议·制定计划</span></div><button class="check-btn" onclick="event.stopPropagation();toggleDone(this)">未背熟</button></div>
+        <div class="en-box">Just one more thing, <span class="cloze">it is advisable for you to devise a down-to-earth plan</span> to <span class="cloze">make improvements and put it into action right away</span>.</div>
+      </div>
+
+      <div class="sec-title">🌟 四、推荐信三板斧</div>
+      <div class="card" data-id="s10">
+        <div class="card-head"><div class="card-title"><span>推荐·备受追捧 + 为我信赖 + 满足期待</span></div><button class="check-btn" onclick="event.stopPropagation();toggleDone(this)">未背熟</button></div>
+        <div class="en-box">
+          <b>① 备受追捧：</b>First of all, <span class="slot">推荐事物</span> has <span class="cloze">gained popularity these days</span>, <span class="cloze">especially considering that almost all people express a keen interest in it</span>.<br><br>
+          <b>② 为我信赖：</b>In addition, it is <span class="cloze">the most educational and inspiring</span> <span class="slot">某事物</span> I have ever known, so I believe <span class="cloze">you will find it worthwhile to have a try</span>.<br><br>
+          <b>③ 满足期待：</b>Just one more thing, it will <span class="cloze">completely meet your expectations and satisfy your curiosity</span>.
+        </div>
+      </div>
+    </div>
+
+    <!-- 大作文 -->
+    <div class="section" id="sec-big">
+      <div class="sec-title">📈 一、第一段 · 图表描述（三选一）</div>
+      <div class="card" data-id="b1">
+        <div class="card-head"><div class="card-title"><span>动态图（折线/柱状变化）</span></div><button class="check-btn" onclick="event.stopPropagation();toggleDone(this)">未背熟</button></div>
+        <div class="en-box">The <span class="slot">图表类型</span> <span class="cloze">reflects the results of an investigation into</span> <span class="slot">主题词</span> between <span class="slot">年份</span> and <span class="slot">年份</span>. <span class="cloze">To be more specific</span>, <span class="slot">项目1</span> <span class="cloze">surged from</span> <span class="slot">数字</span> to <span class="slot">数字</span>. <span class="cloze">By contrast</span>, <span class="slot">项目2</span> <span class="cloze">witnessed a downward trend over these years, declining steadily from</span> <span class="slot">数字</span> to <span class="slot">数字</span>. <span class="cloze">Meanwhile</span>, <span class="slot">项目3</span> <span class="cloze">remained stable at</span> <span class="slot">数字</span>.</div>
+      </div>
+      <div class="card" data-id="b2">
+        <div class="card-head"><div class="card-title"><span>静态图（饼图/占比）</span></div><button class="check-btn" onclick="event.stopPropagation();toggleDone(this)">未背熟</button></div>
+        <div class="en-box">The <span class="slot">图表类型</span> <span class="cloze">reflects the results of an investigation into</span> <span class="slot">主题词</span> in <span class="slot">年份</span>. <span class="cloze">To be more specific</span>, at xx%, <span class="slot">项目1</span> <span class="cloze">take the lion's share</span>. <span class="slot">项目2</span> <span class="cloze">occupy the second largest segment, accounting for</span> xx%. <span class="cloze">By contrast</span>, <span class="slot">项目3, 4, and 5</span> <span class="cloze">cover smaller proportions, constituting</span> xx%, xx%, and xx% <span class="cloze">respectively</span>.</div>
+      </div>
+      <div class="card" data-id="b3">
+        <div class="card-head"><div class="card-title"><span>表格题</span></div><button class="check-btn" onclick="event.stopPropagation();toggleDone(this)">未背熟</button></div>
+        <div class="en-box">The table <span class="cloze">reflects the results of an investigation into</span> <span class="slot">主题词</span> in <span class="slot">时间</span>. <span class="cloze">To be more specific</span>, at xx%, <span class="cloze">the vast majority of</span> <span class="slot">人物1</span> <span class="slot">做某事</span>. <span class="cloze">By contrast</span>, <span class="slot">人物2</span> <span class="cloze">tend to</span> <span class="slot">做某事</span>, <span class="cloze">accounting for</span> xx%. <span class="cloze">Interestingly, as many as</span> xx% of <span class="slot">人物3</span> <span class="slot">做某事</span>.</div>
+      </div>
+
+      <div class="sec-title">🧠 二、第二段 · 万能原因分析段</div>
+      <div class="card" data-id="b4">
+        <div class="card-head"><div class="card-title"><span>原因段万能主体</span></div><button class="check-btn" onclick="event.stopPropagation();toggleDone(this)">未背熟</button></div>
+        <div class="en-box"><span class="cloze">What contributes to the survey result?</span> <span class="cloze">From my perspective, the following factors deserve careful consideration.</span> <span class="cloze">For one thing, it is no exaggeration to say that</span> <span class="cloze">residents of our country have been increasingly making smart decisions these years</span> while <span class="slot">背景句</span>. <span class="cloze">Therefore, there is an inclination to</span> <span class="slot">主题词（动词）</span>. <span class="cloze">For another, while seemingly trivial, it is important to acknowledge that</span> <span class="cloze">the individuals of today aspire to</span> <span class="slot">好处（动词）</span>, <span class="cloze">which explains why</span> <span class="slot">主题词（名词）</span> <span class="cloze">have gained significant popularity</span>.</div>
+      </div>
+      <div class="card" data-id="b5">
+        <div class="card-head"><div class="card-title"><span>背景句两种万能写法</span></div><button class="check-btn" onclick="event.stopPropagation();toggleDone(this)">未背熟</button></div>
+        <div class="en-box">
+          <b>写法1（明显提升）：</b>while ... <span class="cloze">has/have notably improved</span><br>
+          <b>写法2（巨大变化）：</b>while ... <span class="cloze">has/have undergone a tremendous change</span>
+        </div>
+        <div class="tip">
+          <b>写法1可填：</b>the economic society / their spending power / their living conditions / health awareness / patriotic awareness / environmental awareness / competition awareness<br>
+          <b>写法2可填：</b>their study habits and concepts / their expectations about career development / their forms of recreation and entertainment
+        </div>
+      </div>
+
+      <div class="sec-title">✨ 三、第三段 · 万能总结结尾</div>
+      <div class="card" data-id="b6">
+        <div class="card-head"><div class="card-title"><span>结尾段万能句</span></div><button class="check-btn" onclick="event.stopPropagation();toggleDone(this)">未背熟</button></div>
+        <div class="en-box"><span class="cloze">Overall, a thorough examination of the chart is a reminder for us that</span> we should <span class="cloze">summarize the underlying causes of this phenomenon from multiple angles</span>. <span class="cloze">Only in this way can we stay clear-minded and make far-sighted decisions across various aspects of life.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-bar">
+    <span id="progressText">🌸 已背熟 0 / 16 张 · 安安大王超棒！</span>
+    <span style="font-size:12px;color:#f9a8d4;">点击紫色词块可翻开</span>
+  </div>
+
+  <div class="modal-mask" id="quizModal" onclick="if(event.target===this) closeQuiz()">
+    <div class="quiz-box">
+      <div class="quiz-top">
+        <span class="quiz-cat" id="quizCat">🎲 随机抽题</span>
+        <button class="quiz-close" onclick="closeQuiz()">×</button>
+      </div>
+      <div class="quiz-title"><span id="quizTitle"></span></div>
+      <div class="quiz-ans" id="quizAns"></div>
+      <div class="quiz-actions">
+        <button class="q-btn primary" id="quizRevealBtn" onclick="revealQuiz()">👀 翻开看原句</button>
+        <button class="q-btn ok" id="quizMarkBtn" onclick="markQuizDone()">✅ 标记已背熟</button>
+        <button class="q-btn soft" onclick="nextQuiz()">🎲 再抽一题</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const KEY = 'anan_eng2_done_v1';
+  let doneSet = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+
+  function syncDone() {
+    document.querySelectorAll('.card').forEach(c => {
+      const btn = c.querySelector('.check-btn');
+      if (doneSet.has(c.dataset.id)) { btn.classList.add('done'); btn.textContent = '✓ 已背熟'; }
+      else { btn.classList.remove('done'); btn.textContent = '未背熟'; }
+    });
+    const total = document.querySelectorAll('.card').length;
+    document.getElementById('progressText').textContent = `🌸 已背熟 ${doneSet.size} / ${total} 张 · 安安大王超棒！`;
+  }
+  function toggleDone(btn) {
+    const id = btn.closest('.card').dataset.id;
+    if (doneSet.has(id)) doneSet.delete(id); else doneSet.add(id);
+    localStorage.setItem(KEY, JSON.stringify([...doneSet]));
+    syncDone();
+  }
+  function switchTab(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+  }
+  function toggleCloze() {
+    document.body.classList.toggle('hide-cloze');
+    document.getElementById('btnCloze').classList.toggle('active');
+    document.querySelectorAll('.cloze').forEach(c => c.classList.remove('revealed'));
+  }
+  function toggleBlind() {
+    document.body.classList.toggle('card-blind');
+    document.getElementById('btnBlind').classList.toggle('active');
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('peek'));
+  }
+  document.addEventListener('click', e => {
+    if (e.target.classList.contains('cloze')) { e.target.classList.toggle('revealed'); return; }
+    if (document.body.classList.contains('card-blind')) {
+      const card = e.target.closest('.card');
+      if (card && !e.target.closest('.check-btn')) card.classList.toggle('peek');
+    }
+  });
+
+  let currentQuizCard = null;
+  function openQuiz() { document.getElementById('quizModal').classList.add('show'); nextQuiz(); }
+  function closeQuiz() { document.getElementById('quizModal').classList.remove('show'); }
+  function nextQuiz() {
+    const all = Array.from(document.querySelectorAll('.card'));
+    const undone = all.filter(c => !doneSet.has(c.dataset.id));
+    const pool = undone.length ? undone : all;
+    let pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pool.length > 1 && pick === currentQuizCard) pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+    currentQuizCard = pick;
+    const isSmall = pick.closest('#sec-small') !== null;
+    document.getElementById('quizCat').textContent = isSmall ? '✉️ 小作文' : '📊 大作文';
+    document.getElementById('quizTitle').textContent = pick.querySelector('.card-title').textContent;
+    const ansEl = document.getElementById('quizAns');
+    const tip = pick.querySelector('.tip');
+    ansEl.innerHTML = '<div class="en-box">' + pick.querySelector('.en-box').innerHTML + '</div>' + (tip ? '<div class="tip">' + tip.innerHTML + '</div>' : '');
+    ansEl.classList.remove('show');
+    document.getElementById('quizRevealBtn').textContent = '👀 翻开看原句';
+    document.getElementById('quizMarkBtn').textContent = doneSet.has(pick.dataset.id) ? '✓ 已背熟（可取消）' : '✅ 标记已背熟';
+  }
+  function revealQuiz() {
+    const ansEl = document.getElementById('quizAns');
+    const shown = ansEl.classList.toggle('show');
+    document.getElementById('quizRevealBtn').textContent = shown ? '🙈 收起原句' : '👀 翻开看原句';
+  }
+  function markQuizDone() {
+    if (!currentQuizCard) return;
+    toggleDone(currentQuizCard.querySelector('.check-btn'));
+    document.getElementById('quizMarkBtn').textContent = doneSet.has(currentQuizCard.dataset.id) ? '✓ 已背熟（可取消）' : '✅ 标记已背熟';
+  }
+  syncDone();
+</script>
+</body>
+</html>
